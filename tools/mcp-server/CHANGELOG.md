@@ -4,6 +4,15 @@ All notable changes to `@e-burgos/tucu-ui-mcp` will be documented in this file.
 
 <!-- Last updated: 2026-06-02 -->
 
+## [0.17.0] - 2026-12-27
+
+### Added
+
+- redraw the macOS Tahoe theme and add menu sections
+
+### Changed
+
+- tidy 0.16.0 changelog entry
 ## [0.16.0] - 2026-10-28
 
 ### Changed
