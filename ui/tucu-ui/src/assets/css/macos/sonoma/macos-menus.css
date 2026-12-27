@@ -32,9 +32,9 @@ html.macos [data-tucu='context-menu'] {
   html.macos [data-tucu='dropdown-menu'],
   html.macos [data-tucu='context-menu'] {
     background-color: var(--macos-glass-regular-bg);
-    backdrop-filter: blur(var(--macos-glass-regular-blur)) saturate(160%);
     -webkit-backdrop-filter: blur(var(--macos-glass-regular-blur))
       saturate(160%);
+    backdrop-filter: blur(var(--macos-glass-regular-blur)) saturate(160%);
   }
 }
 
@@ -139,9 +139,9 @@ html.macos [data-tucu='popover'] {
 @supports (backdrop-filter: blur(1px)) {
   html.macos [data-tucu='popover'] {
     background-color: var(--macos-glass-regular-bg);
-    backdrop-filter: blur(var(--macos-glass-regular-blur)) saturate(150%);
     -webkit-backdrop-filter: blur(var(--macos-glass-regular-blur))
       saturate(150%);
+    backdrop-filter: blur(var(--macos-glass-regular-blur)) saturate(150%);
   }
 }
 
@@ -164,8 +164,8 @@ html.macos [data-tucu='tooltip'] {
 @supports (backdrop-filter: blur(1px)) {
   html.macos [data-tucu='tooltip'] {
     background-color: var(--macos-glass-regular-bg);
-    backdrop-filter: blur(20px) saturate(150%);
     -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
   }
 }
 
@@ -177,8 +177,8 @@ html.macos [data-tucu='tooltip'] {
   html.macos [data-tucu='context-menu'],
   html.macos [data-tucu='popover'],
   html.macos [data-tucu='tooltip'] {
-    backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
     background-color: var(--macos-window-bg) !important;
   }
 }

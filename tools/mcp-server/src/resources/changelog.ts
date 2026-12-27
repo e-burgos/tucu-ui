@@ -3,7 +3,14 @@
 export function getChangelogContent(): string {
   return `# Changelog — @e-burgos/tucu-ui
 
-## v3.11.0 (Current)
+## v3.11.1 (Current)
+- Fix: macOS Sonoma \`backdrop-filter\` blur was dropped by CSS minifiers in Chromium and Firefox builds (menus, tables, toolbar, panels)
+- Fix: Sonoma Modal and Drawer have their own glass surface, and the overlay blur no longer cancels it; reduced transparency gets an opaque surface
+- Fix: Sonoma off switches are visible on white surfaces, the active menu option follows the brand color, and Input, Select and Textarea labels share one style
+- Fix: Tahoe declares \`--color-table-*\` with zero specificity, so values an app sets on \`:root\` win again
+- Fix: Select labels no longer get wide letter spacing unless \`useUppercaseLabel\` is set
+
+## v3.11.0
 - Change (visible): the macOS Tahoe theme is redrawn — 13.5px / 1.5 type scale, brand-tinted ambient background, liquid glass on Card, StatCard, PanelCard, Modal, ConfirmDialog, menus and toasts, opaque surfaces on BasicTable and DataTable, solid primary buttons with a brand glow, tinted destructive buttons, 32 / 36 / 44px control heights, tinted alerts and badges, opacity-only skeletons. Every tint derives from \`--color-brand\`
 - Change (visible): on phones, Tahoe modals and confirm dialogs anchor to the bottom edge and the shell padding shrinks; the \`radial\` background follows the brand color instead of a fixed blue
 - Add: menu sections — \`{ type: 'section', name, path }\` in \`menuItems\` renders a group heading in the sidebars and mobile menus; it creates no route and is skipped by the horizontal navs and the dock. Exported as \`MenuSection\` (\`name\`, \`compact\`, \`className\`)

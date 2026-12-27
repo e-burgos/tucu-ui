@@ -13,7 +13,9 @@
 /* ── Modal / Sheet ───────────────────────────────────────────── */
 html.macos [data-tucu='modal'] {
   border-radius: var(--macos-radius-popover);
-  background-color: var(--macos-window-bg);
+  background-color: color-mix(in srgb, #ffffff 86%, transparent);
+  -webkit-backdrop-filter: blur(30px) saturate(1.6);
+  backdrop-filter: blur(30px) saturate(1.6);
   border: 0.5px solid var(--macos-glass-border);
   box-shadow: var(--macos-shadow-window), 0 0 0 0.5px rgba(0, 0, 0, 0.06) inset;
   overflow: hidden;
@@ -27,6 +29,34 @@ html.macos.dark [data-tucu='modal'] {
 /* Modal overlay */
 html.macos [data-tucu='modal-overlay'] {
   background-color: rgba(0, 0, 0, 0.32) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* The blur lives in a pseudo-element: on the overlay itself it would become the
+   backdrop root and the dialog glass would have nothing to blur */
+html.macos [data-tucu='modal-overlay']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html.macos [data-tucu='modal'],
+  html.macos [data-tucu='drawer'],
+  html.macos [data-tucu='modal-overlay']::before {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  html.macos [data-tucu='modal'],
+  html.macos [data-tucu='drawer'] {
+    background-color: var(--macos-glass-regular-bg-opaque);
+  }
 }
 
 html.macos.dark [data-tucu='modal-overlay'] {
@@ -58,6 +88,8 @@ html.macos [data-tucu='modal-footer'] {
 /* ── Drawer ──────────────────────────────────────────────────── */
 html.macos [data-tucu='drawer'] {
   background-color: var(--macos-window-bg);
+  -webkit-backdrop-filter: blur(30px) saturate(1.6);
+  backdrop-filter: blur(30px) saturate(1.6);
   border-left: 0.5px solid var(--macos-separator);
   box-shadow: -4px 0 24px rgba(0, 0, 0, 0.16);
 }
@@ -71,8 +103,8 @@ html.macos.dark [data-tucu='drawer'] {
 html.macos [data-tucu='sidebar'] {
   width: var(--macos-sidebar-width);
   background-color: var(--macos-material-toolbar);
-  backdrop-filter: blur(var(--macos-material-sidebar-blur));
   -webkit-backdrop-filter: blur(var(--macos-material-sidebar-blur));
+  backdrop-filter: blur(var(--macos-material-sidebar-blur));
   border-right: 1px solid var(--macos-separator);
 }
 
