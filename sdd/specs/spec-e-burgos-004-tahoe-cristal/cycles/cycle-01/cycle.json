@@ -15,18 +15,116 @@
     "Mismo resultado en Next.js y Vite",
     "Release 3.11.0 / MCP 0.17.0"
   ],
-  "status": "in-progress",
+  "status": "completed",
   "started_at": "2026-12-26",
-  "completed_at": null,
+  "completed_at": "2026-12-27",
   "documents": {
     "plan": "sdd/specs/spec-e-burgos-004-tahoe-cristal/cycles/cycle-01/plan.md",
     "tasks": "sdd/specs/spec-e-burgos-004-tahoe-cristal/cycles/cycle-01/tasks.json"
   },
   "artifacts": [],
-  "metrics": null,
+  "metrics": {
+    "tasks_total": 5,
+    "tasks_completed": 5,
+    "tasks_skipped": 0,
+    "story_points": 26,
+    "files_created": [
+      "ui/tucu-ui/src/__tests__/layouts/menu-section.test.tsx",
+      "ui/tucu-ui/src/__tests__/themes/tahoe-backdrop-filter-order.test.ts",
+      "ui/tucu-ui/src/components/layouts/menus/menu-section.tsx"
+    ],
+    "files_modified": [
+      "harness/skills/tucu-ui-design/SKILL.md",
+      "tools/mcp-server/CHANGELOG.md",
+      "tools/mcp-server/package.json",
+      "tools/mcp-server/src/resources/changelog.ts",
+      "tools/mcp-server/src/resources/layouts.ts",
+      "tools/mcp-server/src/resources/styling-overrides.ts",
+      "tools/mcp-server/src/resources/tokens.ts",
+      "ui/tucu-docs/src/pages/macos/macos-sections/tahoe/TahoeLayoutSidebarSection.tsx",
+      "ui/tucu-ui/CHANGELOG.md",
+      "ui/tucu-ui/package.json",
+      "ui/tucu-ui/src/assets/css/macos/tahoe/macos-buttons.css",
+      "ui/tucu-ui/src/assets/css/macos/tahoe/macos-cards.css",
+      "ui/tucu-ui/src/assets/css/macos/tahoe/macos-dialogs.css",
+      "ui/tucu-ui/src/assets/css/macos/tahoe/macos-feedback.css",
+      "ui/tucu-ui/src/assets/css/macos/tahoe/macos-foundations.css",
+      "ui/tucu-ui/src/assets/css/macos/tahoe/macos-inputs.css",
+      "ui/tucu-ui/src/assets/css/macos/tahoe/macos-layouts.css",
+      "ui/tucu-ui/src/assets/css/macos/tahoe/macos-liquid-glass.css",
+      "ui/tucu-ui/src/assets/css/macos/tahoe/macos-menus.css",
+      "ui/tucu-ui/src/assets/css/macos/tahoe/macos-misc.css",
+      "ui/tucu-ui/src/assets/css/macos/tahoe/macos-navigation.css",
+      "ui/tucu-ui/src/assets/css/macos/tahoe/macos-selection.css",
+      "ui/tucu-ui/src/assets/css/macos/tahoe/macos-sidebar.css",
+      "ui/tucu-ui/src/assets/css/macos/tahoe/macos-tables.css",
+      "ui/tucu-ui/src/assets/css/macos/tahoe/macos-toolbar.css",
+      "ui/tucu-ui/src/assets/css/macos/tahoe/macos-typography.css",
+      "ui/tucu-ui/src/assets/css/macos/tahoe/macos-window.css",
+      "ui/tucu-ui/src/assets/css/tokens/surfaces.css",
+      "ui/tucu-ui/src/components/dialog/sidebar-menu.tsx",
+      "ui/tucu-ui/src/components/layouts/index.ts",
+      "ui/tucu-ui/src/components/layouts/macos-layout/utils.ts",
+      "ui/tucu-ui/src/components/layouts/menus/expandable-sidebar.tsx",
+      "ui/tucu-ui/src/components/layouts/menus/horizontal-nav-menu.tsx",
+      "ui/tucu-ui/src/components/layouts/menus/menu-item.tsx",
+      "ui/tucu-ui/src/components/macos/sonoma/layout/layout-sidebar-sonoma.tsx",
+      "ui/tucu-ui/src/components/macos/tahoe/controls/macos-tahoe-toast.tsx",
+      "ui/tucu-ui/src/components/macos/tahoe/layout/dock-tahoe.tsx",
+      "ui/tucu-ui/src/components/macos/tahoe/layout/layout-sidebar-tahoe.tsx",
+      "ui/tucu-ui/src/themes/router/components/standalone-app-routes-provider.tsx",
+      "apps/demo/package.json",
+      "ui/tucu-docs/package.json"
+    ],
+    "files_deleted": [],
+    "usage": {
+      "tokens_in": 500000,
+      "tokens_out": 115000,
+      "approx": true,
+      "source": "declared-estimate",
+      "by_tier": {
+        "claude/opus": {
+          "tokens_in": 500000,
+          "tokens_out": 115000,
+          "approx": true,
+          "source": "declared-estimate"
+        }
+      },
+      "by_agent": [
+        {
+          "agent": "orchestrator",
+          "label": "solo",
+          "provider_model": "claude/opus",
+          "tokens_in": 500000,
+          "tokens_out": 115000,
+          "approx": true,
+          "source": "declared-estimate"
+        }
+      ]
+    }
+  },
   "tables_created": [],
   "endpoints_implemented": [],
   "components_created": [],
-  "issues_found": [],
-  "reviewer_report": null
+  "issues_found": [
+    "backdrop-filter declarado antes que -webkit-backdrop-filter: el minificador descartaba la propiedad estándar y el desenfoque no existía en el build. Corregido en Tahoe; Sonoma conserva el orden viejo y el defecto.",
+    "Un overlay con backdrop-filter propio se vuelve backdrop root y anula el vidrio del diálogo: el desenfoque pasó a un ::before."
+  ],
+  "reviewer_report": {
+    "approved": true,
+    "date": "2026-12-27",
+    "tests": {
+      "tucu-ui": "1550 tests en verde (198 archivos)",
+      "tucu-ui-mcp": "240 tests en verde",
+      "checks": "typecheck, lint (0 errores), build, check-use-client, check-entry-isolation y check-built-imports en verde",
+      "browser": "Vite y Next.js con el build local y con 3.11.0 instalado desde npm; claro y oscuro, escritorio y 390px, modal, confirm y toast"
+    },
+    "notes": "Flow lite, un solo actor; el reviewer es el mismo orquestador.",
+    "ca_results": {
+      "CA-001": "passed - estilos computados contrastados con los valores declarados en tokens.css y tahoe-overrides.css de IA Gestión (tipografía, vidrio, radios, alturas, sombras, estados); no se comparó pantalla contra pantalla con la app corriendo. El color de texto sigue saliendo de la paleta del consumidor",
+      "CA-002": "passed - Vite y Next.js con 3.11.0 de npm en claro y oscuro sin errores de consola; 390px revisado en Vite claro y Next oscuro, sin desborde horizontal en Vite",
+      "CA-003": "passed - ver tests",
+      "CA-004": "passed - tucu-ui 3.11.0 y tucu-ui-mcp 0.17.0 en npm"
+    }
+  }
 }

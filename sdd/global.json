@@ -39,9 +39,7 @@
       "cycles_completed": 1,
       "description": "Tonos de componentes por tokens (cycle-01); auth, páginas de error, Lightbox y peso del CSS pasaron al backlog",
       "completed_at": "2026-10-28"
-    }
-  ],
-  "in_progress_modules": [
+    },
     {
       "module": "tahoe-cristal",
       "spec": "spec-e-burgos-004-tahoe-cristal",
@@ -50,9 +48,12 @@
         "libs/tucu-docs",
         "tools/mcp-server"
       ],
-      "description": "Tahoe nativo con el lenguaje visual de IA Gestión"
+      "cycles_completed": 1,
+      "description": "Tema Tahoe con el lenguaje visual de IA Gestión, derivado de la marca, y secciones de menú (3.11.0)",
+      "completed_at": "2026-12-27"
     }
   ],
+  "in_progress_modules": [],
   "pending_modules": [],
   "monorepo": {
     "tool": "Nx",
