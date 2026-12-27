@@ -19,8 +19,12 @@
       "created_in_cycle": "número de ciclo donde se definió por primera vez",
       "updated_in_cycle": "número del último ciclo que lo modificó (null si nunca se actualizó)",
       "description": "qué hace el endpoint",
-      "path_params": ["param1"],
-      "required_headers": ["Header-Name"],
+      "path_params": [
+        "param1"
+      ],
+      "required_headers": [
+        "Header-Name"
+      ],
       "request_body": {},
       "responses": {
         "200": "descripción"

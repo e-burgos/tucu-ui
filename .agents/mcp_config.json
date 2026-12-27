@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "sdd": {
+      "command": "node",
+      "args": [
+        "sdd/scripts/sdd-mcp.mjs"
+      ]
+    }
+  }
+}

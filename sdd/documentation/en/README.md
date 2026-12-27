@@ -51,11 +51,11 @@ Before writing code, a team of **specialized agents** reviews the specification,
 ```
 sdd/
 ├── README.md                          ← Documentation index (es/en)
-├── documentation/                     ← This document + HOW-TO + INSTALL, in es/ and en/
+├── documentation/                     ← This document + HOW-TO + INSTALL + TUCU-UI, in es/ and en/
 ├── global.json                        ← Central project state (modules, stack)
 ├── tasks.json                         ← Tasks INDEX (generated — detail lives in each cycle)
 ├── schemas/                           ← Strict JSON Schemas for ALL registries (machine source)
-│   └── tools.schema.json              ← Shape of sdd/tools.json (rtk switch)
+│   └── tools.schema.json              ← Shape of sdd/tools.json (rtk, claude_mod and tucu_ui switches)
 ├── schema.json                        ← Database schema (updated by the Architect)
 ├── api.json                           ← Implemented API contracts
 ├── components.json                    ← Frontend components created
@@ -107,7 +107,8 @@ sdd/
 │       └── YYYY-MM-DD-[spec-id]-cycle-XX.md
 │
 ├── pricing.json                       ← Costs dashboard rates (traditional hourly + $/MTok per tier)
-├── tools.json                         ← rtk switch (user data — update sdd never touches it)
+├── tools.json                         ← rtk, claude_mod and tucu_ui switches (user data — update sdd never touches it)
+├── integrations/                      ← Installed tucu-ui skill (project data, created on first enable; update sdd never touches it)
 │
 ├── agents/                            ← SDD agent definitions (centralized)
 │   ├── sdd-orchestrator.agent.md
@@ -124,12 +125,28 @@ sdd/
 │   ├── setup-agents.ps1               ← PowerShell script (Windows)
 │   ├── validate-sdd.mjs               ← Registry validator (pnpm sdd:validate)
 │   ├── spec-gate.mjs                  ← Answers SPEC GATE A and B (pnpm sdd:gate)
+│   ├── sdd-use.mjs                    ← Binds this session to a cycle or fix (pnpm sdd:use)
+│   ├── sdd-task.mjs                   ← Opens/closes a task with its usage, no hand-editing of tasks.json (pnpm sdd:task)
+│   ├── sdd-pack.mjs                   ← Builds the context pack of an agent role (pnpm sdd:pack)
+│   ├── sdd-verify.mjs                 ← Verifies a subproject, quick or full, with a machine-wide lease (pnpm sdd:verify)
+│   ├── sdd-release.mjs                ← Releases file leases and notifies (pnpm sdd:release)
+│   ├── sdd-format.mjs                 ← Canonical format of the JSON registries (pnpm sdd:format [--check])
+│   ├── sdd-fix.mjs                    ← Opens and closes a fix with its document and usage (pnpm sdd:fix)
+│   ├── sdd-reserve.mjs                ← Reserves EP-/COMP- ids and a migration prefix per spec (pnpm sdd:reserve)
+│   ├── sdd-merge.mjs                  ← Git merge drivers for the registries (pnpm sdd:merge-drivers)
+│   ├── sdd-mcp.mjs                    ← Kit MCP server: typed tools over these scripts, status and context (pnpm sdd:mcp)
+│   ├── sdd-mcp-setup.mjs              ← Registers the server in .mcp.json, .vscode/mcp.json and .gemini/settings.json (pnpm sdd:mcp)
+│   ├── sdd-branch.mjs                 ← Cycle branch per profile (pnpm sdd:branch)
+│   ├── sdd-pr.mjs                     ← Cycle PR with the reviewer summary (pnpm sdd:pr)
 │   ├── rebuild-tasks-index.mjs        ← Regenerates the tasks index (pnpm sdd:rebuild-tasks-index)
 │   ├── rebuild-catalog.mjs            ← Regenerates the viewer manifest (pnpm sdd:rebuild-catalog)
 │   ├── setup-rtk.mjs                  ← Installs/merges the rtk hooks (pnpm sdd:rtk)
 │   ├── rtk-hook.mjs                   ← Bridge the hooks call; on any failure the command passes through
 │   ├── rtk-common.mjs                 ← rtk helpers (pinned version, binary resolution)
-│   └── rule-zero-hook.mjs             ← SessionStart hook (Claude Code): re-injects rule zero (model/effort/context)
+│   ├── sdd-tucu.mjs                   ← tucu-ui switch (pnpm sdd:tucu)
+│   ├── tucu-ui-common.mjs             ← tucu-ui helpers (pinned version, skill links)
+│   ├── mcp-config.mjs                 ← MCP entry merge across the three harness files
+│   └── rule-zero-hook.mjs             ← SessionStart hook: re-injects rule zero (Claude Code); in Gemini CLI only the sdd MCP status line
 │
 ├── templates/                         ← Scaffolding blueprints (NOT Nx projects)
 │   ├── nx-workspace/                  ← Root config: nx.json, package.json, npmrc, pnpm-workspace
@@ -137,14 +154,19 @@ sdd/
 │   ├── apps/java-api/                 ← Spring Boot app under Nx (Nx does not generate it)
 │   └── libs/ts-lib/                   ← Shared TypeScript lib
 │
-├── dual-harness/                      ← LAYER 1 — source of truth for the root AGENTS.md, CLAUDE.md and GEMINI.md
-│   ├── AGENTS.md                      ← Instructions for GitHub Copilot Agents
-│   ├── CLAUDE.md                      ← Instructions for Claude Code
-│   ├── GEMINI.md                      ← Instructions for Antigravity IDE and Gemini CLI
+├── dual-harness/                      ← LAYER 1 — core (< 6 KB) of the root AGENTS.md, CLAUDE.md and GEMINI.md
+│   ├── AGENTS.md                      ← Core for GitHub Copilot Agents
+│   ├── CLAUDE.md                      ← Core for Claude Code
+│   ├── GEMINI.md                      ← Core for Antigravity IDE and Gemini CLI
+│   │                                    (the repo's own instructions go in project.md, which the kit does not ship)
 │   ├── copilot-instructions.md        ← Seed for .github/copilot-instructions.md (copied by setup:agents)
 │   └── rules/                         ← LAYER 2 — read on demand; also the always-on Antigravity rules
 │       ├── sdd-gates.md               ← CANONICAL SOURCE for the gates (SPEC GATE A/B, flows, FIX GATE)
-│       ├── sdd-model-budget.md        ← CANONICAL SOURCE for the telemetry contract
+│       ├── sdd-model-budget.md        ← CANONICAL SOURCE for model tiers and the telemetry contract
+│       ├── sdd-execution.md           ← Running a cycle: blocks, sdd:task, sdd:verify
+│       ├── sdd-context.md             ← Close: context fragments, CONTEXT and MEMORY GATE
+│       ├── sdd-tools.md               ← graphify, rtk, sdd-mod, tucu-ui, video-maker
+│       ├── sdd-workspace.md           ← Workspace check, pnpm/Nx invariants
 │       └── sdd-code-style.md          ← Comment-free code
 │
 ├── prompts/                           ← Entry prompts for agents
@@ -173,10 +195,15 @@ sdd/
     ├── sdd-reviewer/
     ├── init-nx-workspace/             ← Workspace bootstrap (checked at session start)
     ├── scaffold-nx/                   ← New apps/libs in an already-assembled workspace
+    ├── sdd-kit/                       ← Playbooks to operate the kit by situation and by role (`sdd` MCP or `pnpm sdd:*`)
     ├── setup-graphify/                ← Opt-in installer for the knowledge graph
     ├── generate-springboot-api/
     ├── generate-api-contract/
     ├── generate-react-component/
+    ├── crafted-motion/                ← Graphic motion for React/Next frontends
+    ├── design-languages/              ← Visual languages: method + Sky Console + Liquid Glass
+    ├── tucu-ui-pro/                   ← tucu-ui like a pro: setup, theming, props and pitfalls
+    ├── nx-migration/                  ← Migrate Nx one major at a time: method, command and per-version pitfalls
     ├── generate-nestjs-module/
     └── generate-prisma-schema/
 ```
@@ -243,7 +270,9 @@ GEMINI.md  (root)        → symlink to sdd/dual-harness/GEMINI.md
 ```
 
 > `.github/skills/` and `.github/prompts/` use individual symlinks so as to **not overwrite** existing Nx and Copilot files.  
-> `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` at the root are symlinks: **always** edit in `sdd/dual-harness/`.
+> `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` at the root are symlinks to the kit's core: do not edit them.
+> Your repo's own instructions go in `sdd/dual-harness/project.md` (project data: the kit does not ship it
+> and `update sdd` never touches it); the core imports it.
 > `.github/copilot-instructions.md` is a real file on purpose: GitHub's server-side readers
 > (Copilot code review) do not follow symlinks. `pnpm setup:agents` **seeds** it from
 > `sdd/dual-harness/copilot-instructions.md` **only if it does not exist**; an existing file is
@@ -262,8 +291,10 @@ GEMINI.md  (root)        → symlink to sdd/dual-harness/GEMINI.md
 | Copilot coding agent (cloud)      | `AGENTS.md` (+ `CLAUDE.md` fallback), `.github/agents/*.agent.md`, `.github/skills/*/SKILL.md` — clones on Linux, symlinks resolve       | ✅             |
 | VS Code Copilot Chat              | `.github/prompts/*.prompt.md`, custom agents, Agent Skills                                                                               | ✅             |
 | Copilot code review (server-side) | `.github/copilot-instructions.md` (real file)                                                                                            | ✅             |
-| Antigravity IDE                   | `GEMINI.md`, `.agents/rules/*.md`, `.agents/skills/*/SKILL.md`, `.agent/workflows/*.md` (as `/<prompt>` workflows)                       | ✅             |
-| Gemini CLI                        | `GEMINI.md` (+ `AGENTS.md`, via the merged `.gemini/settings.json`), `.agents/skills/*/SKILL.md`, `.gemini/commands/*.toml` (as `/<prompt>` commands) | ✅ |
+| Antigravity IDE                   | `GEMINI.md`, `.agents/rules/*.md`, `.agents/skills/*/SKILL.md`, `.agent/workflows/*.md` (as `/<prompt>` workflows); user-level `sdd` MCP in `~/.gemini/config/mcp_config.json` (with `pnpm sdd:mcp --install`: this is the route the IDE loads; the project `.agents/mcp_config.json` is written too, but Antigravity IDE 2.9 does not read it) | ✅ |
+| Gemini CLI                        | `GEMINI.md` (+ `AGENTS.md`, via the merged `.gemini/settings.json`), `.agents/skills/*/SKILL.md`, `.gemini/commands/*.toml` (as `/<prompt>` commands); in `.gemini/settings.json`: the `sdd` MCP, the rtk `BeforeTool` hook and a `SessionStart` hook with the `sdd` MCP status | ✅ |
+
+> Gemini CLI and Antigravity get no native subagents: the kit does not generate `.gemini/agents/`.
 | Windows without Developer Mode    | git checkout leaves the symlinks as text files → run `pnpm setup:agents` (creates junctions)                                             | ⚠️ mandatory   |
 
 > ⛔ Each skill's file is named **`SKILL.md` in UPPERCASE** — the Agent Skills standard that
@@ -341,6 +372,68 @@ spec from `draft` to `in-progress`. Only the reviewer later moves it to `status:
 | B5  | `constitution.md` for every subproject in `cycle.json → apps[]`                                         |
 
 **`BLOCKED` → zero lines of code** until what the script points at is completed.
+
+**Parallel sessions.** Several specs may each have an `in-progress` cycle at once (A3: one per
+spec). Each session binds to one unit —a cycle, a fix or a spec in preparation— through the
+`SDD-BIND` line (carrying the worktree) that an `APPROVED` GATE A or GATE B prints, through
+`pnpm sdd:use <spec> [cycle-XX]` / `pnpm sdd:use <FIX-id>` run from the unit's worktree, or on its
+own when it writes a document of the spec, when there is a single open unit or when the branch names
+the spec (rule ①: the `Unidad SDD → …` line). With the Claude Code mod on, the band shows "this session /
+others" and, when unbound with several open units, code edits are rejected listing the units. The
+registry is local (`<git-common-dir>/sdd-sessions/`, outside git); with the mod off nothing
+changes. Studio shows every running unit.
+With the mod on, every code file a session edits is **leased** to it (`locks/` in the same
+registry): another session in the same folder does not edit it (from another worktree, only a
+warning), leaves a request in the holder's **inbox**, and the holder sees it on its next action.
+`pnpm sdd:release <file…>` releases and notifies; `--list` shows the leases. Studio shows each
+unit's leased files and who asks for them.
+
+**Integrating parallel specs.** Every spec worked in its own worktree adds rows to the same
+registries. The kit's merge drivers (`sdd/.gitattributes`, registered in `.git/config` by
+`setup-agents`, `pnpm sdd:merge-drivers` or `harness configure merge-drivers`) merge
+`global.json`, `api.json`, `components.json`, `schema.json`, `fixes.json`, `reservations.json` and
+`specs/index.json` by id (additions from both sides, one-sided changes, `changelog` united) and the
+subproject table of `context/constitution.md` row by row; a conflict is left only when the same
+field changed differently on both sides. `tasks.json` and `catalog.json` are regenerated after the
+merge (`pnpm sdd:rebuild-tasks-index && pnpm sdd:rebuild-catalog`). Before opening each session,
+`pnpm sdd:reserve <spec> --ep N --comp N --migration` reserves free `EP-`/`COMP-` ranges for the
+spec's app and a migration prefix (`sdd/reservations.json`, looking at every worktree);
+`sdd:validate` warns —or fails with `"policy": "error"`— when a spec uses ids outside its
+reservation or inside another one, and the reservation is released when the spec closes
+(`pnpm sdd:reserve prune`).
+
+**Kit MCP server.** `sdd/scripts/sdd-mcp.mjs` exposes as typed tools (`sdd_use`, `sdd_gate`,
+`sdd_task_start|done`, `sdd_fix_open|close`, `sdd_reserve*`, `sdd_validate`, `sdd_verify`,
+`sdd_format*`, `sdd_pack`…) the same scripts you run with `pnpm sdd:*`, following the catalog
+`sdd/commands.json`: it validates the arguments before running and returns the script's JSON, so
+the agent never builds flags by shell. It adds `sdd_projects`, `sdd_status` (state in a few lines),
+`sdd_context` (the `sdd:pack` pack of a role) and the `sdd://<project>/…` resources.
+`setup-agents` registers it as `sdd` in `.mcp.json`, `.vscode/mcp.json` and `.gemini/settings.json`
+(`pnpm sdd:mcp` repeats it, `--status` does a real `initialize` and `--disable` turns it off:
+`sdd/tools.json → sdd_mcp`). With the Claude Code mod, `mcp__sdd__sdd_use|gate|fix_open` bind the
+session just like the shell.
+
+**Machine-wide MCP.** `pnpm sdd:mcp --install` (or `harness mcp install` from any folder) copies the server
+to `~/.sdd-harness/mcp/server/` and registers it at user level as `sdd` in the agents present on the
+machine: Claude Code (`claude mcp add --scope user`), Gemini CLI
+(`~/.gemini/settings.json`), Antigravity (`~/.gemini/config/mcp_config.json`), VS Code (user `mcp.json`) and Codex CLI (`~/.codex/config.toml`), so the kit
+also answers outside a repo and across projects (`~/.sdd-harness/projects.json`). `harness init` and
+`harness update sdd` ask once per machine (only with a TTY and without `-y`; the answer is kept in
+`~/.sdd-harness/config.json`). With the decision `accepted`, `setup-agents` repairs on its own: it upgrades
+the server when the kit's is newer (never downgrades), re-registers where missing and records the project.
+`pnpm sdd:mcp --status` (or `harness mcp status`) shows the decision, version, registration per agent and
+whether the server answers; `--uninstall` (or `harness mcp uninstall`) undoes everything machine-level. `SDD_HARNESS_HOME` redirects the
+install folder (default `~/.sdd-harness`) and `SDD_USER_HOME` redirects the `~` where the agents are registered:
+tests and CI use them so the real machine is not touched.
+None of this blocks: a failure leaves a one-line warning and the `pnpm sdd:*` scripts keep working. The
+rule-zero hook prints the state in one line when the session starts.
+
+**GitHub.** `harness github connect` creates the repo with your `gh` (private by default), pushes the
+kit CI (`.github/workflows/sdd-validate.yml`) and, only if you ask (`--protect` or
+`harness github protect`), requires `sdd:validate` as a status check. With a branch per cycle
+(profile `team`, or `github.branch_per_cycle` in `global.json`), `pnpm sdd:branch <spec> cycle-XX`
+creates `feat/<slug>-cycle-XX` when the cycle opens and `pnpm sdd:pr <spec> cycle-XX` prepares the
+PR at close (`--yes` pushes and opens it). `harness github status` shows the state.
 
 ### Cycle flow — full · reduced · lite
 
@@ -493,7 +586,7 @@ tokens. Two layers with asymmetric read cost by design:
   line of `lessons.md` (Process / Technique / Cost) and deletes what it distilled.
   `pnpm sdd:validate` warns when that is pending.
 - Journal naming is identical to the context fragments → unique by construction,
-  no merge conflicts. Full rule: the dual-harness 🧠 section.
+  no merge conflicts. Full rule: `sdd/dual-harness/rules/sdd-context.md`.
 
 Related: on closing each cycle the reviewer records the **usage telemetry**
 (`cycle.json → metrics.usage`: tokens per provider/tier via `by_tier`, minutes) that
@@ -656,20 +749,20 @@ Each cycle generates these files in `sdd/specs/spec-[author]-[NNN]-[slug]/cycles
                         │ YES
                         ▼
 [4] BACKEND IMPLEMENTOR
-    Reads cycle-XX/tasks.json + architect.md → implements one task at a time
-    Writes code + tests → marks the task "done" in cycle-XX/tasks.json
-    Updates api.json (status: "implemented") + rebuild-index + sdd:validate
+    Reads cycle-XX/tasks.json + architect.md → implements its block, one task at a time
+    Writes code + tests + sdd:verify quick → commit; the orchestrator closes the task with sdd:task
+    Updates api.json (status: "implemented")
                         │ (all backend tasks done)
                         ▼
 [5] FRONTEND IMPLEMENTOR
-    Reads cycle-XX/tasks.json + api.json → implements one task at a time
-    Writes UI components + tests → marks the task "done"
-    Updates components.json + rebuild-index + sdd:validate
+    Reads cycle-XX/tasks.json + api.json → implements its block, one task at a time
+    Writes UI components + tests + sdd:verify quick → commit; the orchestrator closes the task with sdd:task
+    Updates components.json
                         │ (all frontend tasks done)
                         ▼
 [6] REVIEWER
     ⛔ VALIDATION GATE: pnpm sdd:validate BEFORE and AFTER the close
-    Verifies artifacts + runs build/tests/lint
+    Verifies artifacts + sdd:verify <app> full --reuse
     Validates RF and RNF compliance (ca_results per CA-[NNN])
     Updates cycle.json (status: "completed" + reviewer_report)
     Moves the module to completed_modules + closes the spec in index.json
@@ -729,6 +822,7 @@ Skills are specialized micro-agents invoked with `/skill [name]`.
 
 | Skill                   | Purpose                                                                        |
 | ----------------------- | ------------------------------------------------------------------------------ |
+| `sdd-kit`               | How to operate the kit: playbooks by situation and by role, each step with the `sdd_*` MCP tool and its `pnpm sdd:*` |
 | `sdd-orchestrator`      | Validate specs, run gates, create briefs                                       |
 | `sdd-functional`        | Generate user stories from the spec                                            |
 | `sdd-planner`           | Decompose stories into estimated `TASK-[NNN]` tasks                            |
@@ -762,6 +856,10 @@ Skills are specialized micro-agents invoked with `/skill [name]`.
 | `generate-springboot-api`  | Generates a full Spring Boot module (controller/service/repo/tests) |
 | `generate-api-contract`    | Generates OpenAPI contracts, DTOs and mappers                       |
 | `generate-react-component` | Generates a React component with typed props and tests              |
+| `crafted-motion`           | Graphic motion in React/Next: CSS / framer-motion / GSAP / WebGL layers, tokens, recipes, wizards and QA |
+| `tucu-ui-pro`              | tucu-ui in React/Next: setup (Vite, Next 16, own Tailwind), theming, catalog with valid props and runtime-crashing pitfalls |
+| `design-languages`         | Visual language for any project: a method to derive it plus replicable recipes for Sky Console (Display Ads) and Liquid Glass (ópticagestión) |
+| `nx-migration`             | Nx migration by majors (22→23→24): method, SDD fix, checklist, per-version pitfalls and TypeScript 7 |
 | `generate-nestjs-module`   | Generates a NestJS module (reserved for future projects)            |
 | `generate-prisma-schema`   | Generates a Prisma schema (reserved for future projects)            |
 
@@ -973,10 +1071,10 @@ FUNCTIONAL ──── (parallel) ──── PLANNER ──── (parallel) 
     ↓
 [GATE CHECK: brief + functional + planner + architect + tasks.json + cycle.json ready]
     ↓
-BACKEND IMPLEMENTOR (task by task)
-    ↓ (all backend tasks done)
-FRONTEND IMPLEMENTOR (task by task)
-    ↓ (all frontend tasks done)
+BACKEND IMPLEMENTOR (one agent per block; the orchestrator closes each task with sdd:task)
+    ↓ (all backend blocks done)
+FRONTEND IMPLEMENTOR (per block)
+    ↓ (all frontend blocks done)
 REVIEWER (VALIDATION GATE + cycle close)
 ```
 
@@ -1063,7 +1161,8 @@ model names are not guaranteed stable — they are editable in each agent's `mod
 (`sdd/agents/*.agent.md`) and in `sdd/pricing.json`. Enforcement differs per provider (Claude
 Code sets `model`/`effort` programmatically, Copilot pins `model:` on the SDD agents,
 Antigravity asks the user to switch the dropdown, Gemini CLI picks the model per session) —
-full detail in `sdd/dual-harness/{CLAUDE,AGENTS,GEMINI}.md` → ⚙️ section.
+full detail in `sdd/dual-harness/rules/sdd-model-budget.md`. **Maximum is not the default for hard work**:
+before choosing that tier, rule zero requires deciding "maximum or high" and writing why high is not enough.
 
 ### 6. graphify — optional
 
@@ -1094,6 +1193,41 @@ reading is untouched. It ships **on by default since kit v0.12.0**, with zero de
 - **Numbers**: `rtk gain --project`, or `pnpm sdd:docs` → Costs → **RTK** tab. They are estimates
   (bytes ÷ 4), not billing.
 
+### 8. tucu-ui — design skill and MCP (optional, off by default)
+
+For repos with a React or Next frontend. `pnpm sdd:tucu -- --enable` installs the `tucu-ui-design`
+skill in `sdd/integrations/skills/tucu-ui-design/`, links it into `.claude/skills`,
+`.github/skills` and `.agents/skills`, and adds the `tucu-ui` MCP (pinned version) to `.mcp.json`,
+`.vscode/mcp.json` and `.gemini/settings.json` **without overwriting** your servers or your own
+entries.
+
+- **Switch**: `tucu_ui` in `sdd/tools.json` (`enabled`, `skill`, `mcp`, `version`). It is project
+  data: `harness update sdd` does not overwrite it, nor does it touch `sdd/integrations/`.
+- **Who decides**: the developer. The agent never turns it on or off by itself; the sdd-steward
+  operates it on request.
+- **Commands**: `pnpm sdd:tucu -- --status | --enable | --disable` (`--parts`, `--force`, `--purge`).
+  Only `--enable` without the skill installed needs network.
+- **From the CLI**: `harness init --tucu-ui | --no-tucu-ui`. `harness configure sdd --tucu-ui` is only for repos without the kit (if `sdd/` exists it asks to reset it entirely); with the kit installed use `pnpm sdd:tucu -- --enable`.
+- **Validator**: `pnpm sdd:validate` warns (never fails) about missing links or MCP entries.
+
+Full detail, per-harness map and the Windows note: [TUCU-UI.md](TUCU-UI.md).
+
+### 9. video-maker — product videos (optional, off by default)
+
+To produce promos, reels, explainers or tutorials of the product with the local video-maker
+studio. `pnpm sdd:video -- --enable` declares the `video-maker@video-maker` plugin in
+`.claude/settings.json` (Claude Code: skills + its own MCP) and adds the `video-maker` MCP (pinned
+version) to `.vscode/mcp.json` and `.gemini/settings.json` **without overwriting** your own entries.
+
+- **Switch**: `video_maker` in `sdd/tools.json` (`enabled`, `plugin`, `mcp`, `version`). Project
+  data: `harness update sdd` never overwrites it.
+- **Who decides**: the dev; the sdd-steward operates it on request.
+- **Commands**: `pnpm sdd:video -- --status | --enable | --disable` (`--parts=plugin,mcp`). No network.
+- **Requirements**: Node 22+ and the video-maker studio running.
+- **From the CLI**: `harness init --video-maker | --no-video-maker`.
+
+Details, end-to-end flow and traps: [VIDEO-MAKER.md](VIDEO-MAKER.md).
+
 ---
 
 ## Quick reference
@@ -1115,8 +1249,12 @@ reading is untouched. It ships **on by default since kit v0.12.0**, with zero de
 | `sdd/components.json`           | Frontend components                                  |
 | `sdd/fixes.json`                | Fixes registry (FIX GATE)                            |
 | `sdd/agents/`                   | **Centralized agent definitions (v2.0)**             |
-| `sdd/dual-harness/rules/`       | Layer 2: canonical gates (`sdd-gates.md`) and telemetry (`sdd-model-budget.md`) |
+| `sdd/dual-harness/rules/`       | Layer 2, on demand: gates, execution, context, workspace, tools, tiers and telemetry, style |
+| `sdd/dual-harness/project.md`   | The repo's own instructions (project data; imported by the core) |
+| `sdd/verify.json`               | `quick`/`full` commands per subproject for `pnpm sdd:verify` (project data) |
 | `sdd/scripts/spec-gate.mjs`     | SPEC GATE as a command (`pnpm sdd:gate`)             |
+| `sdd/scripts/sdd-verify.mjs`, `sdd-task.mjs`, `sdd-pack.mjs` | `pnpm sdd:verify`, `pnpm sdd:task` and `pnpm sdd:pack` |
+| `sdd/packs.json`                | What goes into each role's context pack (`pnpm sdd:pack`; kit file) |
 | `sdd/context/**/updates/`       | Additive context fragments (anti merge-conflict)     |
 | `sdd/docs/`                     | SDD viewer in vanilla JS (`pnpm sdd:docs`)           |
 | `sdd/tools.json`                | rtk switch (user data)                               |
@@ -1185,6 +1323,16 @@ pnpm sdd:gate <spec-id|slug> cycle-01
 
 # Validate ALL the SDD registries against their schemas
 pnpm sdd:validate
+
+# Verify a subproject (quick per task, full per block; --init seeds sdd/verify.json)
+pnpm sdd:verify <app> quick|full
+pnpm sdd:verify --init
+
+# Open/close a task with its usage (no hand-editing of tasks.json)
+pnpm sdd:task <spec-id|slug> cycle-01 TASK-001 start|done …
+
+# Context pack of a role (see HOW-TO-USE-SDD)
+pnpm sdd:pack <spec-id|slug> cycle-01 <role> [B-NN]
 
 # rtk state (switch, binary and hooks)
 pnpm sdd:rtk -- --status

@@ -9,6 +9,16 @@ import { fileURLToPath } from 'url';
 import { execFileSync } from 'child_process';
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
+import { unresolvedExplicitRefs } from './lib/pack.mjs';
+import {
+  KINDS as RESERVATION_KINDS,
+  closedReservations,
+  overlapProblems,
+  registryItems,
+  usageProblems,
+} from './lib/reservations.mjs';
+import { isCanonicalJson } from './lib/registry-format.mjs';
+import { listRegistryFiles } from './lib/registry-files.mjs';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 
@@ -46,8 +56,10 @@ const warnings = [];
 const warn = (file, msg) => warnings.push(`${file}: ${msg}`);
 
 function loadJson(path) {
-  return JSON.parse(readFileSync(path, 'utf8'));
+  return JSON.parse(readFileSync(path, 'utf8').replace(/^﻿/, ''));
 }
+
+const CLOSING = process.argv.includes('--closing');
 
 const sample = (files) =>
   files.slice(0, 3).join(', ') + (files.length > 3 ? `, +${files.length - 3} more` : '');
@@ -115,6 +127,35 @@ const cycles = new Map(
 const cycleTasks = new Map(
   cycleTasksFiles.map((f) => [f, validate(f, 'cycle-tasks.schema.json')]),
 );
+
+const TECH_DECISIONS_HEADING_RE = /^(#{1,6})\s+(?:\d+(?:\.\d+)*\.?\s+)?(decisiones t[eé]cnicas|technical decisions)\b.*$/im;
+
+function technicalDecisionsSection(markdown) {
+  const heading = TECH_DECISIONS_HEADING_RE.exec(markdown);
+  if (!heading) return '';
+  const rest = markdown.slice(heading.index + heading[0].length);
+  const next = new RegExp(`^#{1,${heading[1].length}}\\s`, 'm').exec(rest);
+  return (next ? rest.slice(0, next.index) : rest).trim();
+}
+
+const literalPattern = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+const mentionsName = (section, name) => new RegExp(`(?<![\\w-])${literalPattern(name)}(?![\\w-])`, 'iu').test(section);
+
+function growthNames(items) {
+  return (items ?? [])
+    .map((item) => (typeof item === 'string' ? item : (item?.id ?? item?.name)))
+    .filter((name) => typeof name === 'string' && name.length > 0);
+}
+
+function planJustifiesGrowth(cycleDir, cycle) {
+  const planPath = join(cycleDir, 'plan.md');
+  if (!existsSync(planPath)) return false;
+  const section = technicalDecisionsSection(readFileSync(planPath, 'utf8'));
+  if (!section) return false;
+  const names = [...growthNames(cycle.tables_created), ...growthNames(cycle.endpoints_implemented)];
+  return names.length > 0 && names.every((name) => mentionsName(section, name));
+}
 
 // ---- 2. Per-cycle task rules ----
 // reduced (refactor without stories) and lite (single actor, plan.md) may leave user_stories empty.
@@ -369,7 +410,7 @@ for (const [file, c] of cycles) {
     if (!existsSync(join(cycleDir, 'plan.md')))
       warn(file, 'flow: lite without plan.md — the lite cycle document (objective, stories, tasks, decisions) is missing');
     const grew = (c.tables_created?.length ?? 0) + (c.endpoints_implemented?.length ?? 0);
-    if (c.status === 'completed' && grew > 0)
+    if (c.status === 'completed' && grew > 0 && !planJustifiesGrowth(cycleDir, c))
       warn(
         file,
         `flow: lite created ${c.tables_created.length} table(s) / ${c.endpoints_implemented.length} endpoint(s) — contracts other subprojects consume deserve a full cycle: open the next cycle of this spec as flow: full`,
@@ -592,6 +633,7 @@ const MEMORY_JOURNAL_DIR = join(SDD, 'memory', 'journal');
 const MEMORY_LESSONS = join(SDD, 'memory', 'lessons.md');
 const DISTILLATION_THRESHOLD = 5;
 const LESSONS_LINE_CAP = 120;
+let journalNote = null;
 
 if (existsSync(MEMORY_JOURNAL_DIR)) {
   const entries = readdirSync(MEMORY_JOURNAL_DIR).filter(
@@ -606,10 +648,12 @@ if (existsSync(MEMORY_JOURNAL_DIR)) {
     }
   }
   if (entries.length >= DISTILLATION_THRESHOLD) {
-    warn(
-      'memory/journal',
-      `${entries.length} journal entries accumulated (>= ${DISTILLATION_THRESHOLD}) — due for distillation into memory/lessons.md (orchestrator, single actor)`,
-    );
+    if (CLOSING)
+      warn(
+        'memory/journal',
+        `${entries.length} journal entries accumulated (>= ${DISTILLATION_THRESHOLD}) — due for distillation into memory/lessons.md (orchestrator, single actor)`,
+      );
+    else journalNote = `ℹ memory/journal: ${entries.length} entries — distill at the next cycle close`;
   }
 }
 
@@ -630,7 +674,122 @@ if (existsSync(join(SDD, 'pricing.json'))) {
 
 // ---- 12. Tools (rtk switch) — ships with the kit since v0.12; absence is not an error ----
 if (existsSync(join(SDD, 'tools.json'))) {
-  validate('tools.json', 'tools.schema.json');
+  const toolsDoc = validate('tools.json', 'tools.schema.json');
+  let tucu = null;
+  try {
+    tucu = await import(new URL('./tucu-ui-common.mjs', import.meta.url));
+  } catch {
+    tucu = null;
+  }
+  const section = toolsDoc?.tucu_ui;
+  if (tucu && section && typeof section === 'object' && !Array.isArray(section)) {
+    try {
+      const repair = 'run pnpm sdd:tucu -- --enable';
+      const linkHarness = { '.claude/skills': 'Claude Code', '.github/skills': 'Copilot', '.agents/skills': 'Gemini CLI, Antigravity' };
+      const mcpHarness = { '.mcp.json': 'Claude Code', '.vscode/mcp.json': 'Copilot', '.gemini/settings.json': 'Gemini CLI, Antigravity' };
+      const mcpProblem = {
+        missing: 'has no tucu-ui entry',
+        'no-file': 'does not exist',
+        broken: 'is not valid JSON',
+        'invalid-container': 'has a servers section that is not an object',
+      };
+      const status = tucu.tucuUiStatus(REPO, toolsDoc);
+      for (const key of status.unknown_keys) {
+        warn('tools.json', `tucu_ui.${key} is not a known setting (${tucu.TUCU_UI_KNOWN_KEYS.join(', ')}) — ignored`);
+      }
+      if (status.enabled && status.state !== 'off') {
+        if (status.parts.skill) {
+          if (!status.skill.installed) {
+            warn('tools.json', `tucu_ui on but ${status.skill.dir} is missing or incomplete — ${repair}`);
+          }
+          for (const [dir, state] of Object.entries(status.skill.links)) {
+            if (state === 'missing') {
+              warn('tools.json', `tucu_ui on but ${dir}/${tucu.TUCU_UI_SKILL_NAME} is not linked (${linkHarness[dir]}) — ${repair}`);
+            } else if (state === 'foreign') {
+              warn('tools.json', `tucu_ui on but ${dir}/${tucu.TUCU_UI_SKILL_NAME} is not the kit's link (kept as is)`);
+            }
+          }
+        }
+        if (status.parts.mcp) {
+          for (const [file, state] of Object.entries(status.mcp)) {
+            if (mcpProblem[state]) {
+              warn('tools.json', `tucu_ui on but ${file} ${mcpProblem[state]} (${mcpHarness[file]}) — ${repair}`);
+            }
+          }
+        }
+        if (status.update_available) {
+          warn(
+            'tools.json',
+            `tucu_ui uses ${tucu.TUCU_UI_PACKAGE} ${status.version}, the kit pins ${status.kit_version} — pnpm sdd:tucu -- --enable --force to upgrade`,
+          );
+        }
+      }
+    } catch {
+      tucu = null;
+    }
+  }
+  let video = null;
+  try {
+    video = await import(new URL('./video-maker-common.mjs', import.meta.url));
+  } catch {
+    video = null;
+  }
+  const videoSection = toolsDoc?.video_maker;
+  if (video && videoSection && typeof videoSection === 'object' && !Array.isArray(videoSection)) {
+    try {
+      const repair = 'run pnpm sdd:video -- --enable';
+      const mcpHarness = { '.vscode/mcp.json': 'Copilot', '.gemini/settings.json': 'Gemini CLI, Antigravity' };
+      const problem = {
+        missing: 'has no video-maker entry',
+        'no-file': 'does not exist',
+        broken: 'is not valid JSON',
+        'invalid-container': 'has a section that is not an object',
+      };
+      const status = video.videoMakerStatus(REPO, toolsDoc);
+      for (const key of status.unknown_keys) {
+        warn('tools.json', `video_maker.${key} is not a known setting (${video.VIDEO_MAKER_KNOWN_KEYS.join(', ')}) — ignored`);
+      }
+      if (status.enabled && status.state !== 'off') {
+        if (status.parts.plugin && problem[status.plugin.state]) {
+          warn('tools.json', `video_maker on but ${status.plugin.file} ${problem[status.plugin.state]} (Claude Code plugin) — ${repair}`);
+        }
+        if (status.parts.mcp) {
+          for (const [file, state] of Object.entries(status.mcp)) {
+            if (problem[state]) {
+              warn('tools.json', `video_maker on but ${file} ${problem[state]} (${mcpHarness[file]}) — ${repair}`);
+            }
+          }
+        }
+        if (status.update_available) {
+          warn(
+            'tools.json',
+            `video_maker uses ${video.VIDEO_MAKER_PACKAGE} ${status.version}, the kit pins ${status.kit_version} — pnpm sdd:video -- --enable --force to upgrade`,
+          );
+        }
+      }
+    } catch {
+      video = null;
+    }
+  }
+  try {
+    const mcp = await import(new URL('./lib/mcp-register.mjs', import.meta.url));
+    if (mcp.sddMcpEnabled(toolsDoc)) {
+      const harness = Object.fromEntries((mcp.SDD_MCP_TARGETS ?? []).map((target) => [target.file, target.label]));
+      const states = Object.entries(mcp.registrationStates(REPO));
+      const filesIn = (wanted) => states.filter(([, state]) => wanted.includes(state)).map(([file]) => (harness[file] ? `${file} (${harness[file]})` : file));
+      const missing = filesIn(['missing']);
+      if (missing.length > 0) {
+        warn('tools.json', `sdd_mcp on but the "sdd" server is not registered in ${missing.join(', ')} — run pnpm sdd:mcp --project`);
+      }
+      const unreadable = filesIn(['broken', 'invalid-container']);
+      if (unreadable.length > 0) {
+        warn(
+          'tools.json',
+          `sdd_mcp on but ${unreadable.join(', ')} could not be parsed (comments or a malformed server section?) — the kit left it untouched: add the "sdd" server by hand (command "node", args ["sdd/scripts/sdd-mcp.mjs"])`,
+        );
+      }
+    }
+  } catch {}
 }
 
 // ---- 12b. Rule zero (model/effort/context) — warning only: repos from before v0.17 lack it ----
@@ -645,6 +804,11 @@ if (existsSync(join(SDD, 'tools.json'))) {
       warn(
         name,
         'rule-zero block (<!-- regla-cero:start/end -->) is missing — run `harness update sdd` (a hybrid file keeps your copy; the kit version lands next to it as *.new)',
+      );
+    else if (!text.slice(text.indexOf(START), text.indexOf(END)).includes('REGLA UNO'))
+      warn(
+        name,
+        'rule one (the session declares and binds its SDD unit: `Unidad SDD → …` + `pnpm sdd:use`) is missing from the rule-zero block — run `harness update sdd` and merge the *.new',
       );
   }
   const claudeSettings = join(REPO, '.claude', 'settings.json');
@@ -664,6 +828,149 @@ if (existsSync(join(SDD, 'tools.json'))) {
       warn(
         '.claude/settings.json',
         'SessionStart hook for rule zero is missing — run `pnpm setup:agents` (installs sdd/scripts/rule-zero-hook.mjs so the model/effort rule is re-injected on every session start)',
+      );
+  }
+}
+
+if (existsSync(join(SDD, 'commands.json'))) {
+  const catalogDoc = validate('commands.json', 'commands.schema.json');
+  const packagePath = join(REPO, 'package.json');
+  if (Array.isArray(catalogDoc?.commands) && existsSync(packagePath)) {
+    let scripts = null;
+    try {
+      scripts = loadJson(packagePath).scripts ?? {};
+    } catch {
+      scripts = null;
+    }
+    const missingScripts = scripts && [...new Set(catalogDoc.commands.map((command) => command.pnpm))].filter((name) => !(name in scripts));
+    if (missingScripts?.length) {
+      warn('commands.json', `package.json has no script ${sample(missingScripts.map((name) => `"${name}"`))} — run harness update sdd`);
+    }
+  }
+}
+
+// ---- 12c. Execution blocks, verify.json and core size — all optional, warnings only ----
+{
+  const DEFAULT_BLOCK_CAPS = { tasks: 4, points: 12 };
+  let blockCaps = DEFAULT_BLOCK_CAPS;
+  try {
+    const execution = loadJson(join(SDD, 'packs.json'))?.execution;
+    const tasks = execution?.max_tasks_per_batch;
+    const points = execution?.max_points_per_batch;
+    blockCaps = {
+      tasks: Number.isInteger(tasks) && tasks > 0 ? tasks : DEFAULT_BLOCK_CAPS.tasks,
+      points: Number.isInteger(points) && points > 0 ? points : DEFAULT_BLOCK_CAPS.points,
+    };
+  } catch {
+    blockCaps = DEFAULT_BLOCK_CAPS;
+  }
+
+  const cycleStatusOf = (tasksFile) => cycles.get(tasksFile.replace(/tasks\.json$/, 'cycle.json'))?.status;
+  for (const [file, ct] of cycleTasks) {
+    if (!ct) continue;
+    const tasksById = new Map((ct.tasks ?? []).map((t) => [t.id, t]));
+    const blocks = Array.isArray(ct.batches) ? ct.batches.filter((b) => b && typeof b === 'object' && !Array.isArray(b)) : [];
+    const listOf = (value) => (Array.isArray(value) ? value : []);
+    const blockIds = new Set(blocks.map((b) => b.id));
+    const owner = new Map();
+    for (const block of blocks) {
+      const where = `${file} ${block.id}`;
+      const blockTasks = listOf(block.tasks);
+      for (const id of blockTasks) {
+        if (!tasksById.has(id)) warn(where, `lists unknown task ${id} — fix batches[] in tasks.json`);
+        else if (owner.has(id)) warn(where, `${id} is already in ${owner.get(id)} — a task belongs to one block`);
+        else owner.set(id, block.id);
+      }
+      if (!(ct.apps ?? []).includes(block.app))
+        warn(where, `app ${block.app} is not in the cycle's apps — fix batches[].app in tasks.json`);
+      for (const dep of listOf(block.depends_on)) {
+        if (!blockIds.has(dep)) warn(where, `depends_on unknown block ${dep} — fix batches[] in tasks.json`);
+      }
+      const points = blockTasks.reduce((sum, id) => sum + (tasksById.get(id)?.story_points ?? 0), 0);
+      if (cycleStatusOf(file) !== 'completed' && (blockTasks.length > blockCaps.tasks || points > blockCaps.points))
+        warn(where, `${blockTasks.length} tasks / ${points} SP exceeds the cap of ${blockCaps.tasks} tasks / ${blockCaps.points} SP — split the block`);
+    }
+    for (const t of ct.tasks ?? []) {
+      if (t.usage?.allocation && t.usage.approx !== true)
+        warn(`${file} ${t.id}`, 'usage.allocation without approx: true — a split batch total is an estimate; set approx: true');
+    }
+  }
+
+  if (existsSync(join(SDD, 'packs.json'))) validate('packs.json', 'packs.schema.json');
+  const packIo = {
+    read: (path) => {
+      try {
+        return readFileSync(join(REPO, path));
+      } catch {
+        return null;
+      }
+    },
+  };
+  for (const [file, ct] of cycleTasks) {
+    if (!ct) continue;
+    const cycleDir = `sdd/${file.replace(/\/tasks\.json$/, '')}`;
+    for (const { task, ref } of unresolvedExplicitRefs(packIo, cycleDir))
+      warn(`${file} ${task}`, `ref "${ref}" does not resolve to a heading — fix refs[] in tasks.json or the document`);
+  }
+
+  const verifyPath = join(SDD, 'verify.json');
+  const missingVerifyHint = 'run pnpm sdd:verify --init';
+  if (!existsSync(verifyPath)) {
+    warn('verify.json', `missing — ${missingVerifyHint} to declare each subproject's quick/full verification`);
+  } else {
+    const verifyDoc = validate('verify.json', 'verify.schema.json');
+    if (verifyDoc && globalJson) {
+      const monorepo = globalJson.monorepo ?? {};
+      const declared = ['apps', 'libs', 'tools'].flatMap((bucket) => Object.keys(monorepo[bucket] ?? {}).map((name) => `${bucket}/${name}`));
+      const unconfigured = declared.filter((id) => !(id in verifyDoc));
+      if (unconfigured.length)
+        warn('verify.json', `no entry for ${unconfigured.join(', ')} — ${missingVerifyHint}`);
+    }
+  }
+
+  const CORE_BYTE_CAP = 6000;
+  const ABSORBED_HEADING = 'Instrucciones previas del proyecto (absorbidas al instalar SDD)';
+  const oversizedCores = [];
+  for (const name of ['CLAUDE.md', 'AGENTS.md', 'GEMINI.md']) {
+    const path = join(SDD, 'dual-harness', name);
+    if (!existsSync(path)) continue;
+    const text = readFileSync(path, 'utf8');
+    const headingAt = text.indexOf(ABSORBED_HEADING);
+    const coreBytes = Buffer.byteLength(headingAt < 0 ? text : text.slice(0, headingAt));
+    if (coreBytes > CORE_BYTE_CAP) oversizedCores.push(`${name} (${coreBytes.toLocaleString('en-US')} bytes)`);
+  }
+  if (oversizedCores.length)
+    warn('dual-harness', `core over ${CORE_BYTE_CAP.toLocaleString('en-US')} bytes: ${oversizedCores.join(', ')} — run harness update sdd --split-project`);
+}
+
+// ---- 12d. Id reservations — optional: without sdd/reservations.json nothing below runs ----
+if (existsSync(join(SDD, 'reservations.json'))) {
+  const reservationsDoc = validate('reservations.json', 'reservations.schema.json');
+  if (reservationsDoc && specsIndex) {
+    const report = reservationsDoc.policy === 'error' ? fail : warn;
+    const statusBySpec = new Map(specsIndex.specs.map((s) => [s.id, s.status]));
+    const specByFolder = new Map(specsIndex.specs.map((s) => [s.folder, s.id]));
+    const items = Object.entries(RESERVATION_KINDS).flatMap(([kind, { file }]) => {
+      const doc = existsSync(join(SDD, file)) ? loadJson(join(SDD, file)) : null;
+      return registryItems(doc, kind).map((item) => ({ ...item, kind }));
+    });
+    for (const { spec, problems } of usageProblems({
+      reservations: reservationsDoc.reservations,
+      statusBySpec,
+      specByFolder,
+      items,
+    }))
+      report(
+        'reservations.json',
+        `${spec}: ${problems.length} id(s) not respecting the reservations (${sample(problems)}) — reserve with pnpm sdd:reserve or renumber`,
+      );
+    for (const problem of overlapProblems(reservationsDoc.reservations, statusBySpec))
+      report('reservations.json', `overlapping reservations: ${problem}`);
+    const closed = closedReservations(reservationsDoc.reservations, statusBySpec);
+    if (closed.length)
+      warn(
+        'reservations.json',
+        `${closed.length} reservation(s) of closed or unknown specs (${sample(closed.map((r) => r.spec))}) — run pnpm sdd:reserve prune`,
       );
   }
 }
@@ -804,6 +1111,19 @@ if (globalJson) {
   }
 }
 
+const nonCanonicalRegistries = listRegistryFiles(SDD).filter((rel) => {
+  try {
+    return !isCanonicalJson(readFileSync(join(SDD, rel), 'utf8'));
+  } catch {
+    return false;
+  }
+});
+if (nonCanonicalRegistries.length)
+  warn(
+    'registries',
+    `${nonCanonicalRegistries.length} registry file(s) not in canonical format (${sample(nonCanonicalRegistries)}) — run pnpm sdd:format`,
+  );
+
 // ---- Report ----
 const checked = 8 + cycleFiles.length + cycleTasksFiles.length;
 if (warnings.length) {
@@ -815,8 +1135,10 @@ if (errors.length) {
     `\n[validate-sdd] ${errors.length} error(s) in ${checked} files:\n`,
   );
   for (const e of errors) console.error('  ✗ ' + e);
+  if (journalNote) console.log(journalNote);
   process.exit(1);
 }
 console.log(
   `\n[validate-sdd] OK — ${checked} files valid, cross-checks passed`,
 );
+if (journalNote) console.log(journalNote);

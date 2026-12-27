@@ -5,6 +5,8 @@ description: Skill del Agente Funcional SDD. Convierte objetivos de negocio en h
 
 # Skill: sdd-functional
 
+> **Operación** (contexto del rol, registro de consumo, validación): skill `sdd-kit` → `roles/functional.md`.
+
 ## Qué hace
 
 Traduce el objetivo de negocio en historias de usuario y requisitos funcionales concretos, claros y testeables.

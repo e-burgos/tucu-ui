@@ -37,7 +37,22 @@
     "sdd:gate": "node sdd/scripts/spec-gate.mjs",
     "sdd:rtk": "node sdd/scripts/setup-rtk.mjs",
     "sdd:mod": "node sdd/scripts/sdd-mod.mjs",
-    "postinstall": "node -e \"const f='sdd/scripts/setup-rtk.mjs';if(require('fs').existsSync(f)){require('child_process').execFileSync(process.execPath,[f],{stdio:'inherit'})}\""
+    "postinstall": "node -e \"const f='sdd/scripts/setup-rtk.mjs';if(require('fs').existsSync(f)){require('child_process').execFileSync(process.execPath,[f],{stdio:'inherit'})}\"",
+    "sdd:verify": "node sdd/scripts/sdd-verify.mjs",
+    "sdd:task": "node sdd/scripts/sdd-task.mjs",
+    "sdd:pack": "node sdd/scripts/sdd-pack.mjs",
+    "sdd:use": "node sdd/scripts/sdd-use.mjs",
+    "sdd:release": "node sdd/scripts/sdd-release.mjs",
+    "sdd:branch": "node sdd/scripts/sdd-branch.mjs",
+    "sdd:pr": "node sdd/scripts/sdd-pr.mjs",
+    "sdd:tucu": "node sdd/scripts/sdd-tucu.mjs",
+    "sdd:video": "node sdd/scripts/sdd-video.mjs",
+    "sdd:nx-migrate": "node sdd/scripts/sdd-nx-migrate.mjs",
+    "sdd:merge-drivers": "node sdd/scripts/sdd-merge.mjs",
+    "sdd:reserve": "node sdd/scripts/sdd-reserve.mjs",
+    "sdd:fix": "node sdd/scripts/sdd-fix.mjs",
+    "sdd:format": "node sdd/scripts/sdd-format.mjs",
+    "sdd:mcp": "node sdd/scripts/sdd-mcp-setup.mjs"
   },
   "devDependencies": {
     "@babel/core": "^7.14.5",

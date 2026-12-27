@@ -1,0 +1,58 @@
+{
+  "$schema": "./schemas/verify.schema.json",
+  "_description": "Comandos de verificación quick (por task) y full (por bloque) de cada subproyecto, que corre pnpm sdd:verify; es dato del proyecto y el update del kit nunca lo pisa.",
+  "apps/demo": {
+    "quick": [
+      "pnpm nx run-many -t lint test -p demo"
+    ],
+    "full": [
+      "pnpm nx run-many -t lint test build -p demo"
+    ],
+    "full_exclusive": true
+  },
+  "apps/test-lib": {
+    "quick": [
+      "pnpm nx run-many -t lint test -p test-lib"
+    ],
+    "full": [
+      "pnpm nx run-many -t lint test build -p test-lib"
+    ],
+    "full_exclusive": true
+  },
+  "apps/next-demo": {
+    "quick": [
+      "pnpm nx run-many -t lint test -p next-demo"
+    ],
+    "full": [
+      "pnpm nx run-many -t lint test build -p next-demo"
+    ],
+    "full_exclusive": true
+  },
+  "tools/mcp-server": {
+    "quick": [
+      "pnpm nx run-many -t lint test -p tucu-ui-mcp"
+    ],
+    "full": [
+      "pnpm nx run-many -t lint test build -p tucu-ui-mcp"
+    ],
+    "full_exclusive": true
+  },
+  "libs/tucu-ui": {
+    "quick": [
+      "pnpm nx run-many -t lint typecheck test -p tucu-ui"
+    ],
+    "full": [
+      "pnpm nx run-many -t lint typecheck test build check-use-client check-entry-isolation check-built-imports -p tucu-ui"
+    ],
+    "full_exclusive": true
+  },
+  "libs/tucu-docs": {
+    "quick": [
+      "pnpm nx run-many -t lint typecheck -p tucu-docs"
+    ],
+    "full": [
+      "pnpm nx run-many -t lint typecheck build -p tucu-docs"
+    ],
+    "full_exclusive": true
+  }
+}

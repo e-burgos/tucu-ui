@@ -7,6 +7,12 @@
         "nx",
         "mcp"
       ]
+    },
+    "sdd": {
+      "command": "node",
+      "args": [
+        "sdd/scripts/sdd-mcp.mjs"
+      ]
     }
   },
   "context": {
@@ -24,6 +30,19 @@
             "type": "command",
             "name": "SDD rtk rewrite",
             "command": "node sdd/scripts/rtk-hook.mjs gemini",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "name": "SDD rule zero",
+            "command": "node sdd/scripts/rule-zero-hook.mjs gemini",
             "timeout": 10000
           }
         ]

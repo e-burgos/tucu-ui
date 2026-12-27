@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "sdd/schemas/reservations.schema.json",
+  "title": "SDD Id Reservations (sdd/reservations.json)",
+  "description": "Optional registry of id ranges reserved per spec so specs worked in parallel (other branches or worktrees) never pick the same EP-NNN / COMP-NNN / migration prefix. Written by pnpm sdd:reserve; a reservation stops counting when its spec is completed or cancelled and pnpm sdd:reserve prune removes it.",
+  "type": "object",
+  "required": ["policy", "reservations"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "policy": {
+      "enum": ["warn", "error"],
+      "description": "How pnpm sdd:validate reports an endpoint/component id used outside its spec's reservation or inside another open spec's: warn (default) or error."
+    },
+    "migrations_dirs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Extra migration folders (relative to the repo root) on top of the migrations/ folders found under apps/, libs/, prisma/ and the root."
+    },
+    "reservations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Reservation"
+      }
+    }
+  },
+  "definitions": {
+    "IdRange": {
+      "type": "object",
+      "required": ["from", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999
+        },
+        "to": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999
+        }
+      }
+    },
+    "Reservation": {
+      "type": "object",
+      "required": ["spec", "app", "created_at"],
+      "additionalProperties": false,
+      "properties": {
+        "spec": {
+          "type": "string",
+          "pattern": "^spec-[a-z0-9-]+-\\d{3}-[a-z0-9-]+$"
+        },
+        "app": {
+          "type": "string",
+          "pattern": "^((apps|libs|tools)/)?[a-z][a-z0-9-]*$",
+          "description": "App-key the ids are correlative in; matched with or without the apps/ or libs/ prefix."
+        },
+        "created_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "ep": {
+          "$ref": "#/definitions/IdRange"
+        },
+        "comp": {
+          "$ref": "#/definitions/IdRange"
+        },
+        "migration": {
+          "type": "string",
+          "pattern": "^\\d+$",
+          "description": "Reserved migration prefix, same width as the existing ones."
+        }
+      }
+    }
+  }
+}

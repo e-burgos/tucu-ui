@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "sdd/schemas/commands.schema.json",
+  "title": "SDD command catalog (sdd/commands.json)",
+  "description": "Catálogo de comandos del kit que expone el servidor MCP (sdd/scripts/sdd-mcp.mjs): una entrada por tool `sdd_<name>`. Es del kit: `harness update sdd` lo reemplaza. Cada entrada apunta a un script de sdd/scripts/ (la única implementación) y declara sus argumentos; el servidor deriva de ahí el inputSchema, valida y arma el argv sin shell.",
+  "type": "object",
+  "required": ["version", "commands"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "_description": { "type": "string" },
+    "version": { "const": 1 },
+    "commands": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/Command" }
+    }
+  },
+  "definitions": {
+    "Command": {
+      "type": "object",
+      "required": ["name", "pnpm", "script", "description", "writes", "binds", "output"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "description": "Nombre del comando; la tool MCP se llama `sdd_<name>`."
+        },
+        "pnpm": {
+          "type": "string",
+          "pattern": "^sdd:[a-z][a-z-]*$",
+          "description": "Script de package.json equivalente (la versión de shell del mismo comando)."
+        },
+        "script": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+\\.mjs$",
+          "description": "Archivo de sdd/scripts/ que ejecuta el servidor."
+        },
+        "prefix": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Tokens fijos que van antes de los argumentos (un subcomando como `close` o `release`, o un flag como `--check`)."
+        },
+        "suffix": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Tokens fijos que van después de los argumentos posicionales y antes de los flags (el verbo de `sdd:task <spec> <cycle> <task> start|done`)."
+        },
+        "description": { "type": "string", "minLength": 1 },
+        "writes": {
+          "type": "boolean",
+          "description": "true → el comando modifica registros o archivos del repo; la tool lo dice en su descripción y no es de solo lectura."
+        },
+        "destructive": {
+          "type": "boolean",
+          "description": "true → el comando borra estado (reservas, registros); la tool lo anuncia con destructiveHint. Opcional: por defecto false."
+        },
+        "inline_flags": {
+          "type": "boolean",
+          "description": "true → el script acepta `--flag=valor`: el servidor pasa cada flag como un único token y acepta valores de flag que empiezan con `-`. Opcional: sin él, `--flag valor` y se rechaza el `-` inicial."
+        },
+        "binds": {
+          "type": "boolean",
+          "description": "true → la salida puede traer la marca SDD-BIND con la que el mod de Claude Code ata la sesión."
+        },
+        "output": {
+          "enum": ["json", "text"],
+          "description": "json → el servidor agrega --json y parsea stdout; text → devuelve { exitCode, output }."
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600,
+          "description": "Tope de ejecución. Por defecto 120."
+        },
+        "args": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Arg" }
+        }
+      }
+    },
+    "Arg": {
+      "type": "object",
+      "required": ["name", "kind", "type", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "description": "Nombre de la propiedad en el inputSchema de la tool (snake_case)."
+        },
+        "kind": {
+          "enum": ["positional", "flag", "switch"],
+          "description": "positional → va en orden; flag → `--<flag ?? name> <valor>` (o `--<flag ?? name>=<valor>` con `inline_flags`); switch → `--<flag ?? name>` si es true."
+        },
+        "flag": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9-]*$",
+          "description": "Nombre real del flag cuando difiere de `name` (tokens_in → tokens-in)."
+        },
+        "type": { "enum": ["string", "integer", "number", "boolean", "array"] },
+        "required": { "type": "boolean" },
+        "description": { "type": "string", "minLength": 1 },
+        "enum": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "pattern": { "type": "string" },
+        "maxLength": { "type": "integer", "minimum": 1 },
+        "minimum": { "type": "number" },
+        "maximum": { "type": "number" },
+        "format": {
+          "const": "path",
+          "description": "path → el servidor rechaza rutas con `..` y rutas absolutas."
+        },
+        "join": {
+          "type": "string",
+          "description": "Solo arrays: separador con el que los ítems se pasan como un único valor. Sin `join`, el flag se repite por ítem y el posicional se expande."
+        },
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": { "enum": ["string", "integer"] },
+            "pattern": { "type": "string" },
+            "maxLength": { "type": "integer", "minimum": 1 },
+            "enum": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+            "format": { "const": "path" }
+          }
+        }
+      }
+    }
+  }
+}

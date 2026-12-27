@@ -3,12 +3,12 @@
 /**
  * Verifies the three-harness setup (Claude Code, GitHub Copilot, Antigravity)
  * is wired correctly: every per-tool agent/prompt/skill/instructions file is
- * a symlink pointing at its canonical source under harness/ (or AGENTS.md for
- * the root instructions files) — never a hand-maintained copy.
+ * a symlink pointing at its canonical source under harness/ (or
+ * sdd/dual-harness/ for the root instructions files) — never a hand-maintained copy.
  *
  * There is no "generate" step here on purpose: since every per-tool file is
  * a real symlink to the same bytes, there is nothing to regenerate. Editing
- * the canonical source under harness/ (or AGENTS.md) IS the update — every
+ * the canonical source under harness/ (or sdd/dual-harness/) IS the update — every
  * tool sees it immediately, with zero extra step. If this check ever fails,
  * someone replaced a symlink with a real file (most likely by editing it
  * in an editor that materializes it) — restore the symlink, don't "fix
@@ -25,8 +25,9 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 // [symlink path, expected target path] — both relative to ROOT.
 const EXPECTED_SYMLINKS = [
-  ['CLAUDE.md', 'AGENTS.md'],
-  ['GEMINI.md', 'AGENTS.md'],
+  ['AGENTS.md', 'sdd/dual-harness/AGENTS.md'],
+  ['CLAUDE.md', 'sdd/dual-harness/CLAUDE.md'],
+  ['GEMINI.md', 'sdd/dual-harness/GEMINI.md'],
   ['.claude/agents/tucu-ui-expert.md', 'harness/agents/tucu-ui-expert.md'],
   ['.claude/agents/tucu-ui-docs-sync.md', 'harness/agents/tucu-ui-docs-sync.md'],
   ['.claude/commands/tucu-ui-expert.md', 'harness/prompts/tucu-ui-expert.md'],

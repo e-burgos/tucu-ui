@@ -20,7 +20,9 @@
       "created_in_cycle": "número de ciclo donde se definió por primera vez",
       "updated_in_cycle": "número del último ciclo que lo modificó (null si nunca se actualizó)",
       "description": "qué hace el componente",
-      "consumes": ["EP-001"],
+      "consumes": [
+        "EP-001"
+      ],
       "created_at": "YYYY-MM-DD",
       "changelog": [
         {
