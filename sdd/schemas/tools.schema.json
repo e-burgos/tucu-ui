@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "sdd/schemas/tools.schema.json",
   "title": "SDD Tools (sdd/tools.json)",
-  "description": "Interruptores de las herramientas auxiliares que el kit deja operativas por defecto. Es un archivo de DATOS del proyecto: `harness update sdd` jamás lo pisa. Gobierna rtk (compresión de la salida de comandos que leen los agentes) y el mod de Claude Code (claude_mod); el sdd-steward lo apaga o prende a pedido del dev.",
+  "description": "Interruptores de las herramientas auxiliares que el kit deja operativas por defecto. Es un archivo de DATOS del proyecto: `harness update sdd` jamás lo pisa. Gobierna rtk (compresión de la salida de comandos que leen los agentes), el mod de Claude Code (claude_mod) y la integración opcional con tucu-ui (tucu_ui) y la opcional con video-maker (video_maker) y el registro del servidor MCP del kit (sdd_mcp); el sdd-steward lo apaga o prende a pedido del dev.",
   "type": "object",
   "required": ["rtk"],
   "additionalProperties": false,
@@ -43,6 +43,71 @@
           "type": "string",
           "enum": ["block", "warn"],
           "description": "block (default) → sin ciclo in-progress ni fix abierto, Edit/Write/NotebookEdit sobre código se rechazan. warn → se permiten con un aviso."
+        },
+        "exempt": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Globs de rutas (relativas a la raíz del repo, con `/`) que el gate NO trata como código aunque estén bajo apps/, libs/ o tools/ (p. ej. un sitio de documentación). Soporta `**` (cualquier profundidad), `*` (dentro de un segmento) y `?`; un glob sin `/` se compara contra la ruta completa, no contra el nombre del archivo. Fuera de apps/, libs/ y tools/ los .md y .mdx ya no son código. Lo edita el dev, no el agente.",
+          "examples": [["apps/docs/**/*.mdx"]]
+        }
+      }
+    },
+    "tucu_ui": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Integración opcional con @e-burgos/tucu-ui para frontends React/Next: skill de diseño instalada en sdd/integrations/skills/tucu-ui-design y servidor MCP en .mcp.json, .vscode/mcp.json y .gemini/settings.json. Apagada si la clave falta o enabled es false; se opera con `pnpm sdd:tucu`.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "false (default) → el kit no enlaza la skill ni escribe entradas MCP de tucu-ui."
+        },
+        "skill": {
+          "type": "boolean",
+          "description": "false → no se instala ni se enlaza la skill tucu-ui-design. Default true."
+        },
+        "mcp": {
+          "type": "boolean",
+          "description": "false → no se escribe la entrada tucu-ui en los archivos MCP. Default true."
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "description": "Versión de @e-burgos/tucu-ui-mcp que usa el proyecto. La escribe sdd:tucu al prender; el kit la sube solo con `pnpm sdd:tucu -- --enable --force`."
+        }
+      }
+    },
+    "sdd_mcp": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Servidor MCP del kit (sdd/scripts/sdd-mcp.mjs): tools tipadas para operar los scripts del kit desde cualquier arnés. Prendido si la clave falta; se opera con `pnpm sdd:mcp`.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "false → el kit no escribe (y quita) la entrada `sdd` de .mcp.json, .vscode/mcp.json y .gemini/settings.json. Default true."
+        }
+      }
+    },
+    "video_maker": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Integración opcional con video-maker: plugin de Claude Code (marketplace e-burgos/video-maker declarado en .claude/settings.json) y servidor MCP @e-burgos/video-maker-mcp en .vscode/mcp.json y .gemini/settings.json. Apagada si la clave falta o enabled es false; se opera con `pnpm sdd:video`.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "false (default) → el kit no declara el plugin ni escribe entradas MCP de video-maker."
+        },
+        "plugin": {
+          "type": "boolean",
+          "description": "false → no se declara el plugin en .claude/settings.json. Default true."
+        },
+        "mcp": {
+          "type": "boolean",
+          "description": "false → no se escribe la entrada video-maker en .vscode/mcp.json ni en .gemini/settings.json. Default true."
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "description": "Versión de @e-burgos/video-maker-mcp que usa el proyecto. La escribe sdd:video al prender; el kit la sube solo con `pnpm sdd:video -- --enable --force`."
         }
       }
     }

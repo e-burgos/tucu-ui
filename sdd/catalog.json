@@ -29,6 +29,14 @@
   ],
   "skills": [
     {
+      "dir": "crafted-motion",
+      "file": "SKILL.md"
+    },
+    {
+      "dir": "design-languages",
+      "file": "SKILL.md"
+    },
+    {
       "dir": "generate-api-contract",
       "file": "SKILL.md"
     },
@@ -50,6 +58,10 @@
     },
     {
       "dir": "init-nx-workspace",
+      "file": "SKILL.md"
+    },
+    {
+      "dir": "nx-migration",
       "file": "SKILL.md"
     },
     {
@@ -85,6 +97,10 @@
       "file": "SKILL.md"
     },
     {
+      "dir": "sdd-kit",
+      "file": "SKILL.md"
+    },
+    {
       "dir": "sdd-orchestrator",
       "file": "SKILL.md"
     },
@@ -102,6 +118,10 @@
     },
     {
       "dir": "setup-graphify",
+      "file": "SKILL.md"
+    },
+    {
+      "dir": "tucu-ui-pro",
       "file": "SKILL.md"
     }
   ],
@@ -130,6 +150,9 @@
       "file": "api.schema.json"
     },
     {
+      "file": "commands.schema.json"
+    },
+    {
       "file": "components.schema.json"
     },
     {
@@ -142,13 +165,28 @@
       "file": "db-schema.schema.json"
     },
     {
+      "file": "file-lease.schema.json"
+    },
+    {
       "file": "fixes.schema.json"
     },
     {
       "file": "global.schema.json"
     },
     {
+      "file": "packs.schema.json"
+    },
+    {
       "file": "pricing.schema.json"
+    },
+    {
+      "file": "reservations.schema.json"
+    },
+    {
+      "file": "session-binding.schema.json"
+    },
+    {
+      "file": "session-request.schema.json"
     },
     {
       "file": "specs-index.schema.json"
@@ -158,6 +196,9 @@
     },
     {
       "file": "tools.schema.json"
+    },
+    {
+      "file": "verify.schema.json"
     }
   ],
   "memory": [

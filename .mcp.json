@@ -2,7 +2,15 @@
   "mcpServers": {
     "tucu-ui": {
       "command": "npx",
-      "args": ["@e-burgos/tucu-ui-mcp"]
+      "args": [
+        "@e-burgos/tucu-ui-mcp"
+      ]
+    },
+    "sdd": {
+      "command": "node",
+      "args": [
+        "sdd/scripts/sdd-mcp.mjs"
+      ]
     }
   }
 }

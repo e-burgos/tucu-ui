@@ -261,14 +261,14 @@
       "type": "array",
       "items": {
         "type": "string",
-        "pattern": "^EP-\\d{3}$"
+        "pattern": "^EP-\\d{3,4}$"
       }
     },
     "components_created": {
       "type": "array",
       "items": {
         "type": "string",
-        "pattern": "^COMP-\\d{3}$"
+        "pattern": "^COMP-\\d{3,4}$"
       }
     },
     "issues_found": {

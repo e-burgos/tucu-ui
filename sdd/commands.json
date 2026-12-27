@@ -1,0 +1,908 @@
+{
+  "$schema": "./schemas/commands.schema.json",
+  "_description": "Catálogo de comandos del kit que expone el servidor MCP (sdd/scripts/sdd-mcp.mjs). Es del kit: `harness update sdd` lo reemplaza. Cada entrada apunta a un script de sdd/scripts/ y declara sus argumentos.",
+  "version": 1,
+  "commands": [
+    {
+      "name": "use",
+      "pnpm": "sdd:use",
+      "script": "sdd-use.mjs",
+      "description": "Binds this session to an open cycle, an open fix or a spec in preparation and prints the SDD-BIND marker.",
+      "writes": false,
+      "binds": true,
+      "output": "json",
+      "args": [
+        {
+          "name": "unit",
+          "kind": "positional",
+          "type": "string",
+          "required": true,
+          "description": "spec id or slug, or a FIX id",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$",
+          "maxLength": 120
+        },
+        {
+          "name": "cycle",
+          "kind": "positional",
+          "type": "string",
+          "required": false,
+          "description": "cycle id (cycle-XX)",
+          "pattern": "^cycle-\\d{2}$"
+        }
+      ]
+    },
+    {
+      "name": "gate",
+      "pnpm": "sdd:gate",
+      "script": "spec-gate.mjs",
+      "description": "SPEC GATE. Without cycle: GATE A (can a cycle be opened). With cycle: GATE B (can code be written). APPROVED binds the session.",
+      "writes": false,
+      "binds": true,
+      "output": "json",
+      "args": [
+        {
+          "name": "spec",
+          "kind": "positional",
+          "type": "string",
+          "required": true,
+          "description": "spec id or slug",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "maxLength": 120
+        },
+        {
+          "name": "cycle",
+          "kind": "positional",
+          "type": "string",
+          "required": false,
+          "description": "cycle id (cycle-XX)",
+          "pattern": "^cycle-\\d{2}$"
+        }
+      ]
+    },
+    {
+      "name": "task_start",
+      "pnpm": "sdd:task",
+      "script": "sdd-task.mjs",
+      "suffix": [
+        "start"
+      ],
+      "description": "Marks a cycle task in-progress in its tasks.json.",
+      "writes": true,
+      "binds": false,
+      "output": "text",
+      "args": [
+        {
+          "name": "spec",
+          "kind": "positional",
+          "type": "string",
+          "required": true,
+          "description": "spec id or slug",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "maxLength": 120
+        },
+        {
+          "name": "cycle",
+          "kind": "positional",
+          "type": "string",
+          "required": true,
+          "description": "cycle id (cycle-XX)",
+          "pattern": "^cycle-\\d{2}$"
+        },
+        {
+          "name": "task",
+          "kind": "positional",
+          "type": "string",
+          "required": true,
+          "description": "task id (TASK-NNN)",
+          "pattern": "^TASK(-[A-Z]+)?(-\\d+)+$",
+          "maxLength": 40
+        },
+        {
+          "name": "force",
+          "kind": "switch",
+          "type": "boolean",
+          "description": "start even if the task is not pending"
+        }
+      ]
+    },
+    {
+      "name": "task_done",
+      "pnpm": "sdd:task",
+      "script": "sdd-task.mjs",
+      "suffix": [
+        "done"
+      ],
+      "description": "Closes a cycle task: status, affected files and usage (tokens, model, effort, agent), then rebuilds the index and validates.",
+      "writes": true,
+      "inline_flags": true,
+      "binds": false,
+      "output": "text",
+      "timeout_seconds": 600,
+      "args": [
+        {
+          "name": "spec",
+          "kind": "positional",
+          "type": "string",
+          "required": true,
+          "description": "spec id or slug",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "maxLength": 120
+        },
+        {
+          "name": "cycle",
+          "kind": "positional",
+          "type": "string",
+          "required": true,
+          "description": "cycle id (cycle-XX)",
+          "pattern": "^cycle-\\d{2}$"
+        },
+        {
+          "name": "task",
+          "kind": "positional",
+          "type": "string",
+          "required": true,
+          "description": "task id (TASK-NNN)",
+          "pattern": "^TASK(-[A-Z]+)?(-\\d+)+$",
+          "maxLength": 40
+        },
+        {
+          "name": "files",
+          "kind": "flag",
+          "type": "array",
+          "description": "affected files (repo-relative)",
+          "join": ",",
+          "items": {
+            "type": "string",
+            "format": "path"
+          }
+        },
+        {
+          "name": "commit",
+          "kind": "flag",
+          "type": "array",
+          "description": "commits whose files are recorded",
+          "join": ",",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*$",
+            "maxLength": 100
+          }
+        },
+        {
+          "name": "tokens",
+          "kind": "flag",
+          "type": "integer",
+          "description": "total tokens",
+          "minimum": 0
+        },
+        {
+          "name": "tokens_in",
+          "kind": "flag",
+          "type": "integer",
+          "description": "input tokens",
+          "flag": "tokens-in",
+          "minimum": 0
+        },
+        {
+          "name": "tokens_out",
+          "kind": "flag",
+          "type": "integer",
+          "description": "output tokens",
+          "flag": "tokens-out",
+          "minimum": 0
+        },
+        {
+          "name": "model",
+          "kind": "flag",
+          "type": "string",
+          "description": "model alias or provider/model",
+          "required": true,
+          "pattern": "^(haiku|sonnet|opus|fable|(claude|gemini|copilot)/[a-z0-9][a-z0-9.-]*)$",
+          "maxLength": 80
+        },
+        {
+          "name": "effort",
+          "kind": "flag",
+          "type": "string",
+          "description": "low|medium|high|xhigh|max",
+          "required": true,
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "maxLength": 20
+        },
+        {
+          "name": "agent",
+          "kind": "flag",
+          "type": "string",
+          "description": "role that did the work",
+          "required": true,
+          "enum": [
+            "functional",
+            "planner",
+            "architect",
+            "implementor-back",
+            "implementor-front",
+            "reviewer",
+            "orchestrator",
+            "steward",
+            "hermes",
+            "custom"
+          ]
+        },
+        {
+          "name": "source",
+          "kind": "flag",
+          "type": "string",
+          "description": "origin of the token count",
+          "enum": [
+            "session-report",
+            "stats-command",
+            "api-usage",
+            "agent-usage-notification",
+            "declared-estimate"
+          ]
+        },
+        {
+          "name": "approx",
+          "kind": "switch",
+          "type": "boolean",
+          "description": "token count is an estimate (needed with declared-estimate)"
+        },
+        {
+          "name": "duration",
+          "kind": "flag",
+          "type": "number",
+          "description": "minutes spent",
+          "minimum": 0
+        },
+        {
+          "name": "batch",
+          "kind": "flag",
+          "type": "string",
+          "description": "block id the task belongs to (B-NN)",
+          "pattern": "^B-\\d{2}$"
+        },
+        {
+          "name": "batch_tokens",
+          "kind": "flag",
+          "type": "integer",
+          "description": "tokens of the whole block (needs approx)",
+          "flag": "batch-tokens",
+          "minimum": 0
+        },
+        {
+          "name": "pack_miss",
+          "kind": "flag",
+          "type": "array",
+          "description": "files the pack did not include and the agent had to read",
+          "flag": "pack-miss",
+          "items": {
+            "type": "string",
+            "format": "path"
+          }
+        },
+        {
+          "name": "force",
+          "kind": "switch",
+          "type": "boolean",
+          "description": "close even if the task is not in-progress"
+        }
+      ]
+    },
+    {
+      "name": "fix_open",
+      "pnpm": "sdd:fix",
+      "script": "sdd-fix.mjs",
+      "description": "Opens a fix on a spec (open or closed) or repo-level (spec \"-\"): writes the fix in sdd/fixes.json and its document, and binds the session.",
+      "writes": true,
+      "inline_flags": true,
+      "binds": true,
+      "output": "json",
+      "args": [
+        {
+          "name": "spec",
+          "kind": "positional",
+          "type": "string",
+          "required": true,
+          "description": "spec id or slug, or - for a repo-level fix",
+          "pattern": "^(-|[a-z0-9][a-z0-9-]*)$",
+          "maxLength": 120
+        },
+        {
+          "name": "title",
+          "kind": "positional",
+          "type": "string",
+          "required": true,
+          "description": "short title of the fix",
+          "pattern": "^[^\\r\\n]*$",
+          "maxLength": 120
+        },
+        {
+          "name": "type",
+          "kind": "flag",
+          "type": "string",
+          "description": "fix type",
+          "required": true,
+          "enum": [
+            "HOTFIX",
+            "BUGFIX",
+            "FIX",
+            "IMPROVEMENT"
+          ]
+        },
+        {
+          "name": "severity",
+          "kind": "flag",
+          "type": "string",
+          "description": "severity",
+          "required": true,
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        {
+          "name": "author",
+          "kind": "flag",
+          "type": "string",
+          "description": "author handle (default from git config / spec)",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "maxLength": 60
+        },
+        {
+          "name": "hours",
+          "kind": "flag",
+          "type": "number",
+          "description": "estimated hours",
+          "minimum": 0
+        },
+        {
+          "name": "description",
+          "kind": "flag",
+          "type": "string",
+          "description": "what is wrong and what changes",
+          "maxLength": 2000
+        },
+        {
+          "name": "justification",
+          "kind": "flag",
+          "type": "string",
+          "description": "why it skips a full cycle",
+          "maxLength": 2000
+        },
+        {
+          "name": "cycle",
+          "kind": "flag",
+          "type": "string",
+          "description": "cycle the fix belongs to",
+          "pattern": "^cycle-\\d{2}$"
+        }
+      ]
+    },
+    {
+      "name": "fix_close",
+      "pnpm": "sdd:fix",
+      "script": "sdd-fix.mjs",
+      "prefix": [
+        "close"
+      ],
+      "description": "Closes an open fix: records usage, resolved_at and affected files, sets it implemented and validates.",
+      "writes": true,
+      "inline_flags": true,
+      "binds": false,
+      "output": "json",
+      "timeout_seconds": 600,
+      "args": [
+        {
+          "name": "fix",
+          "kind": "positional",
+          "type": "string",
+          "required": true,
+          "description": "fix id (FIX-…)",
+          "pattern": "^FIX-[A-Za-z0-9-]+$",
+          "maxLength": 80
+        },
+        {
+          "name": "files",
+          "kind": "flag",
+          "type": "array",
+          "description": "affected files (repo-relative)",
+          "join": ",",
+          "items": {
+            "type": "string",
+            "format": "path"
+          }
+        },
+        {
+          "name": "commit",
+          "kind": "flag",
+          "type": "array",
+          "description": "commits whose files are recorded",
+          "join": ",",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]*$",
+            "maxLength": 100
+          }
+        },
+        {
+          "name": "tokens",
+          "kind": "flag",
+          "type": "integer",
+          "description": "total tokens",
+          "minimum": 0
+        },
+        {
+          "name": "tokens_in",
+          "kind": "flag",
+          "type": "integer",
+          "description": "input tokens",
+          "flag": "tokens-in",
+          "minimum": 0
+        },
+        {
+          "name": "tokens_out",
+          "kind": "flag",
+          "type": "integer",
+          "description": "output tokens",
+          "flag": "tokens-out",
+          "minimum": 0
+        },
+        {
+          "name": "model",
+          "kind": "flag",
+          "type": "string",
+          "description": "model alias or provider/model",
+          "required": true,
+          "pattern": "^(haiku|sonnet|opus|fable|(claude|gemini|copilot)/[a-z0-9][a-z0-9.-]*)$",
+          "maxLength": 80
+        },
+        {
+          "name": "effort",
+          "kind": "flag",
+          "type": "string",
+          "description": "low|medium|high|xhigh|max",
+          "required": true,
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "maxLength": 20
+        },
+        {
+          "name": "agent",
+          "kind": "flag",
+          "type": "string",
+          "description": "role that did the work",
+          "required": true,
+          "enum": [
+            "functional",
+            "planner",
+            "architect",
+            "implementor-back",
+            "implementor-front",
+            "reviewer",
+            "orchestrator",
+            "steward",
+            "hermes",
+            "custom"
+          ]
+        },
+        {
+          "name": "source",
+          "kind": "flag",
+          "type": "string",
+          "description": "origin of the token count",
+          "enum": [
+            "session-report",
+            "stats-command",
+            "api-usage",
+            "agent-usage-notification",
+            "declared-estimate"
+          ]
+        },
+        {
+          "name": "approx",
+          "kind": "switch",
+          "type": "boolean",
+          "description": "token count is an estimate (needed with declared-estimate)"
+        },
+        {
+          "name": "duration",
+          "kind": "flag",
+          "type": "number",
+          "description": "minutes spent",
+          "minimum": 0
+        },
+        {
+          "name": "test",
+          "kind": "flag",
+          "type": "string",
+          "description": "reference to the test that covers the fix",
+          "maxLength": 500
+        }
+      ]
+    },
+    {
+      "name": "reserve",
+      "pnpm": "sdd:reserve",
+      "script": "sdd-reserve.mjs",
+      "description": "Reserves consecutive endpoint ids, component ids and/or the next migration prefix for a spec so parallel specs never collide.",
+      "writes": true,
+      "inline_flags": true,
+      "binds": false,
+      "output": "json",
+      "args": [
+        {
+          "name": "spec",
+          "kind": "positional",
+          "type": "string",
+          "required": true,
+          "description": "spec id or slug",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "maxLength": 120
+        },
+        {
+          "name": "app",
+          "kind": "flag",
+          "type": "string",
+          "description": "app key (default: the app of the spec)",
+          "pattern": "^(apps|libs|tools)/[a-z][a-z0-9-]*$",
+          "maxLength": 80
+        },
+        {
+          "name": "ep",
+          "kind": "flag",
+          "type": "integer",
+          "description": "how many endpoint ids",
+          "minimum": 1,
+          "maximum": 999
+        },
+        {
+          "name": "comp",
+          "kind": "flag",
+          "type": "integer",
+          "description": "how many component ids",
+          "minimum": 1,
+          "maximum": 999
+        },
+        {
+          "name": "migration",
+          "kind": "switch",
+          "type": "boolean",
+          "description": "reserve the next migration prefix"
+        }
+      ]
+    },
+    {
+      "name": "reserve_release",
+      "pnpm": "sdd:reserve",
+      "script": "sdd-reserve.mjs",
+      "prefix": [
+        "release"
+      ],
+      "description": "Drops the reservations of a spec (all its apps, or only one).",
+      "writes": true,
+      "destructive": true,
+      "inline_flags": true,
+      "binds": false,
+      "output": "json",
+      "args": [
+        {
+          "name": "spec",
+          "kind": "positional",
+          "type": "string",
+          "required": true,
+          "description": "spec id or slug",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "maxLength": 120
+        },
+        {
+          "name": "app",
+          "kind": "flag",
+          "type": "string",
+          "description": "only this app key",
+          "pattern": "^(apps|libs|tools)/[a-z][a-z0-9-]*$",
+          "maxLength": 80
+        }
+      ]
+    },
+    {
+      "name": "reserve_prune",
+      "pnpm": "sdd:reserve",
+      "script": "sdd-reserve.mjs",
+      "prefix": [
+        "prune"
+      ],
+      "description": "Drops the reservations of completed or cancelled specs and of specs missing from specs/index.json.",
+      "writes": true,
+      "destructive": true,
+      "binds": false,
+      "output": "json",
+      "args": []
+    },
+    {
+      "name": "reserve_list",
+      "pnpm": "sdd:reserve",
+      "script": "sdd-reserve.mjs",
+      "prefix": [
+        "list"
+      ],
+      "description": "Lists the reservations of this worktree and the open ones of the others.",
+      "writes": false,
+      "binds": false,
+      "output": "json",
+      "args": []
+    },
+    {
+      "name": "validate",
+      "pnpm": "sdd:validate",
+      "script": "validate-sdd.mjs",
+      "description": "Validates every SDD registry against its schema plus the cross-registry rules. Exit 1 means errors.",
+      "writes": false,
+      "binds": false,
+      "output": "text",
+      "timeout_seconds": 300,
+      "args": [
+        {
+          "name": "closing",
+          "kind": "switch",
+          "type": "boolean",
+          "description": "also apply the cycle-closing rules"
+        }
+      ]
+    },
+    {
+      "name": "verify",
+      "pnpm": "sdd:verify",
+      "script": "sdd-verify.mjs",
+      "description": "Runs the quick (per task) or full (per block) verification commands of a subproject from sdd/verify.json.",
+      "writes": true,
+      "inline_flags": true,
+      "binds": false,
+      "output": "json",
+      "timeout_seconds": 1800,
+      "args": [
+        {
+          "name": "app",
+          "kind": "positional",
+          "type": "string",
+          "required": true,
+          "description": "logical app id (apps/billing-api) or bare name when unique",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9/._-]*$",
+          "maxLength": 80
+        },
+        {
+          "name": "mode",
+          "kind": "positional",
+          "type": "string",
+          "required": true,
+          "description": "quick (per task) or full (per block)",
+          "enum": [
+            "quick",
+            "full"
+          ]
+        },
+        {
+          "name": "files",
+          "kind": "flag",
+          "type": "array",
+          "description": "files the quick commands receive as {files}",
+          "join": ",",
+          "items": {
+            "type": "string",
+            "format": "path"
+          }
+        },
+        {
+          "name": "unit",
+          "kind": "flag",
+          "type": "string",
+          "description": "task (TASK-NNN) or block (B-NN) the result belongs to",
+          "pattern": "^(TASK(-[A-Z]+)?(-\\d+)+|B-\\d{2})$",
+          "maxLength": 40
+        },
+        {
+          "name": "spec",
+          "kind": "flag",
+          "type": "string",
+          "description": "spec that stores the result",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "maxLength": 120
+        },
+        {
+          "name": "cycle",
+          "kind": "flag",
+          "type": "string",
+          "description": "cycle that stores the result",
+          "pattern": "^cycle-\\d{2}$"
+        },
+        {
+          "name": "wait",
+          "kind": "flag",
+          "type": "integer",
+          "description": "seconds to wait for the machine lease (full)",
+          "minimum": 0,
+          "maximum": 3600
+        },
+        {
+          "name": "max_workers",
+          "kind": "flag",
+          "type": "integer",
+          "description": "cap on parallel workers",
+          "flag": "maxWorkers",
+          "minimum": 1,
+          "maximum": 64
+        },
+        {
+          "name": "reuse",
+          "kind": "switch",
+          "type": "boolean",
+          "description": "reuse a green full result when only sdd/ changed since its commit"
+        }
+      ]
+    },
+    {
+      "name": "format",
+      "pnpm": "sdd:format",
+      "script": "sdd-format.mjs",
+      "description": "Rewrites the SDD registries in the canonical format (content never changes, only layout).",
+      "writes": true,
+      "binds": false,
+      "output": "json",
+      "args": []
+    },
+    {
+      "name": "format_check",
+      "pnpm": "sdd:format",
+      "script": "sdd-format.mjs",
+      "prefix": [
+        "--check"
+      ],
+      "description": "Reports the registries that are out of canonical format; writes nothing.",
+      "writes": false,
+      "binds": false,
+      "output": "json",
+      "args": []
+    },
+    {
+      "name": "merge_drivers_status",
+      "pnpm": "sdd:merge-drivers",
+      "script": "sdd-merge.mjs",
+      "prefix": [
+        "status"
+      ],
+      "description": "Shows whether the git merge drivers of the sdd/ registries are registered in this clone.",
+      "writes": false,
+      "binds": false,
+      "output": "json",
+      "args": []
+    },
+    {
+      "name": "merge_drivers_install",
+      "pnpm": "sdd:merge-drivers",
+      "script": "sdd-merge.mjs",
+      "prefix": [
+        "install"
+      ],
+      "description": "Registers the git merge drivers of the sdd/ registries in the local .git/config (idempotent).",
+      "writes": true,
+      "binds": false,
+      "output": "text",
+      "args": []
+    },
+    {
+      "name": "pack",
+      "pnpm": "sdd:pack",
+      "script": "sdd-pack.mjs",
+      "description": "Builds the context pack of a role for a block or tasks of a cycle (stdout) or the size of every possible pack (stats).",
+      "writes": true,
+      "inline_flags": true,
+      "binds": false,
+      "output": "text",
+      "args": [
+        {
+          "name": "spec",
+          "kind": "positional",
+          "type": "string",
+          "required": true,
+          "description": "spec id or slug",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "maxLength": 120
+        },
+        {
+          "name": "cycle",
+          "kind": "positional",
+          "type": "string",
+          "required": true,
+          "description": "cycle id (cycle-XX)",
+          "pattern": "^cycle-\\d{2}$"
+        },
+        {
+          "name": "role",
+          "kind": "positional",
+          "type": "string",
+          "required": false,
+          "description": "role of packs.json (implementor-back, reviewer…)",
+          "pattern": "^[a-z][a-z-]*$",
+          "maxLength": 40
+        },
+        {
+          "name": "unit",
+          "kind": "positional",
+          "type": "string",
+          "required": false,
+          "description": "block (B-NN) or tasks (TASK-NNN[,TASK-NNN])",
+          "pattern": "^(B-\\d{2}|TASK(-[A-Z]+)?(-\\d+)+(,TASK(-[A-Z]+)?(-\\d+)+)*)$",
+          "maxLength": 200
+        },
+        {
+          "name": "app",
+          "kind": "flag",
+          "type": "string",
+          "description": "app id when the cycle has several",
+          "pattern": "^(apps|libs|tools)/[a-z][a-z0-9-]*$",
+          "maxLength": 80
+        },
+        {
+          "name": "stdout",
+          "kind": "switch",
+          "type": "boolean",
+          "description": "print the pack instead of writing it"
+        },
+        {
+          "name": "stats",
+          "kind": "switch",
+          "type": "boolean",
+          "description": "print the size of every possible pack and write nothing"
+        }
+      ]
+    },
+    {
+      "name": "release",
+      "pnpm": "sdd:release",
+      "script": "sdd-release.mjs",
+      "description": "Releases the file reservations the SDD sessions take when they edit code, or lists the live ones.",
+      "writes": true,
+      "destructive": true,
+      "binds": false,
+      "output": "json",
+      "args": [
+        {
+          "name": "files",
+          "kind": "positional",
+          "type": "array",
+          "description": "files to release (repo-relative)",
+          "items": {
+            "type": "string",
+            "format": "path"
+          }
+        },
+        {
+          "name": "list",
+          "kind": "switch",
+          "type": "boolean",
+          "description": "list the live reservations instead of releasing"
+        }
+      ]
+    },
+    {
+      "name": "rebuild_tasks_index",
+      "pnpm": "sdd:rebuild-tasks-index",
+      "script": "rebuild-tasks-index.mjs",
+      "description": "Rebuilds sdd/tasks.json (the lightweight index) from the per-cycle tasks.json files.",
+      "writes": true,
+      "binds": false,
+      "output": "text",
+      "args": []
+    },
+    {
+      "name": "rebuild_catalog",
+      "pnpm": "sdd:rebuild-catalog",
+      "script": "rebuild-catalog.mjs",
+      "description": "Rebuilds sdd/catalog.json (the content manifest of the viewer) from the sdd/ filesystem.",
+      "writes": true,
+      "binds": false,
+      "output": "text",
+      "args": []
+    }
+  ]
+}

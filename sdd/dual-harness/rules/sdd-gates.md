@@ -92,9 +92,48 @@ pnpm sdd:gate <spec-id|slug> cycle-XX   # lee el flow del ciclo y exige los docu
 **BLOCKED → cero líneas de código.** El script dice qué falta; recién ahí se lee el
 template de ese artefacto (`sdd-file-structure` §3) — no antes.
 
+### Sesiones paralelas — atadura y gate por sesión
+
+Varias specs pueden tener un ciclo `in-progress` a la vez, cada una en su sesión (A3: uno por spec).
+Cada sesión se ata a **una unidad** (ciclo, fix o spec en preparación) y la declara (regla ①); el gate
+del mod de Claude Code y el del puente de Studio parten de esa atadura.
+
+- **Cómo se ata** (la marca `SDD-BIND` lleva el worktree del comando): GATE A APPROVED → la spec
+  (sube sola al ciclo cuando éste se abre); GATE B APPROVED → el ciclo; `pnpm sdd:use <spec>
+  [cycle-XX]` o `<FIX-id>` a mano; con el mod, escribir un documento de `sdd/specs/<spec>/…` o
+  editar código en un worktree con una sola unidad; una única unidad abierta; o la rama (id o slug).
+- **Worktrees:** el mod lee todos los worktrees del repo y juzga cada archivo contra el suyo. Una
+  spec en preparación no autoriza código.
+- **Sin atadura y más de una unidad abierta**, la edición de código se rechaza (`block`) o avisa
+  (`warn`) listando las unidades y `pnpm sdd:use`. Lo mismo si la atadura apunta a una unidad ya
+  cerrada. No se rodea con comandos de shell: se elige la unidad.
+- **Mod apagado ⇒ nada cambia.** El registro es local (`<git-common-dir>/sdd-sessions/`, fuera de
+  git, ataduras que vencen a los 30 min sin actividad); `sdd:validate` no lo mira.
+- **Reserva de archivo.** Con el mod prendido, el primer `Edit`/`Write`/`NotebookEdit` permitido
+  sobre un archivo de código lo reserva para esa sesión (`<git-common-dir>/sdd-sessions/locks/`). Otra
+  sesión que lo quiere editar **en la misma carpeta** recibe un rechazo `SDD reserva: …` (o un aviso
+  con `warn`) que nombra a la dueña; **desde otro worktree** solo se le avisa (el choque llega en el
+  merge). Las reservas vencen a los 30 min sin edición y se liberan al cerrar la sesión. `sdd/`,
+  las superficies de arneses y el markdown raíz no se reservan.
+- **Buzón entre sesiones.** El choque deja un pedido en el buzón de la sesión dueña (uno por
+  sesión y archivo mientras dure la reserva); su mod lo suma al contexto en su próxima acción. La
+  dueña libera con `pnpm sdd:release <archivo…>` (`--list` muestra las reservas vivas), que avisa a
+  quienes lo pidieron. Ante un rechazo por reserva no se rodea el gate: se espera, se sigue con
+  otra task o se coordina con el dev.
+
+- **Ids y merge.** `pnpm sdd:reserve` (ids por spec) y `pnpm sdd:merge-drivers` (registros unidos por id).
+
 **Raíz del ciclo (whitelist, `sdd:validate` falla si hay otra cosa):** `brief.yaml`,
 `functional.md`, `planner.md`, `architect.md`, `plan.md`, `cycle.json`, `tasks.json` y el
 directorio `artifacts/` (documentos de apoyo, referenciados en `cycle.json["artifacts"]`).
+
+### Ramas y PRs por ciclo (GitHub)
+
+Con el repo conectado (`harness github connect`, con el `gh` del dev): perfil `team` ⇒ rama por
+ciclo, `solo` ⇒ opcional (override `global.json → github.branch_per_cycle`: `"on"`|`"off"`). Al
+abrir, el orquestador corre `pnpm sdd:branch <spec> cycle-XX`; al cerrar, el reviewer corre
+`pnpm sdd:pr <spec> cycle-XX`, muestra el plan al dev y solo con su confirmación usa `--yes`
+(push + PR). Proteger la rama por defecto es solo a pedido (`harness github protect`).
 
 **Naming** (detalle en `sdd-file-structure` §2): `spec-[gh-user]-[NNN]-[slug]` (contador
 personal del dev), `cycle-01`, `cycle-02`… por spec, `TASK-[NNN]` por ciclo,

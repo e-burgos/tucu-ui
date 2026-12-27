@@ -53,6 +53,8 @@ import {
 
 const CLAUDE_SETTINGS = join(REPO_ROOT, '.claude', 'settings.json');
 const GEMINI_SETTINGS = join(REPO_ROOT, '.gemini', 'settings.json');
+const RULE_ZERO_GEMINI_COMMAND = 'node sdd/scripts/rule-zero-hook.mjs gemini';
+const GEMINI_ANY_SOURCE = '*';
 const DOWNLOAD_TIMEOUT_MS = 30_000;
 
 const TARGETS = {
@@ -125,16 +127,22 @@ function ensureHook({ file, label, eventKey, matcher, hook, tool = 'rtk', marker
 
 /** Rule zero must survive `rtk.enabled = false`, so it never consults tools.json. */
 function ensureRuleZeroHook() {
-  return ensureHook({
+  const ruleZero = { eventKey: 'SessionStart', tool: 'rule-zero', marker: RULE_ZERO_HOOK_MARKER, nativeCheck: false };
+  const claude = ensureHook({
+    ...ruleZero,
     file: CLAUDE_SETTINGS,
     label: '.claude/settings.json',
-    eventKey: 'SessionStart',
     matcher: RULE_ZERO_SESSION_MATCHER,
     hook: { type: 'command', command: RULE_ZERO_CLAUDE_COMMAND, timeout: 10 },
-    tool: 'rule-zero',
-    marker: RULE_ZERO_HOOK_MARKER,
-    nativeCheck: false,
   });
+  const gemini = ensureHook({
+    ...ruleZero,
+    file: GEMINI_SETTINGS,
+    label: '.gemini/settings.json',
+    matcher: GEMINI_ANY_SOURCE,
+    hook: { type: 'command', name: 'SDD rule zero', command: RULE_ZERO_GEMINI_COMMAND, timeout: 10000 },
+  });
+  return { claude, gemini };
 }
 
 function ensureHooks() {
@@ -343,6 +351,7 @@ function status() {
     install_dir: rtkInstallDir(),
     hooks: {
       rule_zero: hasKitHook(claude, 'SessionStart', RULE_ZERO_HOOK_MARKER),
+      rule_zero_gemini: hasKitHook(gemini, 'SessionStart', RULE_ZERO_HOOK_MARKER),
       claude: hasKitHook(claude, 'PreToolUse') || hasNativeRtkHook(claude, 'PreToolUse'),
       gemini: hasKitHook(gemini, 'BeforeTool') || hasNativeRtkHook(gemini, 'BeforeTool'),
     },

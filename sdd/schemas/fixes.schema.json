@@ -71,7 +71,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^FIX-[a-z0-9-]+-\\d{3}$",
+          "pattern": "^FIX-[a-z0-9-]+-\\d{3,4}$",
           "description": "FIX-[gh-user]-[seq] (repo-level) or FIX-[gh-user]-[spec-NNN]-[seq] (spec-scoped)."
         },
         "author": {

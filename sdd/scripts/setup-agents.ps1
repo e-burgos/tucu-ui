@@ -204,6 +204,9 @@ function Link-Items {
     foreach ($item in Get-ChildItem $sourceDir -Filter $filter -Force) {
         # `*.new` is a merge artifact of `update sdd`, not a surface to expose.
         if ($item.Name -like "*.new") { continue }
+        # A link inside sdd/skills belongs to an integration (tucu-ui-design), which links
+        # every harness itself: re-linking it here would re-point or duplicate its links.
+        if ((Is-Link $item) -or (Is-DegradedLink $item)) { continue }
         # A Claude Code plugin (sdd/skills/sdd-mod) has no SKILL.md: only .claude/ gets it.
         if ((Test-Path (Join-Path $item.FullName ".claude-plugin")) -and -not $label.StartsWith(".claude/")) { continue }
         Link-Item (Join-Path $dir $item.Name) $item.FullName "$label/$($item.Name)"
@@ -268,7 +271,7 @@ Link-Dir (Join-Path $root ".claude\commands") $promptsSource ".claude/commands -
 Link-Items (Join-Path $root ".github\prompts") $promptsSource ".github/prompts" "*.prompt.md"
 
 # ─── 4. dual-harness: root AGENTS.md, CLAUDE.md and GEMINI.md ────────────────
-# A real root file is kept (+ .new). `harness configure sdd` absorbs it into sdd/dual-harness/
+# A real root file is kept (+ .new). `harness configure sdd` absorbs it into sdd/dual-harness/project.md
 # before calling this script, so on a fresh install these become links right away.
 $dualHarnessDir = Join-Path $root "sdd\dual-harness"
 foreach ($name in @("AGENTS.md", "CLAUDE.md", "GEMINI.md")) {
@@ -383,6 +386,27 @@ if (Get-Command node -ErrorAction SilentlyContinue) {
     Write-Host "skipped (no node): rtk hooks - run pnpm sdd:rtk once node is available"
 }
 
+# tucu-ui (optional): keeps the tucu-ui-design skill linked while sdd/tools.json has it on and
+# unlinks it when off; no network, never fatal.
+$tucuScript = Join-Path $root "sdd\scripts\sdd-tucu.mjs"
+if ((Get-Command node -ErrorAction SilentlyContinue) -and (Test-Path -LiteralPath $tucuScript)) {
+    try { & node $tucuScript --sync } catch { Write-Host "! skipped         : tucu-ui sync - $($_.Exception.Message)" }
+}
+
+# Merge drivers for the sdd/ registries (git config of this clone only; never fatal).
+$mergeScript = Join-Path $root "sdd\scripts\sdd-merge.mjs"
+if ((Get-Command node -ErrorAction SilentlyContinue) -and (Test-Path -LiteralPath $mergeScript)) {
+    try { & node $mergeScript install --quiet 2>$null } catch { Write-Host "! skipped         : merge drivers - $($_.Exception.Message)" }
+}
+
+# MCP server of the kit: the "sdd" entry in .mcp.json, .vscode/mcp.json and .gemini/settings.json
+# while sdd/tools.json -> sdd_mcp is not off; --repair also refreshes the machine install and its
+# user-level registration, but only when the dev accepted it (~/.sdd-harness/config.json). Never fatal.
+$mcpScript = Join-Path $root "sdd\scripts\sdd-mcp-setup.mjs"
+if ((Get-Command node -ErrorAction SilentlyContinue) -and (Test-Path -LiteralPath $mcpScript)) {
+    try { & node $mcpScript --project --repair --quiet } catch { Write-Host "! skipped         : sdd mcp - $($_.Exception.Message)" }
+}
+
 # The root instruction files are what every harness reads first. `harness configure sdd` removes
 # the originals after absorbing them into sdd/dual-harness/ and relies on this script to link
 # them back; if linking failed for any reason, a real copy is worse than a link but infinitely
@@ -401,6 +425,6 @@ if ($script:Conflicts.Count -gt 0) {
     Write-Host "! $($script:Conflicts.Count) item(s) kept as yours - the kit version is next to each as *.new:"
     foreach ($c in $script:Conflicts) { Write-Host "    ~ $c  ->  $c.new" }
     Write-Host "  Merge what you need, delete the .new (or delete yours and re-run pnpm setup:agents)."
-    Write-Host "  Root AGENTS.md/CLAUDE.md/GEMINI.md: 'harness configure sdd' absorbs them into sdd/dual-harness/ for you."
+    Write-Host "  Root AGENTS.md/CLAUDE.md/GEMINI.md: 'harness configure sdd' absorbs them into sdd/dual-harness/project.md for you."
 }
 Write-Host "done."

@@ -4,3 +4,16 @@
 # core.autocrlf=true would otherwise check out CRLF and fail the freshness checks on every run).
 * text=auto eol=lf
 *.woff2 binary
+
+# Registries merged by identity instead of by line (drivers registered by `sdd-merge.mjs install`,
+# run from setup-agents; without them git falls back to its text merge).
+/global.json merge=sdd-json
+/api.json merge=sdd-json
+/components.json merge=sdd-json
+/schema.json merge=sdd-json
+/fixes.json merge=sdd-json
+/reservations.json merge=sdd-json
+/specs/index.json merge=sdd-json
+/tasks.json merge=sdd-generated
+/catalog.json merge=sdd-generated
+/context/constitution.md merge=sdd-constitution

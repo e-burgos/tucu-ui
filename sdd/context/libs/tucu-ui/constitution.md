@@ -1,7 +1,7 @@
 # Constitución — libs/tucu-ui
 
-> Versión 1.1 | Última actualización: 2026-10-27 (consolidación de spec-e-burgos-001 cycle-01 y spec-e-burgos-002 cycles 01-04)
-> Ruta real: `ui/tucu-ui` (id lógico SDD `libs/tucu-ui`). Paquete npm `@e-burgos/tucu-ui` 3.8.0.
+> Versión 1.2 | Última actualización: 2026-12-27 (consolidación de spec-e-burgos-002 cycle-05, 003 cycle-01, 004 cycle-01 y FIX-002-001 y 004-001)
+> Ruta real: `ui/tucu-ui` (id lógico SDD `libs/tucu-ui`). Paquete npm `@e-burgos/tucu-ui` 3.11.1.
 
 ## 1. Propósito
 
@@ -36,6 +36,12 @@
 - DataTable `mobileCards` renderiza tabla y tarjetas desde el mismo row model y cambia por CSS según el viewport (`datatable/components/DataTable/MobileCards/`)
 - `ThemeWrapper`: `layout` sin `themeStyle` impone la familia de tema; `defaultMode` (incluye `"system"`) aplica solo si no hay `theme-storage` al montar; `tooltipDefaults` alimenta a `TooltipDefaultsProvider` (las props de Tooltip pisan al contexto)
 - El `maxHeight` default de SplitModal sale de `modalContentMaxHeight(size)` en `modal.tsx`, única fuente
+- `ThemeProvider`/`NextThemeProvider` envuelven en `MotionConfig reducedMotion="user"` (prop `motion`)
+- DataTable: `columnSizing` (`fill-leftover` por defecto, `fill` proporcional con min/max, `fixed`) sobre `datatable/common/functions/fillColumnsToWidth.ts`; `useScrollableTable` acepta `{ observeResize }`
+- Nombres accesibles para automatización: filas y tarjetas con `aria-label` (desde `getRowLabel`), trigger "Row actions <label>", ítems con `data-action`; FilterBar con nombre por filtro y `data-testid`
+- `menuItems` acepta `type: 'section'`; `MenuSection` es público
+- `assets/css/macos/{sonoma,tahoe}/`: los temas macOS. Tahoe adopta el lenguaje visual de IA Gestión y deriva todo de `--color-brand`; `[data-tucu-fab='visible']` en `<html>` reserva lugar para un botón flotante
+- `control-colors.ts` exporta clases estructurales y atributos, no mapas de color
 - Render seguro en servidor: `useSyncExternalStore` en `use-breakpoint` y `use-toc`, `usePrefersReducedMotion`, `resolveBasePath`
 - Props generadas por `pnpm nx run tucu-ui:generate-props` (script `scripts/generate-props.ts`)
 
@@ -55,6 +61,13 @@
 - Paleta de estados `--tucu-state-<tone>-soft|ink|line` (Badge, StateBadge, FilterPill); vistas de estado con `--tucu-state-view-*`. `--color-page` es el fondo de página canónico (`bg-page`); `--color-body` queda plano y como utility `bg-body`, fuera de `@theme`
 - `theme.css` = import de macOS + `theme-core.css`; `./styles-core` y `./theme-core` figuran en las listas de artifacts de `scripts/publish.mjs` y del workflow
 - Targets de verificación de build: `check-use-client`, `check-entry-isolation` y `check-built-imports` (dependen de `build`)
+- Patrón de tono (`assets/css/tokens/tones.css` y `tones-controls.css`): el componente emite atributos (`data-alert-tone`, `data-color`, `data-tucu-control-tone`/`-variant`, `data-tucu-control-file-tone`) y una regla `@layer components` lee `var(--tucu-<comp>-<tone>-<part>, var(--tucu-…-default))`. **El componente no emite utilidades de color que compitan con la regla de tono: le ganarían a `@layer components`**
+- Con un tema macOS activo, sus reglas de controles ganan también sobre ghost primary/info
+- **`-webkit-backdrop-filter` va siempre antes de `backdrop-filter`** en `assets/css/macos/**` y `tokens/surfaces.css`: al revés, el minificador descarta la estándar. Lo controla `macos-backdrop-filter-order.test.ts`
+- **Un overlay con desenfoque propio anula el de lo que contiene:** ese desenfoque va en `::before`
+- **Los tokens que una app puede redefinir en `:root` (`--color-table-*`) se declaran en `:where(html.macos-tahoe)`.** Lo controla `tahoe-table-tokens.test.ts`
+- **Al publicar, subir en el mismo release el rango de `@e-burgos/tucu-ui` de `apps/demo` y `ui/tucu-docs`:** si no, la demo importa componentes que la versión resuelta no tiene
+- **Todo componente nuevo que use una API de framer-motion fuera de `motion.*` necesita su mock en `src/__tests__/setup.ts`**
 - Límites de dependencia: no importa de `apps/*`, `ui/tucu-docs` ni `tools/*`
 - Sin comentarios en el código (excepción: una línea en inglés para un POR QUÉ no obvio)
 

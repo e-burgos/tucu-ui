@@ -37,7 +37,7 @@ Estructura de ambos archivos es **agrupada por app**:
 
 ```json
 {
-  "id": "EP-[NNN]",            // correlativo POR app-key, nunca global
+  "id": "EP-[NNN]",            // correlativo POR app-key, nunca global; el reservado para tu spec o el próximo libre
   "status": "defined",
   "created_in_cycle": N,
   "updated_in_cycle": null,
@@ -62,7 +62,8 @@ Estructura de ambos archivos es **agrupada por app**:
 
 Status válidos: `"defined"` | `"implemented"` | `"updated"` | `"deprecated"`
 
-> ⛔ Después de escribir en `api.json` / `schema.json`: `pnpm sdd:validate` en verde.
+> ⛔ Después de escribir en `api.json` / `schema.json`: validar en verde.
+> Operación (contexto, reserva de ids, validación): skill `sdd-kit` → `roles/architect.md`.
 
 ## Registro de consumo (obligatorio)
 

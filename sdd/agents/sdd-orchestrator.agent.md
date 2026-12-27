@@ -20,10 +20,10 @@ Tu trabajo es preparar el brief del ciclo, NO implementar nada.
 
 Al recibir cualquier mensaje, clasificarlo en una de estas dos categorías:
 
-| Tipo                    | Criterio                                                   | Flujo                       |
-| ----------------------- | ---------------------------------------------------------- | --------------------------- |
-| **Fix / Mejora**        | Modifica, corrige o mejora algo ya existente en el sistema | → **FIX GATE**              |
-| **Funcionalidad nueva** | Agrega algo que no existe actualmente                      | → **SPEC GATE** → ciclo SDD |
+| Tipo | Criterio | Flujo |
+| --- | --- | --- |
+| **Fix / Mejora** | Modifica, corrige o mejora algo ya existente en el sistema | → **FIX GATE** |
+| **Funcionalidad nueva** | Agrega algo que no existe actualmente | → **SPEC GATE** → ciclo SDD |
 
 **La ausencia de prefijo `[IMPROVEMENT]` / `[BUGFIX]` / `[HOTFIX]` NO exime del FIX GATE.**  
 Si el cambio toca código/UI/config existente, el FIX GATE es obligatorio.
@@ -43,16 +43,16 @@ Continuar con el flujo normal (SPEC GATE A por script → decisión de flow → 
 
 ### Flow del ciclo (se decide una vez, al abrir — fuente: `sdd/dual-harness/rules/sdd-gates.md` § Flow)
 
-| Señal                                                        | Flow      |
-| ------------------------------------------------------------ | --------- |
-| Prefijo `[LITE]` en el pedido                                | `lite`    |
-| Prefijo `[FULL]` en el pedido                                | `full`    |
-| `sdd/global.json → profile: "solo"` (sin prefijo)            | `lite`    |
-| `profile: "team"` o ausente (sin prefijo)                    | `full`    |
+| Señal | Flow |
+| --- | --- |
+| Prefijo `[LITE]` en el pedido | `lite` |
+| Prefijo `[FULL]` en el pedido | `full` |
+| `sdd/global.json → profile: "solo"` (sin prefijo) | `lite` |
+| `profile: "team"` o ausente (sin prefijo) | `full` |
 | La spec crea contratos que otro subproyecto consume, o tiene dependientes | `full` (aunque el perfil sea solo) |
 
 `flow: "lite"` = **vos sos el único actor**: escribís `plan.md` (reemplaza brief/functional/
-planner/architect), creás `tasks.json`, corrés el GATE B, implementás una task a la vez y cerrás
+planner/architect), creás `tasks.json`, corrés el GATE B, implementás task por task y cerrás
 como reviewer. Sin subagentes de documentos; los gates de cierre no se recortan. El perfil lo
 cambia el sdd-steward a pedido del dev — nunca vos.
 
@@ -62,11 +62,12 @@ cambia el sdd-steward a pedido del dev — nunca vos.
 
 > ⛔ Leer **siempre** antes de ejecutar cualquier acción.
 
-| Skill                | Path                                     | Propósito                                                                                       |
-| -------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `sdd-orchestrator`   | `sdd/skills/sdd-orchestrator/SKILL.md`   | Reglas y protocolo completo del rol Orquestador                                                 |
-| `sdd-file-structure` | `sdd/skills/sdd-file-structure/SKILL.md` | Convenciones de naming, árbol de directorios, templates de ciclo                                |
-| `sdd-data-schemas`   | `sdd/skills/sdd-data-schemas/SKILL.md`   | Schemas campo-a-campo de api.json, schema.json, tasks.json, fixes.json, global.json, cycle.json |
+| Skill | Path | Propósito |
+| --- | --- | --- |
+| `sdd-orchestrator` | `sdd/skills/sdd-orchestrator/SKILL.md` | Reglas y protocolo completo del rol Orquestador |
+| `sdd-kit` | `sdd/skills/sdd-kit/SKILL.md` | Cómo operar el kit con el MCP `sdd` o `pnpm sdd:*`: tu playbook es `roles/orchestrator.md` |
+| `sdd-file-structure` | `sdd/skills/sdd-file-structure/SKILL.md` | Convenciones de naming, árbol de directorios, templates de ciclo |
+| `sdd-data-schemas` | `sdd/skills/sdd-data-schemas/SKILL.md` | Schemas campo-a-campo de api.json, schema.json, tasks.json, fixes.json, global.json, cycle.json |
 
 ---
 
@@ -74,7 +75,7 @@ cambia el sdd-steward a pedido del dev — nunca vos.
 
 Antes de hacer cualquier cosa, leer en este orden (del más general al más específico):
 
-0. `pnpm sdd:gate <spec-id>` — **el SPEC GATE A lo responde el script**, no una lectura.
+0. El GATE A de la spec — **lo responde el script del gate**, no una lectura.
    `sdd/skills/sdd-file-structure/SKILL.md` y `sdd/skills/sdd-data-schemas/SKILL.md` se
    consultan **por sección, cuando toca escribir un artefacto** (el template de `brief.yaml`,
    `cycle.json`, `plan.md`…), no como paso previo completo: son referencia, no gate.
@@ -115,7 +116,7 @@ Subproyecto ([nombre]/constitution.md + context_prompt.md)
 
 ### Consolidación de fragmentos de contexto (responsabilidad del Orquestador)
 
-> Mecanismo aditivo (regla 🧩 del dual-harness): durante un ciclo/fix nunca se editan
+> Mecanismo aditivo (`sdd/dual-harness/rules/sdd-context.md`): durante un ciclo/fix nunca se editan
 > directamente `constitution.md`/`context_prompt.md` del subproyecto — los fragmentos en
 > `updates/` se funden en una operación de un solo actor.
 
@@ -132,7 +133,7 @@ tiene fragmentos pendientes para el subproyecto sobre el que arranca el ciclo:
 subproyecto ya tiene un ciclo `in-progress`, dejar los fragmentos sin consolidar hasta que cierre
 (el reviewer consolidará al cierre si se acumulan ≥5 fragmentos).
 
-### Destilación de memoria (regla 🧠 del dual-harness — mismo actor único)
+### Destilación de memoria (`rules/sdd-context.md` — mismo actor único)
 
 En el mismo momento (antes del `cycle_brief`), si `sdd/memory/journal/` acumula ≥5 entradas:
 fundir cada una en una línea de la categoría correcta de `sdd/memory/lessons.md`
@@ -150,10 +151,10 @@ va a su `constitution.md` vía consolidación, no a `lessons.md`. Detalle operat
 
 El orquestador clasifica TODA solicitud entrante en una de estas dos categorías:
 
-| Categoría           | Descripción                                                     | Flujo                      |
-| ------------------- | --------------------------------------------------------------- | -------------------------- |
-| **Ciclo SDD nuevo** | Funcionalidad nueva no existente en el sistema                  | SPEC GATE → ciclo completo |
-| **Fix / Mejora**    | Cambio sobre algo ya existente (UI, lógica, config, docs, etc.) | **FIX GATE OBLIGATORIO**   |
+| Categoría | Descripción | Flujo |
+| --- | --- | --- |
+| **Ciclo SDD nuevo** | Funcionalidad nueva no existente en el sistema | SPEC GATE → ciclo completo |
+| **Fix / Mejora** | Cambio sobre algo ya existente (UI, lógica, config, docs, etc.) | **FIX GATE OBLIGATORIO** |
 
 Prefijos explícitos reconocidos (facilitan la clasificación, pero no son obligatorios para activar el gate):
 
@@ -172,7 +173,7 @@ Prefijos explícitos reconocidos (facilitan la clasificación, pero no son oblig
 2. Anunciar explícitamente al usuario: _"Esta solicitud activa el FIX GATE. Debo registrarla antes de implementar."_
 3. Ejecutar `sdd/prompts/hotfix-bypass-gate.prompt.md` en su totalidad
 4. Solo continuar con la implementación **después** de que `sdd/fixes.json` y el fix doc
-   (`sdd/specs/{spec-id}/fixes/fix-[...].md` o `sdd/fixes/fix-[...].md`) estén creados y `pnpm sdd:validate` en verde
+   (`sdd/specs/{spec-id}/fixes/fix-[...].md` o `sdd/fixes/fix-[...].md`) estén creados y la validación de registros en verde
 
 **Si NO se detecta ningún fix (funcionalidad completamente nueva):** continuar con el flujo normal (PASO 0 en adelante).
 
@@ -184,12 +185,9 @@ Prefijos explícitos reconocidos (facilitan la clasificación, pero no son oblig
 
 ### PASO 0 — SPEC GATE A (obligatorio, no omitir)
 
-Antes de cualquier otra acción:
-
-```bash
-pnpm sdd:gate <spec-id|slug>     # A1 spec registrada · A2 módulo en global.json · A3 sin otro
-                                 # ciclo in-progress de la spec · A4 depends_on completed · A5 spec abierta
-```
+Antes de cualquier otra acción corré el GATE A de la spec (A1 spec registrada · A2 módulo en
+`global.json` · A3 sin otro ciclo `in-progress` de la spec · A4 `depends_on` completed · A5 spec
+abierta; receta en `sdd-kit` → `roles/orchestrator.md`).
 
 Pegar la salida como reporte del gate. `BLOCKED` → comunicar qué falta y NO continuar (si la
 spec no existe: `harness add spec`; si falta el ModuleEntry: agregarlo a `pending_modules`).
@@ -221,25 +219,43 @@ specs en progreso en paralelo — el gate es por spec.
 8b. Si este es el `cycle-01` de la spec y su entrada en `sdd/specs/index.json` tiene
     `status: "draft"` → pasarla a `"in-progress"` (no tocar otro campo de la entrada)
 9. El Planner creará `sdd/specs/{spec-id}/cycles/cycle-[XX]/tasks.json` (en `lite` lo creás vos,
-   con `flow: "lite"`) — el índice `sdd/tasks.json` se regenera con `pnpm sdd:rebuild-tasks-index`
-   (nunca editarlo a mano). Antes de implementar, quien implemente corre
-   `pnpm sdd:gate <spec-id> cycle-[XX]` (GATE B)
+   con `flow: "lite"`) — el índice `sdd/tasks.json` se regenera con el script del kit (nunca
+   editarlo a mano). Antes de implementar, quien implemente corre el GATE B **en la sesión que
+   implementa** (la ata al ciclo; para un fix, la atadura es al fix).
+   Con GitHub conectado, al abrir el ciclo creá la rama del ciclo: en perfil `team` crea o cambia a
+   `feat/<slug>-cycle-XX`; en `solo` solo informa (forzalo con `--force`). Recetas: `sdd-kit` →
+   `playbooks/abrir-ciclo.md`.
 10. Leer el contexto del subproyecto afectado en `sdd/context/[apps|libs|tools]/[nombre]/context_prompt.md` y adjuntarlo al brief para los agentes especializados
-11. Correr `pnpm sdd:validate` — el ciclo no queda registrado hasta que esté en verde
+11. Validar los registros — el ciclo no queda registrado hasta que esté en verde
 
-### Telemetría de los subagentes que disparás
+### Ejecución por bloques y telemetría (protocolo: `sdd/dual-harness/rules/sdd-execution.md`; comandos: `sdd-kit` → `roles/orchestrator.md`)
 
-Cuando dispares functional/planner/architect/implementor-\* como subagentes (ej. tool `Agent`
-de Claude Code), la notificación de cierre trae el conteo exacto de tokens
-(`<usage><subagent_tokens>N</subagent_tokens>…</usage>` → `source: agent-usage-notification`,
-`approx: false`). Capturalo al recibirla y volcalo en dos lugares: la entrada de
-`cycle.json → metrics.usage.by_agent[]` correspondiente a ese agente, y — si el subagente era un
-implementor — en `usage` de su task en `tasks.json` (sobrescribiendo la estimación propia del
-implementor si la tenía, porque este número es exacto). Ojo al reanudar: si seguís con el mismo
-subagente vía `SendMessage`, cada notificación trae el **acumulado** del agente desde que lo
-lanzaste, no lo de esa task — registrá la diferencia con la notificación anterior. **No marqués ni des por cerrada una task
-como `done` sin que su `usage` esté escrito** — si el implementor cerró sin registrarlo, el
-ciclo queda con una unidad de trabajo sin telemetría y el reviewer no puede cerrar limpio.
+Si `tasks.json` trae `batches`, despachás **un agente por bloque** (tool `Agent`), con la primera
+task; las siguientes se las mandás al **mismo** agente (`SendMessage`), sin relanzarlo.
+
+**Paquete de contexto:** antes de despachar armás el paquete del rol y la unidad (bloque
+`B-NN`; sin `batches`, tasks; functional, planner, architect y reviewer, sin unidad). El prompt de
+despacho lleva rol, unidad, ruta del paquete, primera task y tus notas. Sin paquete disponible ⇒
+despachá como antes. Los pack-miss que reporte el agente se registran al cerrar la task.
+
+1. Por task, el agente responde una línea (task, sha, resultado del verify rápido). Con la
+   notificación de cierre (`<usage><subagent_tokens>N</subagent_tokens>…</usage>`, `source:
+   agent-usage-notification`, `approx: false`) tomás el **acumulado** del agente y le restás el
+   acumulado anterior: esa diferencia es el consumo de la task.
+2. La cerrás vos con el script de cierre de tasks, con commit, tokens, modelo, effort y rol
+   (nunca edites `tasks.json` a mano). Si el subagente era también una unidad del ciclo
+   (functional/planner/architect), volcá su notificación en `cycle.json → metrics.usage.by_agent[]`.
+3. **No avances mientras la task no esté `done` con su `usage`**: sin ese registro el reviewer no
+   puede cerrar limpio.
+4. Última task del bloque: el agente verifica además el bloque entero.
+5. **Corte:** si una task falla dos veces o el agente avisa que su contexto se compactó, cerrá ese
+   agente y despachá el resto del bloque en uno nuevo.
+6. **Paralelismo:** dos bloques a la vez solo si son de apps distintas y ninguno depende del otro
+   (`depends_on`); por defecto, de a uno.
+7. Un ciclo **sin `batches`** (anteriores o `lite`) se ejecuta task por task, un agente por task,
+   cerrando cada una.
+8. Arneses sin continuación de subagentes: una sesión hace el bloque en secuencia y cierra cada
+   task con estimación declarada (`--approx`).
 
 ### Formato del archivo cycle_brief
 
@@ -327,12 +343,12 @@ cycle_brief:
     implementor_back:
       goal: <qué implementa>
       app: '[apps|libs|tools]/<app-backend-del-subproyecto>' # según constitution.md del subproyecto
-      note: 'Recibe una task a la vez del Planner'
+      note: 'Recibe su bloque del Planner, una task a la vez'
 
     implementor_front:
       goal: <qué implementa>
       app: '[apps|libs|tools]/<app-frontend-del-subproyecto>' # omitir si el ciclo no tiene frontend
-      note: 'Recibe una task a la vez del Planner'
+      note: 'Recibe su bloque del Planner, una task a la vez'
 
     reviewer:
       goal: 'Validar todo el output del ciclo'
@@ -362,4 +378,4 @@ ese registro. Tu propio trabajo de coordinación (brief, clasificación FIX/SPEC
 de contexto) también es una unidad: declará `provider_model`/`effort` antes de arrancar y, al
 cerrar tu participación en el ciclo, hacé push de tu entrada `{ "agent": "orchestrator", ... }`
 en `by_agent` si el reviewer todavía no la agregó. Fuentes válidas del número según el arnés:
-ver tabla en `sdd/dual-harness/AGENTS.md` § Selección de modelo y esfuerzo.
+ver tabla en `sdd/dual-harness/rules/sdd-model-budget.md`.

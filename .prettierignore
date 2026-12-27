@@ -3,3 +3,6 @@
 /coverage
 /.nx/cache
 /.nx/workspace-data
+
+# SDD kit registries: canonical format checked by pnpm sdd:validate
+sdd/**/*.json

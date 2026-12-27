@@ -14,6 +14,9 @@ prompt es el **GATE B**: lo responde un comando, no una lectura a mano.
 
 ## Cómo usar
 
+> Recetas del gate y de la atadura de la sesión (MCP `sdd` o `pnpm sdd:*`): skill `sdd-kit` →
+> `playbooks/arrancar-sesion.md` y `roles/implementor-back.md`.
+
 ```bash
 pnpm sdd:gate <spec-id|slug> cycle-[XX]
 ```
@@ -39,16 +42,16 @@ SPEC GATE B — implementación · spec-[…] · cycle-[XX] (flow: full|reduced|
 
 ## Cómo completar lo que falta (solo lo que el script señala)
 
-| Falta                                   | Quién lo resuelve                                                                                     |
-| --------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `cycle.json` / módulo no in-progress    | sdd-orchestrator abre el ciclo (GATE A + `start-sdd-cycle.prompt.md`)                                 |
-| `brief.yaml`                            | sdd-orchestrator (template: `sdd-file-structure` §3.1)                                                |
-| `functional.md`                         | sdd-functional con el brief                                                                            |
-| `planner.md` / `tasks.json`             | sdd-planner con las historias (§3.5, §3.3b) + `pnpm sdd:rebuild-tasks-index`                          |
-| `architect.md`, `schema.json`, `api.json` | sdd-architect con las historias (§3.6)                                                              |
-| `plan.md` (flow lite)                   | el mismo actor que abrió el ciclo (§3.8)                                                              |
-| `constitution.md` del subproyecto       | `harness add app|lib` lo genera; si el subproyecto ya existe sin contexto, crearlo desde el template de `sdd-file-structure` §2.3 |
-| La spec no existe                       | `npx @e-burgos/sdd-harness add spec <slug> --apps apps/<app>` (registra índice + `pending_modules`) |
+| Falta | Quién lo resuelve |
+| --- | --- |
+| `cycle.json` / módulo no in-progress | sdd-orchestrator abre el ciclo (GATE A + `start-sdd-cycle.prompt.md`) |
+| `brief.yaml` | sdd-orchestrator (template: `sdd-file-structure` §3.1) |
+| `functional.md` | sdd-functional con el brief |
+| `planner.md` / `tasks.json` | sdd-planner con las historias (§3.5, §3.3b) + `pnpm sdd:rebuild-tasks-index` |
+| `architect.md`, `schema.json`, `api.json` | sdd-architect con las historias (§3.6) |
+| `plan.md` (flow lite) | el mismo actor que abrió el ciclo (§3.8) |
+| `constitution.md` del subproyecto | `harness add app|lib` lo genera; si el subproyecto ya existe sin contexto, crearlo desde el template de `sdd-file-structure` §2.3 |
+| La spec no existe | `npx @e-burgos/sdd-harness add spec <slug> --apps apps/<app>` (registra índice + `pending_modules`) |
 
 Leer el template de un artefacto **solo cuando toca escribirlo** — no cargar
 `sdd-file-structure` ni `sdd-data-schemas` enteras para contestar el gate.

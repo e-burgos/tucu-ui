@@ -109,7 +109,7 @@ This repo is used from **three AI coding tools**: Claude Code, GitHub Copilot, a
 
 | What                | Where                       |
 | ------------------- | ---------------------------- |
-| Shared instructions | `AGENTS.md` (this file)     |
+| Shared instructions | `sdd/dual-harness/` (kit core) + this file |
 | Custom subagents    | `harness/agents/*.md`       |
 | Custom prompts      | `harness/prompts/*.md`      |
 | Skills              | `harness/skills/*/SKILL.md` |
@@ -118,9 +118,9 @@ This repo is used from **three AI coding tools**: Claude Code, GitHub Copilot, a
 
 | Tool               | Instructions                  | Subagents                                          | Prompts/Commands                    | Skills                                          |
 | ------------------- | ------------------------------ | ---------------------------------------------------- | -------------------------------------- | -------------------------------------------------- |
-| **Claude Code**    | `CLAUDE.md` → `AGENTS.md`     | `.claude/agents/*.md` → `harness/agents/*.md`      | `.claude/commands/*.md` → `harness/prompts/*.md` | `.claude/skills/{sdd,publish}` → `harness/skills/{sdd,publish}` |
+| **Claude Code**    | `CLAUDE.md` → `sdd/dual-harness/CLAUDE.md` | `.claude/agents/*.md` → `harness/agents/*.md`      | `.claude/commands/*.md` → `harness/prompts/*.md` | `.claude/skills/{sdd,publish}` → `harness/skills/{sdd,publish}` |
 | **GitHub Copilot** | `.github/copilot-instructions.md` (real file, Copilot-specific framing — points back at this file) | `.github/agents/*.agent.md` → `harness/agents/*.md` | `.github/prompts/*.prompt.md` → `harness/prompts/*.md` | none (Copilot has no native Skills concept) |
-| **Antigravity**    | `GEMINI.md` → `AGENTS.md`     | `.agent/rules/*.md` → `harness/agents/*.md` (no native per-file subagent format, so these are read as workspace rules/personas instead) | `.agent/workflows/*.md` → `harness/prompts/*.md` | `harness/skills/` directly (path unconfirmed per Antigravity's own docs — this is the best available bet) |
+| **Antigravity**    | `GEMINI.md` → `sdd/dual-harness/GEMINI.md` | `.agent/rules/*.md` → `harness/agents/*.md` (no native per-file subagent format, so these are read as workspace rules/personas instead) | `.agent/workflows/*.md` → `harness/prompts/*.md` | `harness/skills/` directly (path unconfirmed per Antigravity's own docs — this is the best available bet) |
 
 Because it's a real symlink and not a generated copy, **editing the canonical file updates every tool instantly** — there is no build/regenerate step, and no way for the copies to drift, because there are no copies. The only thing that CAN go wrong is a symlink getting replaced by a real file (e.g. an editor "helpfully" materializing it on save). Run `pnpm harness:check` to verify every expected symlink still exists and resolves correctly (also covered by `pnpm evals`).
 
