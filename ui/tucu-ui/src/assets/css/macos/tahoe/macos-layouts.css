@@ -15,8 +15,8 @@
 html.macos-tahoe [data-tucu='header'] {
   height: var(--macos-toolbar-height);
   background-color: var(--macos-glass-regular-bg);
-  backdrop-filter: blur(var(--macos-glass-blur, 28px)) saturate(1.6);
   -webkit-backdrop-filter: blur(var(--macos-glass-blur, 28px)) saturate(1.6);
+  backdrop-filter: blur(var(--macos-glass-blur, 28px)) saturate(1.6);
   border-bottom: 0.5px solid var(--macos-glass-border);
   padding: 0 var(--macos-space-4);
   display: flex;
@@ -33,8 +33,8 @@ html.macos-tahoe [data-tucu='admin-header'] {
   height: var(--macos-toolbar-height) !important;
   min-height: var(--macos-toolbar-height) !important;
   background-color: var(--macos-glass-regular-bg) !important;
-  backdrop-filter: blur(var(--macos-glass-blur, 28px)) saturate(1.6) !important;
   -webkit-backdrop-filter: blur(var(--macos-glass-blur, 28px)) saturate(1.6) !important;
+  backdrop-filter: blur(var(--macos-glass-blur, 28px)) saturate(1.6) !important;
   border-bottom: 0.5px solid var(--macos-glass-border) !important;
   box-shadow: none !important;
   padding: 0 var(--macos-space-4) !important;
@@ -50,8 +50,8 @@ html.macos-tahoe [data-tucu='horizontal-header'] {
   height: var(--macos-toolbar-height) !important;
   min-height: var(--macos-toolbar-height) !important;
   background-color: var(--macos-glass-regular-bg) !important;
-  backdrop-filter: blur(var(--macos-glass-blur, 28px)) saturate(1.6) !important;
   -webkit-backdrop-filter: blur(var(--macos-glass-blur, 28px)) saturate(1.6) !important;
+  backdrop-filter: blur(var(--macos-glass-blur, 28px)) saturate(1.6) !important;
   border-bottom: 0.5px solid var(--macos-glass-border) !important;
   box-shadow: none !important;
   font-family: var(--macos-font-family) !important;
@@ -101,8 +101,8 @@ html.macos-tahoe.dark [data-tucu='horizontal-content'] {
 /* ── Expandable Sidebar ──────────────────────────────────────── */
 html.macos-tahoe [data-tucu='expandable-sidebar'] {
   background-color: var(--macos-glass-regular-bg) !important;
-  backdrop-filter: blur(var(--macos-glass-blur, 28px)) saturate(1.6) !important;
   -webkit-backdrop-filter: blur(var(--macos-glass-blur, 28px)) saturate(1.6) !important;
+  backdrop-filter: blur(var(--macos-glass-blur, 28px)) saturate(1.6) !important;
   border-right: 0.5px solid var(--macos-glass-border) !important;
   border-left: none !important;
   font-family: var(--macos-font-family) !important;
@@ -127,8 +127,8 @@ html.macos-tahoe.dark [data-tucu='expandable-sidebar'] {
   html.macos-tahoe [data-tucu='horizontal-header'],
   html.macos-tahoe [data-tucu='expandable-sidebar'] {
     background-color: var(--macos-glass-regular-bg-opaque) !important;
-    backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 }
 
@@ -190,38 +190,11 @@ html.macos-tahoe.dark body {
   background-color: var(--macos-window-bg);
 }
 
-/* In Tahoe mode, body gets the aurora gradient (visible in padding areas) */
-html.dark.macos-tahoe body {
-  background: radial-gradient(
-      ellipse at 15% 20%,
-      rgba(30, 100, 255, 0.85),
-      transparent 42%
-    ),
-    radial-gradient(
-      ellipse at 82% 72%,
-      rgba(120, 60, 240, 0.72),
-      transparent 46%
-    ),
-    radial-gradient(
-      ellipse at 50% 100%,
-      rgba(60, 40, 160, 0.45),
-      transparent 36%
-    ),
-    linear-gradient(170deg, #0c1428 0%, #090e1e 60%, #060b16 100%);
-}
-
-html.light.macos-tahoe body {
-  background: radial-gradient(
-      ellipse at 10% 15%,
-      rgba(90, 170, 255, 0.44),
-      transparent 38%
-    ),
-    radial-gradient(
-      ellipse at 85% 80%,
-      rgba(160, 210, 255, 0.46),
-      transparent 42%
-    ),
-    linear-gradient(170deg, #c8e6ff 0%, #d4edff 50%, #bcd8f0 100%);
+/* The body and the default `radial` background paint the same ambience,
+   always tinted by the brand */
+html.macos-tahoe body,
+html.macos-tahoe .tucu-bg-radial {
+  background: var(--macos-tahoe-root-bg);
 }
 
 /* ── Documentation content width in macOS ───────────────────── */
@@ -260,45 +233,54 @@ html.macos-tahoe [data-tucu='container'] {
 html.light.macos-tahoe {
   --macos-tahoe-root-bg: radial-gradient(
       ellipse at 10% 15%,
-      rgba(90, 170, 255, 0.46),
+      color-mix(in srgb, var(--color-brand, #0088ff) 22%, transparent),
       transparent 38%
     ),
     radial-gradient(
       ellipse at 85% 80%,
-      rgba(160, 210, 255, 0.5),
+      color-mix(in srgb, var(--color-brand, #0088ff) 14%, transparent),
       transparent 42%
     ),
-    radial-gradient(
-      ellipse at 50% 0%,
-      rgba(120, 190, 250, 0.34),
-      transparent 28%
-    ),
-    linear-gradient(170deg, #c8e6ff 0%, #d4edff 50%, #bcd8f0 100%);
-  --macos-tahoe-sidebar-bg: rgba(227, 241, 249, 0.72);
+    linear-gradient(
+      170deg,
+      color-mix(in srgb, var(--color-brand, #0088ff) 7%, #f3f4f7) 0%,
+      #f3f4f7 55%,
+      color-mix(in srgb, var(--color-brand, #0088ff) 9%, #eceef2) 100%
+    );
+  --macos-tahoe-sidebar-bg: color-mix(
+    in srgb,
+    var(--color-brand, #0088ff) 5%,
+    rgba(243, 244, 247, 0.74)
+  );
   --macos-tahoe-panel-bg: rgba(255, 255, 255, 0.58);
   --macos-tahoe-toolbar-bg: rgba(255, 255, 255, 0.32);
   --macos-separator: var(--color-semantic-line-primary-subtle);
   --macos-tahoe-border: var(--color-semantic-line-primary-subtle);
   --macos-tahoe-text: var(--color-semantic-fg, #273642);
-  --macos-tahoe-text-muted: var(--color-semantic-fg-muted, rgba(39, 54, 66, 0.66));
-  --macos-tahoe-accent: var(--color-brand, #0b84ff);
-  --macos-tahoe-selection: color-mix(
-    in srgb,
-    var(--color-brand, #0b84ff) 15%,
-    transparent
+  --macos-tahoe-text-muted: var(
+    --color-semantic-fg-muted,
+    rgba(39, 54, 66, 0.66)
   );
-  --macos-tahoe-hover: rgba(255, 255, 255, 0.3);
-  --macos-tahoe-sidebar-item-text: var(--color-semantic-fg, rgba(41, 54, 65, 0.9));
-  --macos-tahoe-sidebar-item-icon: var(--color-semantic-fg-muted, rgba(67, 82, 95, 0.82));
+  --macos-tahoe-accent: var(--color-brand, #0b84ff);
+  --macos-tahoe-selection: var(--macos-tint);
+  --macos-tahoe-hover: var(--macos-tint-soft);
+  --macos-tahoe-sidebar-item-text: var(
+    --color-semantic-fg,
+    rgba(41, 54, 65, 0.9)
+  );
+  --macos-tahoe-sidebar-item-icon: var(
+    --color-semantic-fg-muted,
+    rgba(67, 82, 95, 0.82)
+  );
   --macos-tahoe-sidebar-item-active-bg: rgba(231, 237, 243, 0.88);
   --macos-tahoe-sidebar-item-active-text: color-mix(
     in srgb,
-    var(--color-brand, #0b84ff) 70%,
+    var(--color-brand, #0088ff) 70%,
     #000
   );
   --macos-tahoe-sidebar-item-active-icon: color-mix(
     in srgb,
-    var(--color-brand, #0b84ff) 70%,
+    var(--color-brand, #0088ff) 70%,
     #000
   );
   --macos-tahoe-sidebar-item-active-stroke: rgba(162, 178, 192, 0.6);
@@ -312,37 +294,36 @@ html.light.macos-tahoe {
 html.dark.macos-tahoe {
   --macos-tahoe-root-bg: radial-gradient(
       ellipse at 15% 20%,
-      rgba(30, 100, 255, 0.88),
+      color-mix(in srgb, var(--color-brand, #0088ff) 34%, transparent),
       transparent 42%
     ),
     radial-gradient(
       ellipse at 80% 75%,
-      rgba(120, 60, 240, 0.75),
+      color-mix(in srgb, var(--color-brand, #0088ff) 20%, transparent),
       transparent 46%
     ),
-    radial-gradient(ellipse at 55% 5%, rgba(20, 70, 200, 0.55), transparent 30%),
-    radial-gradient(
-      ellipse at 50% 100%,
-      rgba(60, 30, 150, 0.42),
-      transparent 36%
-    ),
-    linear-gradient(170deg, #0c1428 0%, #090e1e 60%, #060b16 100%);
+    linear-gradient(170deg, #0e1117 0%, #0b0d13 60%, #080a0f 100%);
   --macos-tahoe-sidebar-bg: rgba(14, 20, 30, 0.76);
   --macos-tahoe-panel-bg: rgba(34, 40, 47, 0.74);
   --macos-tahoe-toolbar-bg: rgba(19, 24, 30, 0.48);
   --macos-separator: var(--color-semantic-dark-line-primary-subtle);
   --macos-tahoe-border: var(--color-semantic-dark-line-primary-subtle);
   --macos-tahoe-text: var(--color-semantic-dark-fg, rgba(255, 255, 255, 0.92));
-  --macos-tahoe-text-muted: var(--color-semantic-dark-fg-muted, rgba(255, 255, 255, 0.5));
-  --macos-tahoe-accent: var(--color-brand, #3aa5ff);
-  --macos-tahoe-selection: color-mix(
-    in srgb,
-    var(--color-brand, #3aa5ff) 18%,
-    transparent
+  --macos-tahoe-text-muted: var(
+    --color-semantic-dark-fg-muted,
+    rgba(255, 255, 255, 0.5)
   );
-  --macos-tahoe-hover: rgba(255, 255, 255, 0.06);
-  --macos-tahoe-sidebar-item-text: var(--color-semantic-dark-fg, rgba(255, 255, 255, 0.88));
-  --macos-tahoe-sidebar-item-icon: var(--color-semantic-dark-fg-muted, rgba(255, 255, 255, 0.5));
+  --macos-tahoe-accent: var(--color-brand, #3aa5ff);
+  --macos-tahoe-selection: var(--macos-tint);
+  --macos-tahoe-hover: var(--macos-tint-soft);
+  --macos-tahoe-sidebar-item-text: var(
+    --color-semantic-dark-fg,
+    rgba(255, 255, 255, 0.88)
+  );
+  --macos-tahoe-sidebar-item-icon: var(
+    --color-semantic-dark-fg-muted,
+    rgba(255, 255, 255, 0.5)
+  );
   --macos-tahoe-sidebar-item-active-bg: color-mix(
     in srgb,
     var(--color-brand, #3aa5ff) 15%,
@@ -421,8 +402,8 @@ html.macos-tahoe.macos-tahoe [data-tucu='macos-tahoe-toc'] a:hover {
 html.macos-tahoe.macos-tahoe [data-tucu='drawer'] {
   background: transparent;
   background-color: transparent;
-  backdrop-filter: none;
   -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   box-shadow: none;
   border-left: 0;
 }
@@ -430,9 +411,72 @@ html.macos-tahoe.macos-tahoe [data-tucu='drawer'] {
 html.macos-tahoe.dark.macos-tahoe [data-tucu='drawer'] {
   background: transparent;
   background-color: transparent;
-  backdrop-filter: none;
   -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   box-shadow: none;
   border-left: 0;
   border-left-color: transparent;
+}
+
+/* ── Sidebar details ─────────────────────────────────────────── */
+html.macos-tahoe [data-tucu='nav-section-label'] {
+  font-size: 10px;
+  color: var(--macos-tertiary-label);
+}
+
+html.macos-tahoe [data-tucu='nav-section-line'] {
+  background-color: var(--macos-line-soft);
+}
+
+html.dark.macos-tahoe
+  :is([data-tucu='macos-tahoe-sidebar'], [data-tucu='macos-tahoe-drawer'])
+  .group:not(:hover)
+  > .text-foreground\/50\! {
+  color: var(--macos-secondary-label) !important;
+}
+
+/* ── Floating action button clearance ────────────────────────────
+   Set `data-tucu-fab="visible"` on <html> while a floating button is on
+   screen: the last row of the content scrolls clear of it. */
+html.macos-tahoe[data-tucu-fab='visible']
+  [data-tucu='macos-tahoe-content-inner'] {
+  padding-bottom: 88px;
+}
+
+html.macos-tahoe[data-tucu-fab='visible']
+  div.overflow-auto[class*='bg-table-box-bg'] {
+  padding-bottom: 72px;
+}
+
+/* ── Compact shell ───────────────────────────────────────────── */
+@media (max-width: 1023px) {
+  html.macos-tahoe [data-tucu='toolbar-tahoe'] {
+    gap: 6px;
+    padding-inline: 12px;
+  }
+
+  html.macos-tahoe [data-tucu='toolbar-tahoe'] > :first-child {
+    flex-shrink: 0;
+  }
+
+  html.macos-tahoe [data-tucu='toolbar-tahoe'] > :last-child:not(:first-child) {
+    min-width: 0;
+    flex-shrink: 1;
+    gap: 4px;
+  }
+
+  html.macos-tahoe [data-tucu='macos-tahoe-toolbar-center'] {
+    padding-inline: 2px;
+  }
+}
+
+@media (max-width: 499px) {
+  html.macos-tahoe [data-tucu='macos-tahoe-root'] {
+    padding: 8px;
+  }
+
+  html.macos-tahoe [data-tucu='toolbar-tahoe'],
+  html.macos-tahoe [data-tucu='macos-tahoe-content-inner'] {
+    padding-inline: 16px;
+  }
 }

@@ -32,6 +32,7 @@ Not for: backend work, or screens that do not use tucu-ui.
 | Landing, pricing, docs home | `MarketingLayout` (props `nav`, `footer`, `mainId`) |
 | Sign in, sign up, reset password | `SplitAuthLayout` (`variant="split"` or `"centered"`, `brand`, `title`, `subtitle`) |
 | macOS-style shell | `ThemeWrapper` with `themeStyle="macos"` or `"macos-tahoe"` |
+| Group headings in a long sidebar | `menuItems` entries with `type: 'section'` |
 
 `generate_page` accepts the matching `layout` values, including `marketing` and `auth`.
 

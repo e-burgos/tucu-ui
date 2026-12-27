@@ -287,7 +287,9 @@ export function MacOSTahoeDock({
   const [isVisible, setIsVisible] = useState(!autoHide);
   const isVertical = position === 'left';
 
-  const visibleItems = items.filter((item) => !item.hide);
+  const visibleItems = items.filter(
+    (item) => !item.hide && item.type !== 'section'
+  );
 
   // Auto-hide logic
   useEffect(() => {

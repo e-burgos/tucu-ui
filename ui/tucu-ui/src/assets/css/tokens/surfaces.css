@@ -79,11 +79,14 @@
   [data-tucu='glass-panel'] {
     border: 1px solid var(--tucu-glass-border, var(--tucu-glass-border-default));
     background: var(--tucu-glass-bg);
-    backdrop-filter: blur(var(--tucu-glass-blur));
     -webkit-backdrop-filter: blur(var(--tucu-glass-blur));
+    backdrop-filter: blur(var(--tucu-glass-blur));
   }
   [data-tucu='glass-panel'][data-material='thin'] {
-    --tucu-glass-bg: var(--tucu-glass-thin-bg, var(--tucu-glass-thin-bg-default));
+    --tucu-glass-bg: var(
+      --tucu-glass-thin-bg,
+      var(--tucu-glass-thin-bg-default)
+    );
     --tucu-glass-blur: var(
       --tucu-glass-blur-thin,
       var(--tucu-glass-blur-thin-default)
@@ -100,7 +103,10 @@
     );
   }
   [data-tucu='glass-panel'][data-material='thick'] {
-    --tucu-glass-bg: var(--tucu-glass-thick-bg, var(--tucu-glass-thick-bg-default));
+    --tucu-glass-bg: var(
+      --tucu-glass-thick-bg,
+      var(--tucu-glass-thick-bg-default)
+    );
     --tucu-glass-blur: var(
       --tucu-glass-blur-thick,
       var(--tucu-glass-blur-thick-default)
@@ -170,53 +176,143 @@
     border-style: solid;
   }
   :is([data-tucu='badge'], [data-tucu='state-badge'])[data-tone='green'] {
-    --tucu-badge-soft: var(--tucu-state-green-soft, var(--tucu-state-green-soft-default));
-    --tucu-badge-ink: var(--tucu-state-green-ink, var(--tucu-state-green-ink-default));
-    --tucu-badge-line: var(--tucu-state-green-line, var(--tucu-state-green-line-default));
+    --tucu-badge-soft: var(
+      --tucu-state-green-soft,
+      var(--tucu-state-green-soft-default)
+    );
+    --tucu-badge-ink: var(
+      --tucu-state-green-ink,
+      var(--tucu-state-green-ink-default)
+    );
+    --tucu-badge-line: var(
+      --tucu-state-green-line,
+      var(--tucu-state-green-line-default)
+    );
   }
   :is([data-tucu='badge'], [data-tucu='state-badge'])[data-tone='orange'] {
-    --tucu-badge-soft: var(--tucu-state-orange-soft, var(--tucu-state-orange-soft-default));
-    --tucu-badge-ink: var(--tucu-state-orange-ink, var(--tucu-state-orange-ink-default));
-    --tucu-badge-line: var(--tucu-state-orange-line, var(--tucu-state-orange-line-default));
+    --tucu-badge-soft: var(
+      --tucu-state-orange-soft,
+      var(--tucu-state-orange-soft-default)
+    );
+    --tucu-badge-ink: var(
+      --tucu-state-orange-ink,
+      var(--tucu-state-orange-ink-default)
+    );
+    --tucu-badge-line: var(
+      --tucu-state-orange-line,
+      var(--tucu-state-orange-line-default)
+    );
   }
   :is([data-tucu='badge'], [data-tucu='state-badge'])[data-tone='red'] {
-    --tucu-badge-soft: var(--tucu-state-red-soft, var(--tucu-state-red-soft-default));
-    --tucu-badge-ink: var(--tucu-state-red-ink, var(--tucu-state-red-ink-default));
-    --tucu-badge-line: var(--tucu-state-red-line, var(--tucu-state-red-line-default));
+    --tucu-badge-soft: var(
+      --tucu-state-red-soft,
+      var(--tucu-state-red-soft-default)
+    );
+    --tucu-badge-ink: var(
+      --tucu-state-red-ink,
+      var(--tucu-state-red-ink-default)
+    );
+    --tucu-badge-line: var(
+      --tucu-state-red-line,
+      var(--tucu-state-red-line-default)
+    );
   }
   :is([data-tucu='badge'], [data-tucu='state-badge'])[data-tone='teal'] {
-    --tucu-badge-soft: var(--tucu-state-teal-soft, var(--tucu-state-teal-soft-default));
-    --tucu-badge-ink: var(--tucu-state-teal-ink, var(--tucu-state-teal-ink-default));
-    --tucu-badge-line: var(--tucu-state-teal-line, var(--tucu-state-teal-line-default));
+    --tucu-badge-soft: var(
+      --tucu-state-teal-soft,
+      var(--tucu-state-teal-soft-default)
+    );
+    --tucu-badge-ink: var(
+      --tucu-state-teal-ink,
+      var(--tucu-state-teal-ink-default)
+    );
+    --tucu-badge-line: var(
+      --tucu-state-teal-line,
+      var(--tucu-state-teal-line-default)
+    );
   }
   :is([data-tucu='badge'], [data-tucu='state-badge'])[data-tone='purple'] {
-    --tucu-badge-soft: var(--tucu-state-purple-soft, var(--tucu-state-purple-soft-default));
-    --tucu-badge-ink: var(--tucu-state-purple-ink, var(--tucu-state-purple-ink-default));
-    --tucu-badge-line: var(--tucu-state-purple-line, var(--tucu-state-purple-line-default));
+    --tucu-badge-soft: var(
+      --tucu-state-purple-soft,
+      var(--tucu-state-purple-soft-default)
+    );
+    --tucu-badge-ink: var(
+      --tucu-state-purple-ink,
+      var(--tucu-state-purple-ink-default)
+    );
+    --tucu-badge-line: var(
+      --tucu-state-purple-line,
+      var(--tucu-state-purple-line-default)
+    );
   }
-  :is([data-tucu='badge'], [data-tucu='state-badge'])[data-tone='green'][data-variant='soft'],
-  :is([data-tucu='badge'], [data-tucu='state-badge'])[data-tone='orange'][data-variant='soft'],
-  :is([data-tucu='badge'], [data-tucu='state-badge'])[data-tone='red'][data-variant='soft'],
-  :is([data-tucu='badge'], [data-tucu='state-badge'])[data-tone='teal'][data-variant='soft'],
-  :is([data-tucu='badge'], [data-tucu='state-badge'])[data-tone='purple'][data-variant='soft'] {
+  :is(
+      [data-tucu='badge'],
+      [data-tucu='state-badge']
+    )[data-tone='green'][data-variant='soft'],
+  :is(
+      [data-tucu='badge'],
+      [data-tucu='state-badge']
+    )[data-tone='orange'][data-variant='soft'],
+  :is(
+      [data-tucu='badge'],
+      [data-tucu='state-badge']
+    )[data-tone='red'][data-variant='soft'],
+  :is(
+      [data-tucu='badge'],
+      [data-tucu='state-badge']
+    )[data-tone='teal'][data-variant='soft'],
+  :is(
+      [data-tucu='badge'],
+      [data-tucu='state-badge']
+    )[data-tone='purple'][data-variant='soft'] {
     background: var(--tucu-badge-soft);
     color: var(--tucu-badge-ink);
     border-color: var(--tucu-badge-line);
   }
-  :is([data-tucu='badge'], [data-tucu='state-badge'])[data-tone='green'][data-variant='line'],
-  :is([data-tucu='badge'], [data-tucu='state-badge'])[data-tone='orange'][data-variant='line'],
-  :is([data-tucu='badge'], [data-tucu='state-badge'])[data-tone='red'][data-variant='line'],
-  :is([data-tucu='badge'], [data-tucu='state-badge'])[data-tone='teal'][data-variant='line'],
-  :is([data-tucu='badge'], [data-tucu='state-badge'])[data-tone='purple'][data-variant='line'] {
+  :is(
+      [data-tucu='badge'],
+      [data-tucu='state-badge']
+    )[data-tone='green'][data-variant='line'],
+  :is(
+      [data-tucu='badge'],
+      [data-tucu='state-badge']
+    )[data-tone='orange'][data-variant='line'],
+  :is(
+      [data-tucu='badge'],
+      [data-tucu='state-badge']
+    )[data-tone='red'][data-variant='line'],
+  :is(
+      [data-tucu='badge'],
+      [data-tucu='state-badge']
+    )[data-tone='teal'][data-variant='line'],
+  :is(
+      [data-tucu='badge'],
+      [data-tucu='state-badge']
+    )[data-tone='purple'][data-variant='line'] {
     background: transparent;
     color: var(--tucu-badge-ink);
     border-color: var(--tucu-badge-line);
   }
-  :is([data-tucu='badge'], [data-tucu='state-badge'])[data-tone='green'][data-variant='ink'],
-  :is([data-tucu='badge'], [data-tucu='state-badge'])[data-tone='orange'][data-variant='ink'],
-  :is([data-tucu='badge'], [data-tucu='state-badge'])[data-tone='red'][data-variant='ink'],
-  :is([data-tucu='badge'], [data-tucu='state-badge'])[data-tone='teal'][data-variant='ink'],
-  :is([data-tucu='badge'], [data-tucu='state-badge'])[data-tone='purple'][data-variant='ink'] {
+  :is(
+      [data-tucu='badge'],
+      [data-tucu='state-badge']
+    )[data-tone='green'][data-variant='ink'],
+  :is(
+      [data-tucu='badge'],
+      [data-tucu='state-badge']
+    )[data-tone='orange'][data-variant='ink'],
+  :is(
+      [data-tucu='badge'],
+      [data-tucu='state-badge']
+    )[data-tone='red'][data-variant='ink'],
+  :is(
+      [data-tucu='badge'],
+      [data-tucu='state-badge']
+    )[data-tone='teal'][data-variant='ink'],
+  :is(
+      [data-tucu='badge'],
+      [data-tucu='state-badge']
+    )[data-tone='purple'][data-variant='ink'] {
     background: var(--tucu-badge-ink);
     color: #fff;
     border-color: transparent;

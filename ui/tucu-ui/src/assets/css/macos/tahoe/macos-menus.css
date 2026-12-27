@@ -5,10 +5,10 @@
    Selector: html.macos-tahoe [data-tucu="menu|menu-item|context-menu|popover"]
 
    References:
-   - Apple HIG > Menus: Glass regular, 6pt radius items, 1pt separator
+   - Apple HIG > Menus: thick glass, 8px radius items, 1pt separator
    - Apple HIG > Contextual Menus: same material as menus
    - Menu min-width: 200pt, max 680pt
-   - Item height: 22pt regular, separator: 1px
+   - Item height: 32px, separator: 1px
    ============================================================ */
 
 /* ── Menu Container ──────────────────────────────────────────── */
@@ -16,10 +16,10 @@
 html.macos-tahoe [data-tucu='menu'],
 html.macos-tahoe [data-tucu='dropdown-menu'],
 html.macos-tahoe [data-tucu='context-menu'] {
-  background-color: var(--macos-glass-regular-bg-opaque);
-  border: 0.5px solid var(--macos-glass-border);
+  background-color: var(--macos-glass-thick-bg-opaque);
+  border: 0.5px solid var(--macos-glass-border-strong);
   border-radius: var(--macos-radius-popover);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2), 0 1px 4px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--macos-shadow-popover);
   padding: 4px 0;
   font-family: var(--macos-font-family);
   font-size: var(--macos-font-size-body);
@@ -31,23 +31,24 @@ html.macos-tahoe [data-tucu='context-menu'] {
   html.macos-tahoe [data-tucu='menu'],
   html.macos-tahoe [data-tucu='dropdown-menu'],
   html.macos-tahoe [data-tucu='context-menu'] {
-    background-color: var(--macos-glass-regular-bg);
-    backdrop-filter: blur(var(--macos-glass-regular-blur)) saturate(160%);
-    -webkit-backdrop-filter: blur(var(--macos-glass-regular-blur))
-      saturate(160%);
+    background-color: var(--macos-glass-thick-bg);
+    -webkit-backdrop-filter: blur(var(--macos-glass-thick-blur))
+      saturate(var(--macos-glass-thick-saturate));
+    backdrop-filter: blur(var(--macos-glass-thick-blur))
+      saturate(var(--macos-glass-thick-saturate));
   }
 }
 
 html.macos-tahoe.dark [data-tucu='menu'],
 html.macos-tahoe.dark [data-tucu='dropdown-menu'],
 html.macos-tahoe.dark [data-tucu='context-menu'] {
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 1px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--macos-shadow-popover);
 }
 
 /* ── Menu Item ───────────────────────────────────────────────── */
 
 html.macos-tahoe [data-tucu='menu-item'] {
-  height: 22px;
+  min-height: 32px;
   padding: 0 12px 0 24px; /* leave space for checkmark */
   display: flex;
   align-items: center;
@@ -57,15 +58,15 @@ html.macos-tahoe [data-tucu='menu-item'] {
   font-weight: var(--macos-font-weight-regular);
   letter-spacing: var(--macos-tracking-13);
   cursor: default;
-  border-radius: 4px;
+  border-radius: 8px;
   margin: 0 4px;
   transition: background-color 0.05s ease, color 0.05s ease;
 }
 
 html.macos-tahoe [data-tucu='menu-item']:hover,
 html.macos-tahoe [data-tucu='menu-item'][data-highlighted='true'] {
-  background-color: var(--macos-control-accent);
-  color: white;
+  background-color: var(--macos-tint);
+  color: var(--macos-label);
 }
 
 html.macos-tahoe [data-tucu='menu-item'][data-disabled='true'],
@@ -81,10 +82,6 @@ html.macos-tahoe [data-tucu='menu-item'][data-checked='true']::before {
   left: 8px;
   font-size: 11px;
   color: var(--macos-label);
-}
-
-html.macos-tahoe [data-tucu='menu-item']:hover[data-checked='true']::before {
-  color: white;
 }
 
 /* ── Menu Separator ──────────────────────────────────────────── */
@@ -103,7 +100,7 @@ html.macos-tahoe [data-tucu='menu-section-label'] {
   color: var(--macos-secondary-label);
   padding: 6px 12px 2px;
   text-transform: uppercase;
-  letter-spacing: 0.06px;
+  letter-spacing: 0.08em;
   cursor: default;
   pointer-events: none;
 }
@@ -121,16 +118,16 @@ html.macos-tahoe [data-tucu='menu-item']:hover [data-tucu='menu-shortcut'],
 html.macos-tahoe
   [data-tucu='menu-item'][data-highlighted='true']
   [data-tucu='menu-shortcut'] {
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--macos-secondary-label);
 }
 
 /* ── Popover ─────────────────────────────────────────────────── */
 
 html.macos-tahoe [data-tucu='popover'] {
-  background-color: var(--macos-glass-regular-bg-opaque);
-  border: 0.5px solid var(--macos-glass-border);
+  background-color: var(--macos-glass-thick-bg-opaque);
+  border: 0.5px solid var(--macos-glass-border-strong);
   border-radius: var(--macos-radius-popover);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), 0 2px 8px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--macos-shadow-popover);
   padding: var(--macos-space-3);
   font-family: var(--macos-font-family);
   font-size: var(--macos-font-size-body);
@@ -138,20 +135,21 @@ html.macos-tahoe [data-tucu='popover'] {
 
 @supports (backdrop-filter: blur(1px)) {
   html.macos-tahoe [data-tucu='popover'] {
-    background-color: var(--macos-glass-regular-bg);
-    backdrop-filter: blur(var(--macos-glass-regular-blur)) saturate(150%);
-    -webkit-backdrop-filter: blur(var(--macos-glass-regular-blur))
-      saturate(150%);
+    background-color: var(--macos-glass-thick-bg);
+    -webkit-backdrop-filter: blur(var(--macos-glass-thick-blur))
+      saturate(var(--macos-glass-thick-saturate));
+    backdrop-filter: blur(var(--macos-glass-thick-blur))
+      saturate(var(--macos-glass-thick-saturate));
   }
 }
 
 /* ── Tooltip ─────────────────────────────────────────────────── */
 
 html.macos-tahoe [data-tucu='tooltip'] {
-  background-color: var(--macos-glass-regular-bg-opaque);
-  border: 0.5px solid var(--macos-glass-border);
+  background-color: var(--macos-glass-thick-bg-opaque);
+  border: 0.5px solid var(--macos-glass-border-strong);
   border-radius: var(--macos-radius-control);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16), 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--macos-shadow-card);
   padding: 4px 8px;
   font-family: var(--macos-font-family);
   font-size: var(--macos-font-size-callout);
@@ -163,9 +161,11 @@ html.macos-tahoe [data-tucu='tooltip'] {
 
 @supports (backdrop-filter: blur(1px)) {
   html.macos-tahoe [data-tucu='tooltip'] {
-    background-color: var(--macos-glass-regular-bg);
-    backdrop-filter: blur(20px) saturate(150%);
-    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    background-color: var(--macos-glass-thick-bg);
+    -webkit-backdrop-filter: blur(var(--macos-glass-thick-blur))
+      saturate(var(--macos-glass-thick-saturate));
+    backdrop-filter: blur(var(--macos-glass-thick-blur))
+      saturate(var(--macos-glass-thick-saturate));
   }
 }
 
@@ -177,8 +177,8 @@ html.macos-tahoe [data-tucu='tooltip'] {
   html.macos-tahoe [data-tucu='context-menu'],
   html.macos-tahoe [data-tucu='popover'],
   html.macos-tahoe [data-tucu='tooltip'] {
-    backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
     background-color: var(--macos-window-bg) !important;
   }
 }

@@ -70,7 +70,8 @@ for Sonoma (\`ui/tucu-ui/src/components/macos/sonoma/\`), and \`tahoe-window\` /
 \`macos-tahoe-sidebar\` / \`macos-tahoe-drawer\` / \`tahoe-command-palette*\` /
 \`tahoe-widget\` / \`tahoe-dialog\` / \`tahoe-search-bar\` / \`tahoe-progress-bar\` /
 \`tahoe-segmented-control\` / \`tahoe-notification-banner\` / \`macos-tahoe-root\` /
-\`macos-tahoe-navbar-*\` / \`macos-sonoma-navbar-*\` for Tahoe and the macOS layouts
+\`macos-tahoe-navbar-*\` / \`macos-sonoma-navbar-*\` / \`nav-section\` / \`nav-section-label\` /
+\`nav-section-line\` (menu section headings) for Tahoe and the macOS layouts
 (\`ui/tucu-ui/src/components/macos/tahoe/\`, \`ui/tucu-ui/src/components/layouts/macos-layout/\`).
 
 Full inventory verified with \`grep -rn "data-tucu" ui/tucu-ui/src\` against this

@@ -30,7 +30,7 @@ export function findCurrentPageTitle(
   pathname: string
 ): string | null {
   for (const item of items) {
-    if (item.hide) continue;
+    if (item.hide || item.type === 'section') continue;
 
     const visibleChildren =
       item.dropdownItems?.filter((child) => !child.hide) ?? [];
@@ -56,7 +56,11 @@ export function findCurrentPageTitle(
   }
 
   const owner = items.find(
-    (item) => !item.hide && item.path && matchesPath(pathname, item.path, true)
+    (item) =>
+      !item.hide &&
+      item.type !== 'section' &&
+      item.path &&
+      matchesPath(pathname, item.path, true)
   );
   return owner ? owner.name : null;
 }

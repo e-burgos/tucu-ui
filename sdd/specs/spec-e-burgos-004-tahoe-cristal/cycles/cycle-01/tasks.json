@@ -1,0 +1,185 @@
+{
+  "$schema": "../../../../schemas/cycle-tasks.schema.json",
+  "spec": "spec-e-burgos-004-tahoe-cristal",
+  "cycle": 1,
+  "module": "tahoe-cristal",
+  "apps": [
+    "libs/tucu-ui",
+    "libs/tucu-docs",
+    "tools/mcp-server"
+  ],
+  "flow": "lite",
+  "user_stories_generated": true,
+  "prerequisites": {
+    "tasks_generated": true
+  },
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "title": "Tokens de Tahoe: tipografía, tintas, estados, materiales y fondos",
+      "user_stories": [
+        "US-001"
+      ],
+      "estimation_hours": 3,
+      "story_points": 5,
+      "depends_on": [],
+      "status": "done",
+      "files": [
+        "ui/tucu-ui/src/assets/css/macos/tahoe/macos-foundations.css",
+        "ui/tucu-ui/src/assets/css/macos/tahoe/macos-liquid-glass.css",
+        "ui/tucu-ui/src/assets/css/macos/tahoe/macos-typography.css",
+        "ui/tucu-ui/src/assets/css/tokens/surfaces.css"
+      ],
+      "usage": {
+        "tokens_in": 90000,
+        "tokens_out": 22000,
+        "provider_model": "claude/opus",
+        "effort": "high",
+        "agent": "orchestrator",
+        "approx": true,
+        "source": "declared-estimate",
+        "recorded_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "TASK-002",
+      "title": "Componentes de Tahoe: botones, inputs, switch, modales, menús, feedback y tablas",
+      "user_stories": [
+        "US-001"
+      ],
+      "estimation_hours": 5,
+      "story_points": 8,
+      "depends_on": [
+        "TASK-001"
+      ],
+      "status": "done",
+      "files": [
+        "ui/tucu-ui/src/assets/css/macos/tahoe/macos-buttons.css",
+        "ui/tucu-ui/src/assets/css/macos/tahoe/macos-cards.css",
+        "ui/tucu-ui/src/assets/css/macos/tahoe/macos-dialogs.css",
+        "ui/tucu-ui/src/assets/css/macos/tahoe/macos-feedback.css",
+        "ui/tucu-ui/src/assets/css/macos/tahoe/macos-inputs.css",
+        "ui/tucu-ui/src/assets/css/macos/tahoe/macos-menus.css",
+        "ui/tucu-ui/src/assets/css/macos/tahoe/macos-misc.css",
+        "ui/tucu-ui/src/assets/css/macos/tahoe/macos-navigation.css",
+        "ui/tucu-ui/src/assets/css/macos/tahoe/macos-selection.css",
+        "ui/tucu-ui/src/assets/css/macos/tahoe/macos-tables.css",
+        "ui/tucu-ui/src/assets/css/macos/tahoe/macos-toolbar.css",
+        "ui/tucu-ui/src/assets/css/macos/tahoe/macos-window.css",
+        "ui/tucu-ui/src/components/macos/tahoe/controls/macos-tahoe-toast.tsx"
+      ],
+      "usage": {
+        "tokens_in": 150000,
+        "tokens_out": 40000,
+        "provider_model": "claude/opus",
+        "effort": "high",
+        "agent": "orchestrator",
+        "approx": true,
+        "source": "declared-estimate",
+        "recorded_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "TASK-003",
+      "title": "Shell: responsive, secciones de menú y botón flotante",
+      "user_stories": [
+        "US-001",
+        "US-003"
+      ],
+      "estimation_hours": 3,
+      "story_points": 5,
+      "depends_on": [
+        "TASK-001"
+      ],
+      "status": "done",
+      "files": [
+        "ui/tucu-ui/src/__tests__/layouts/menu-section.test.tsx",
+        "ui/tucu-ui/src/components/layouts/menus/menu-section.tsx",
+        "ui/tucu-ui/src/assets/css/macos/tahoe/macos-layouts.css",
+        "ui/tucu-ui/src/assets/css/macos/tahoe/macos-sidebar.css",
+        "ui/tucu-ui/src/components/dialog/sidebar-menu.tsx",
+        "ui/tucu-ui/src/components/layouts/index.ts",
+        "ui/tucu-ui/src/components/layouts/macos-layout/utils.ts",
+        "ui/tucu-ui/src/components/layouts/menus/expandable-sidebar.tsx",
+        "ui/tucu-ui/src/components/layouts/menus/horizontal-nav-menu.tsx",
+        "ui/tucu-ui/src/components/layouts/menus/menu-item.tsx",
+        "ui/tucu-ui/src/components/macos/sonoma/layout/layout-sidebar-sonoma.tsx",
+        "ui/tucu-ui/src/components/macos/tahoe/layout/dock-tahoe.tsx",
+        "ui/tucu-ui/src/components/macos/tahoe/layout/layout-sidebar-tahoe.tsx",
+        "ui/tucu-ui/src/themes/router/components/standalone-app-routes-provider.tsx"
+      ],
+      "usage": {
+        "tokens_in": 80000,
+        "tokens_out": 20000,
+        "provider_model": "claude/opus",
+        "effort": "high",
+        "agent": "orchestrator",
+        "approx": true,
+        "source": "declared-estimate",
+        "recorded_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "TASK-004",
+      "title": "Verificación en Vite y Next.js contra IA Gestión",
+      "user_stories": [
+        "US-002"
+      ],
+      "estimation_hours": 3,
+      "story_points": 5,
+      "depends_on": [
+        "TASK-002",
+        "TASK-003"
+      ],
+      "status": "done",
+      "files": [
+        "ui/tucu-ui/src/__tests__/themes/tahoe-backdrop-filter-order.test.ts"
+      ],
+      "usage": {
+        "tokens_in": 110000,
+        "tokens_out": 18000,
+        "provider_model": "claude/opus",
+        "effort": "high",
+        "agent": "orchestrator",
+        "approx": true,
+        "source": "declared-estimate",
+        "recorded_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "TASK-005",
+      "title": "Docs, MCP, cierre y release",
+      "user_stories": [
+        "US-003"
+      ],
+      "estimation_hours": 2,
+      "story_points": 3,
+      "depends_on": [
+        "TASK-004"
+      ],
+      "status": "done",
+      "files": [
+        "harness/skills/tucu-ui-design/SKILL.md",
+        "tools/mcp-server/CHANGELOG.md",
+        "tools/mcp-server/package.json",
+        "tools/mcp-server/src/resources/changelog.ts",
+        "tools/mcp-server/src/resources/layouts.ts",
+        "tools/mcp-server/src/resources/styling-overrides.ts",
+        "tools/mcp-server/src/resources/tokens.ts",
+        "ui/tucu-docs/src/pages/macos/macos-sections/tahoe/TahoeLayoutSidebarSection.tsx",
+        "apps/demo/package.json",
+        "ui/tucu-docs/package.json"
+      ],
+      "usage": {
+        "tokens_in": 70000,
+        "tokens_out": 15000,
+        "provider_model": "claude/opus",
+        "effort": "high",
+        "agent": "orchestrator",
+        "approx": true,
+        "source": "declared-estimate",
+        "recorded_at": "2026-12-27"
+      }
+    }
+  ]
+}

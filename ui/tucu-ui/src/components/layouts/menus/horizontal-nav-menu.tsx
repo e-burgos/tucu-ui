@@ -17,38 +17,40 @@ const handleMenuItems = (layoutMenuItems: IMenuItem[], pathname: string) => {
     );
   };
 
-  return layoutMenuItems.map((item) => ({
-    name: item.name,
-    icon: item.icon,
-    path: item.path,
-    href: item.href,
-    hide: item.hide,
-    isActive: isActive(item.path),
-    onClick: item.onClick,
-    dropdownItems: item.dropdownItems,
-    ...(item.dropdownItems && {
-      dropdownItems: item?.dropdownItems?.map((dropdownItem) => ({
-        name: dropdownItem.name,
-        ...(dropdownItem?.icon && { icon: dropdownItem.icon }),
-        path: dropdownItem.path,
-        href: dropdownItem.href,
-        hide: dropdownItem.hide,
-        isActive: isActive(dropdownItem.path),
-        onClick: dropdownItem.onClick,
-        ...(item.dropdownItems && {
-          dropdownItems: dropdownItem?.dropdownItems?.map((subItem) => ({
-            name: subItem.name,
-            ...(subItem?.icon && { icon: subItem.icon }),
-            path: subItem.path,
-            href: subItem.href,
-            hide: subItem.hide,
-            isActive: isActive(subItem.path),
-            onClick: subItem.onClick,
-          })),
-        }),
-      })),
-    }),
-  }));
+  return layoutMenuItems
+    .filter((item) => item.type !== 'section')
+    .map((item) => ({
+      name: item.name,
+      icon: item.icon,
+      path: item.path,
+      href: item.href,
+      hide: item.hide,
+      isActive: isActive(item.path),
+      onClick: item.onClick,
+      dropdownItems: item.dropdownItems,
+      ...(item.dropdownItems && {
+        dropdownItems: item?.dropdownItems?.map((dropdownItem) => ({
+          name: dropdownItem.name,
+          ...(dropdownItem?.icon && { icon: dropdownItem.icon }),
+          path: dropdownItem.path,
+          href: dropdownItem.href,
+          hide: dropdownItem.hide,
+          isActive: isActive(dropdownItem.path),
+          onClick: dropdownItem.onClick,
+          ...(item.dropdownItems && {
+            dropdownItems: dropdownItem?.dropdownItems?.map((subItem) => ({
+              name: subItem.name,
+              ...(subItem?.icon && { icon: subItem.icon }),
+              path: subItem.path,
+              href: subItem.href,
+              hide: subItem.hide,
+              isActive: isActive(subItem.path),
+              onClick: subItem.onClick,
+            })),
+          }),
+        })),
+      }),
+    }));
 };
 
 export function HorizontalNavMenu({

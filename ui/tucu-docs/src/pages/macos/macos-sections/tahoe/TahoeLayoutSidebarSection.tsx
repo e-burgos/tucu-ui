@@ -39,6 +39,11 @@ const menuItems: IMenuItem[] = [
     path: '/analytics',
   },
   {
+    type: 'section',
+    name: 'Workspace',
+    path: '/workspace',
+  },
+  {
     name: 'Team',
     icon: <LucideIcons.Users className="h-4 w-4" />,
     path: '/team',
@@ -55,7 +60,7 @@ export const TahoeLayoutSidebarSection: React.FC = () => {
     <>
       <HeroCard
         title="MacOSTahoeLayoutSidebar"
-        description="Full-app navigation sidebar for Tahoe layouts. Supports nested items with expandable groups, Liquid Glass vibrancy, route-aware active highlighting, and a mobile drawer variant."
+        description="Full-app navigation sidebar for Tahoe layouts. Supports nested items with expandable groups, Liquid Glass vibrancy, section headings (type: 'section'), route-aware active highlighting, and a mobile drawer variant."
         icon={
           <div className="w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 bg-linear-to-br from-teal-400 via-cyan-500 to-blue-600 rounded-full flex items-center justify-center shadow-lg border border-teal-400/50">
             <LucideIcons.PanelLeftClose className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 text-white filter drop-shadow-lg" />

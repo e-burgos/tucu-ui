@@ -139,7 +139,9 @@ html.macos-tahoe [data-tucu='traffic-light'][data-type='maximize'] {
 }
 
 /* Hover: show glyph, brighten */
-html.macos-tahoe [data-tucu='traffic-lights']:hover [data-tucu='traffic-light'] {
+html.macos-tahoe
+  [data-tucu='traffic-lights']:hover
+  [data-tucu='traffic-light'] {
   filter: brightness(0.92);
 }
 

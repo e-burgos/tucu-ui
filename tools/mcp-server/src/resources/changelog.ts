@@ -3,7 +3,16 @@
 export function getChangelogContent(): string {
   return `# Changelog — @e-burgos/tucu-ui
 
-## v3.10.0 (Current)
+## v3.11.0 (Current)
+- Change (visible): the macOS Tahoe theme is redrawn — 13.5px / 1.5 type scale, brand-tinted ambient background, liquid glass on Card, StatCard, PanelCard, Modal, ConfirmDialog, menus and toasts, opaque surfaces on BasicTable and DataTable, solid primary buttons with a brand glow, tinted destructive buttons, 32 / 36 / 44px control heights, tinted alerts and badges, opacity-only skeletons. Every tint derives from \`--color-brand\`
+- Change (visible): on phones, Tahoe modals and confirm dialogs anchor to the bottom edge and the shell padding shrinks; the \`radial\` background follows the brand color instead of a fixed blue
+- Add: menu sections — \`{ type: 'section', name, path }\` in \`menuItems\` renders a group heading in the sidebars and mobile menus; it creates no route and is skipped by the horizontal navs and the dock. Exported as \`MenuSection\` (\`name\`, \`compact\`, \`className\`)
+- Add: \`data-tucu-fab='visible'\` on \`<html>\` reserves bottom space in the Tahoe content area for a floating action button
+- Add: Tahoe variables \`--macos-tint\`, \`--macos-tint-soft\`, \`--macos-glow\`, \`--macos-surface\`, \`--macos-line-soft\`, \`--macos-line-strong\`, \`--macos-disabled-bg\`; the theme now also sets the \`-default\` values of the \`--tucu-*\` component tokens
+- Fix: the Tahoe toast is portaled to \`usePortalContainer()\`, so it stays above open dialogs and no longer blocks clicks around it
+- Fix: Tahoe \`backdrop-filter\` blur was dropped by CSS minifiers in Chromium and Firefox builds
+
+## v3.10.0
 - Change: the tone maps of Alert (without \`appearance\`), Tooltip (\`color\` dark / light), Badge (legacy \`light-dark\`), ConfirmDialog, ColorCard, Button (gray, transparent, focus ring offset, disabled) and the \`color\` variants of Input, Textarea, Select, PinCode, InputSearcher and FileInput no longer bake \`dark:\` utilities or \`!important\`; they read tone tokens from \`@layer components\` (\`tokens/tones.css\`, \`tokens/tones-controls.css\`), so a utility passed in \`className\` or a \`--tucu-*\` override wins in light and dark (see \`tucu://tokens\`)
 - Change (visible): with a macOS theme active, the macOS control styling now also wins over Input / Textarea \`variant="ghost"\` \`color\` primary and info (only those two escaped it before, through \`!important\`); Select \`appearance="neutral"\` ignores \`color\` (it used to mix both depending on class order)
 - Add: data attributes \`data-alert-tone\`, \`data-color\` (Tooltip, Badge legacy, ColorCard, Button), \`data-tucu-control-tone\` / \`data-tucu-control-variant\` (text controls), \`data-tucu-control-file-tone\` (FileInput)

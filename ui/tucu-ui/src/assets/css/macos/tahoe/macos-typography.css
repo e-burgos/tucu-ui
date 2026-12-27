@@ -17,78 +17,78 @@
 /* ── 3.1 Text Style Tokens ───────────────────────────────────── */
 html.macos-tahoe {
   /* Large Title */
-  --macos-ts-large-title-size: 26px;
-  --macos-ts-large-title-weight: 400;
-  --macos-ts-large-title-leading: 32px;
-  --macos-ts-large-title-tracking: 0.22px;
+  --macos-ts-large-title-size: 30px;
+  --macos-ts-large-title-weight: 700;
+  --macos-ts-large-title-leading: 34px;
+  --macos-ts-large-title-tracking: -0.9px;
 
   /* Title 1 */
   --macos-ts-title1-size: 22px;
-  --macos-ts-title1-weight: 400;
+  --macos-ts-title1-weight: 700;
   --macos-ts-title1-leading: 26px;
-  --macos-ts-title1-tracking: -0.26px;
+  --macos-ts-title1-tracking: -0.66px;
 
   /* Title 2 */
-  --macos-ts-title2-size: 17px;
-  --macos-ts-title2-weight: 400;
-  --macos-ts-title2-leading: 22px;
-  --macos-ts-title2-tracking: -0.43px;
+  --macos-ts-title2-size: 19px;
+  --macos-ts-title2-weight: 600;
+  --macos-ts-title2-leading: 24px;
+  --macos-ts-title2-tracking: -0.38px;
 
   /* Title 3 */
   --macos-ts-title3-size: 15px;
-  --macos-ts-title3-weight: 400;
+  --macos-ts-title3-weight: 600;
   --macos-ts-title3-leading: 20px;
-  --macos-ts-title3-tracking: -0.23px;
+  --macos-ts-title3-tracking: -0.15px;
 
   /* Headline (bold body) */
-  --macos-ts-headline-size: 13px;
-  --macos-ts-headline-weight: 700;
-  --macos-ts-headline-leading: 16px;
+  --macos-ts-headline-size: 13.5px;
+  --macos-ts-headline-weight: 600;
+  --macos-ts-headline-leading: 18px;
   --macos-ts-headline-tracking: -0.08px;
 
   /* Body */
-  --macos-ts-body-size: 13px;
+  --macos-ts-body-size: 13.5px;
   --macos-ts-body-weight: 400;
-  --macos-ts-body-leading: 16px;
-  --macos-ts-body-tracking: -0.08px;
+  --macos-ts-body-leading: 20px;
+  --macos-ts-body-tracking: 0;
 
   /* Callout */
-  --macos-ts-callout-size: 12px;
+  --macos-ts-callout-size: 12.5px;
   --macos-ts-callout-weight: 400;
-  --macos-ts-callout-leading: 15px;
+  --macos-ts-callout-leading: 17px;
   --macos-ts-callout-tracking: 0;
 
   /* Subheadline */
-  --macos-ts-subheadline-size: 11px;
+  --macos-ts-subheadline-size: 12px;
   --macos-ts-subheadline-weight: 400;
-  --macos-ts-subheadline-leading: 14px;
-  --macos-ts-subheadline-tracking: 0.06px;
+  --macos-ts-subheadline-leading: 16px;
+  --macos-ts-subheadline-tracking: 0;
 
   /* Footnote */
-  --macos-ts-footnote-size: 10px;
+  --macos-ts-footnote-size: 11.5px;
   --macos-ts-footnote-weight: 400;
-  --macos-ts-footnote-leading: 13px;
-  --macos-ts-footnote-tracking: 0.12px;
+  --macos-ts-footnote-leading: 16px;
+  --macos-ts-footnote-tracking: 0;
 
   /* Caption 1 */
-  --macos-ts-caption1-size: 10px;
-  --macos-ts-caption1-weight: 400;
-  --macos-ts-caption1-leading: 13px;
-  --macos-ts-caption1-tracking: 0.12px;
+  --macos-ts-caption1-size: 11px;
+  --macos-ts-caption1-weight: 500;
+  --macos-ts-caption1-leading: 14px;
+  --macos-ts-caption1-tracking: 0.05px;
 
   /* Caption 2 */
-  --macos-ts-caption2-size: 10px;
-  --macos-ts-caption2-weight: 500;
+  --macos-ts-caption2-size: 10.5px;
+  --macos-ts-caption2-weight: 600;
   --macos-ts-caption2-leading: 13px;
-  --macos-ts-caption2-tracking: 0.12px;
+  --macos-ts-caption2-tracking: 0.8px;
 }
 
 /* ── 3.5 Base font ───────────────────────────────────────────── */
 html.macos-tahoe {
   font-family: var(--macos-font-family);
-  font-size: 13px;
-  line-height: 16px;
-  letter-spacing: -0.08px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -487,4 +487,19 @@ html.macos-tahoe [data-tucu='button'] a,
 html.macos-tahoe [data-tucu='button'] a:hover {
   color: inherit;
   text-decoration: none;
+}
+
+/* Wide tracking only suits uppercase captions; sentence-case labels read tight */
+html.macos-tahoe
+  :is(label, span.block.font-medium):is(
+    .tracking-wide,
+    .tracking-wider,
+    .tracking-widest
+  ):not(.uppercase) {
+  letter-spacing: 0;
+}
+
+/* Figures align in columns */
+html.macos-tahoe .macos-figures {
+  font-variant-numeric: tabular-nums;
 }

@@ -5,10 +5,8 @@
             TextArea, DatePicker, TimePicker, PasswordInput
 
    References:
-   - Apple HIG > Text Fields: 22pt height, 10pt radius (Tahoe), 0.5px border
-   - Apple HIG > Toggles: Switch 38×22pt, Checkbox 14×14pt(r3), Radio 16×16pt
-   - Apple HIG > Color: controlAccentColor = systemBlue
-   - Focus ring: 3px systemBlue at 48% opacity
+   - Heights: 32 (sm) · 36 (md) · 44 (lg), 10px radius
+   - Accent: --color-brand. Focus ring: 3px at 40% opacity
    ============================================================ */
 
 /* ── Text Input ──────────────────────────────────────────────── */
@@ -51,13 +49,13 @@ html.macos-tahoe [data-tucu='input']:disabled {
 }
 
 html.macos-tahoe [data-tucu='input'][data-size='sm'] {
-  min-height: 32px;
+  min-height: var(--macos-control-height-sm);
 }
 
 html.macos-tahoe
   [data-tucu='input'][data-size='sm']
   [data-tucu='input-control'] {
-  min-height: 32px !important;
+  min-height: var(--macos-control-height-sm) !important;
   padding-inline: 12px !important;
   font-size: var(--macos-font-size-callout);
 }
@@ -74,13 +72,13 @@ html.macos-tahoe
 }
 
 html.macos-tahoe [data-tucu='input'][data-size='lg'] {
-  min-height: 48px;
+  min-height: var(--macos-control-height-lg);
 }
 
 html.macos-tahoe
   [data-tucu='input'][data-size='lg']
   [data-tucu='input-control'] {
-  min-height: 48px !important;
+  min-height: var(--macos-control-height-lg) !important;
   padding-inline: 16px !important;
 }
 
@@ -134,7 +132,7 @@ html.macos-tahoe.dark
 }
 
 html.macos-tahoe [data-tucu='input'][data-color='primary'] {
-  --macos-input-color: var(--macos-system-blue);
+  --macos-input-color: var(--macos-control-accent);
 }
 
 html.macos-tahoe [data-tucu='input'][data-color='secondary'] {
@@ -146,7 +144,7 @@ html.macos-tahoe [data-tucu='input'][data-color='danger'] {
 }
 
 html.macos-tahoe [data-tucu='input'][data-color='info'] {
-  --macos-input-color: var(--macos-system-blue);
+  --macos-input-color: var(--macos-control-accent);
 }
 
 html.macos-tahoe [data-tucu='input'][data-color='success'] {
@@ -236,11 +234,27 @@ html.macos-tahoe.dark
   ) !important;
 }
 
+/* The primary tone is the neutral field: only the caret and focus use the brand */
+html.macos-tahoe
+  [data-tucu='input'][data-color='primary']
+  [data-tucu='input-control']:not(:focus):not([aria-invalid='true']),
+html.macos-tahoe
+  [data-tucu='textarea'][data-color='primary']:not(:focus):not(
+    [aria-invalid='true']
+  ),
+html.macos-tahoe
+  [data-tucu='select'][data-color='primary']
+  [data-tucu='select-trigger']:not(:focus):not([aria-invalid='true']) {
+  background-color: var(--macos-glass-sub-bg) !important;
+  border-color: var(--macos-separator) !important;
+}
+
 /* ── Input Label ─────────────────────────────────────────────── */
 html.macos-tahoe [data-tucu='input-label'] {
-  font-size: var(--macos-font-size-callout);
+  font-size: 12.5px;
   font-weight: var(--macos-font-weight-medium);
-  color: var(--macos-secondary-label);
+  letter-spacing: 0;
+  color: var(--macos-label);
   margin-bottom: var(--macos-space-1);
 }
 
@@ -288,7 +302,7 @@ html.macos-tahoe.dark [data-tucu='textarea'] {
 }
 
 html.macos-tahoe [data-tucu='textarea'][data-color='primary'] {
-  --macos-textarea-color: var(--macos-system-blue);
+  --macos-textarea-color: var(--macos-control-accent);
 }
 
 html.macos-tahoe [data-tucu='textarea'][data-color='secondary'] {
@@ -300,7 +314,7 @@ html.macos-tahoe [data-tucu='textarea'][data-color='danger'] {
 }
 
 html.macos-tahoe [data-tucu='textarea'][data-color='info'] {
-  --macos-textarea-color: var(--macos-system-blue);
+  --macos-textarea-color: var(--macos-control-accent);
 }
 
 html.macos-tahoe [data-tucu='textarea'][data-color='success'] {
@@ -424,13 +438,13 @@ html.macos-tahoe [data-tucu='select-trigger'] {
 }
 
 html.macos-tahoe [data-tucu='select'][data-size='sm'] {
-  min-height: 32px;
+  min-height: var(--macos-control-height-sm);
 }
 
 html.macos-tahoe
   [data-tucu='select'][data-size='sm']
   [data-tucu='select-trigger'] {
-  min-height: 32px !important;
+  min-height: var(--macos-control-height-sm) !important;
   padding-inline: 12px !important;
   font-size: var(--macos-font-size-callout);
 }
@@ -447,13 +461,13 @@ html.macos-tahoe
 }
 
 html.macos-tahoe [data-tucu='select'][data-size='lg'] {
-  min-height: 48px;
+  min-height: var(--macos-control-height-lg);
 }
 
 html.macos-tahoe
   [data-tucu='select'][data-size='lg']
   [data-tucu='select-trigger'] {
-  min-height: 48px !important;
+  min-height: var(--macos-control-height-lg) !important;
   padding-inline: 16px !important;
 }
 
@@ -503,7 +517,7 @@ html.macos-tahoe.dark
 }
 
 html.macos-tahoe [data-tucu='select'][data-color='primary'] {
-  --macos-select-color: var(--macos-system-blue);
+  --macos-select-color: var(--macos-control-accent);
 }
 
 html.macos-tahoe [data-tucu='select'][data-color='secondary'] {
@@ -515,7 +529,7 @@ html.macos-tahoe [data-tucu='select'][data-color='danger'] {
 }
 
 html.macos-tahoe [data-tucu='select'][data-color='info'] {
-  --macos-select-color: var(--macos-system-blue);
+  --macos-select-color: var(--macos-control-accent);
 }
 
 html.macos-tahoe [data-tucu='select'][data-color='success'] {
@@ -673,7 +687,7 @@ html.macos-tahoe.dark
 }
 
 html.macos-tahoe [data-tucu='pin-code'][data-color='primary'] {
-  --macos-pin-code-color: var(--macos-system-blue);
+  --macos-pin-code-color: var(--macos-control-accent);
 }
 
 html.macos-tahoe [data-tucu='pin-code'][data-color='secondary'] {
@@ -685,7 +699,7 @@ html.macos-tahoe [data-tucu='pin-code'][data-color='danger'] {
 }
 
 html.macos-tahoe [data-tucu='pin-code'][data-color='info'] {
-  --macos-pin-code-color: var(--macos-system-blue);
+  --macos-pin-code-color: var(--macos-control-accent);
 }
 
 html.macos-tahoe [data-tucu='pin-code'][data-color='success'] {
@@ -782,8 +796,8 @@ html.macos-tahoe [data-tucu='select-menu'] {
   border-radius: var(--macos-radius-lg);
   border: 1px solid var(--macos-separator);
   background-color: var(--macos-material-popover) !important;
-  backdrop-filter: blur(var(--macos-material-popover-blur));
   -webkit-backdrop-filter: blur(var(--macos-material-popover-blur));
+  backdrop-filter: blur(var(--macos-material-popover-blur));
   box-shadow: var(--macos-shadow-popover);
   padding: var(--macos-space-1) 0;
 }
@@ -810,7 +824,7 @@ html.macos-tahoe [data-tucu='select-option'] {
 
 html.macos-tahoe [data-tucu='select-option']:hover,
 html.macos-tahoe [data-tucu='select-option'][data-highlighted='true'] {
-  background-color: rgba(0, 122, 255, 0.12);
+  background-color: var(--macos-tint);
   color: var(--macos-label);
 }
 
@@ -967,7 +981,7 @@ html.macos-tahoe.dark
 }
 
 html.macos-tahoe [data-tucu='radio'][data-color='primary'] {
-  --macos-radio-color: var(--macos-system-blue);
+  --macos-radio-color: var(--macos-control-accent);
 }
 
 html.macos-tahoe [data-tucu='radio'][data-color='secondary'] {
@@ -979,7 +993,7 @@ html.macos-tahoe [data-tucu='radio'][data-color='danger'] {
 }
 
 html.macos-tahoe [data-tucu='radio'][data-color='info'] {
-  --macos-radio-color: var(--macos-system-blue);
+  --macos-radio-color: var(--macos-control-accent);
 }
 
 html.macos-tahoe [data-tucu='radio'][data-color='success'] {
@@ -1124,7 +1138,7 @@ html.macos-tahoe
 }
 
 html.macos-tahoe [data-tucu='switch'][data-color='primary'] {
-  --macos-switch-color: var(--macos-system-blue);
+  --macos-switch-color: var(--macos-control-accent);
 }
 
 html.macos-tahoe [data-tucu='switch'][data-color='secondary'] {
@@ -1136,7 +1150,7 @@ html.macos-tahoe [data-tucu='switch'][data-color='danger'] {
 }
 
 html.macos-tahoe [data-tucu='switch'][data-color='info'] {
-  --macos-switch-color: var(--macos-system-blue);
+  --macos-switch-color: var(--macos-control-accent);
 }
 
 html.macos-tahoe [data-tucu='switch'][data-color='success'] {
@@ -1247,6 +1261,28 @@ html.macos-tahoe.dark
   background-color: var(--macos-switch-color) !important;
 }
 
+/* Off state: a visible outline and a neutral fill in every variant and tone */
+html.macos-tahoe
+  [data-tucu='switch'][data-variant]
+  [data-tucu='switch-control'][data-tucu]:not(:checked) {
+  background-color: color-mix(
+    in srgb,
+    var(--macos-secondary-label) 18%,
+    transparent
+  ) !important;
+  border: 1.5px solid var(--macos-secondary-label) !important;
+  box-shadow: none;
+}
+
+html.macos-tahoe [data-tucu='switch-control']:focus {
+  box-shadow: none;
+}
+
+html.macos-tahoe [data-tucu='switch-control'][data-tucu]:focus-visible {
+  outline: 3px solid var(--macos-focus-ring) !important;
+  outline-offset: 0 !important;
+}
+
 /* Hide ON/OFF text/icon labels — macOS switches are clean */
 html.macos-tahoe
   [data-tucu='switch']
@@ -1306,8 +1342,8 @@ html.macos-tahoe [data-tucu='input-calendar'] {
   border-radius: var(--macos-radius-lg);
   border: 1px solid var(--macos-separator) !important;
   background-color: var(--macos-material-popover) !important;
-  backdrop-filter: blur(var(--macos-material-popover-blur));
   -webkit-backdrop-filter: blur(var(--macos-material-popover-blur));
+  backdrop-filter: blur(var(--macos-material-popover-blur));
   box-shadow: var(--macos-shadow-window);
 }
 
@@ -1395,7 +1431,7 @@ html.macos-tahoe.dark [data-tucu='file-input'] {
 }
 
 html.macos-tahoe [data-tucu='file-input'][data-color='primary'] {
-  --macos-file-input-color: var(--macos-system-blue);
+  --macos-file-input-color: var(--macos-control-accent);
 }
 
 html.macos-tahoe [data-tucu='file-input'][data-color='secondary'] {
@@ -1407,7 +1443,7 @@ html.macos-tahoe [data-tucu='file-input'][data-color='danger'] {
 }
 
 html.macos-tahoe [data-tucu='file-input'][data-color='info'] {
-  --macos-file-input-color: var(--macos-system-blue);
+  --macos-file-input-color: var(--macos-control-accent);
 }
 
 html.macos-tahoe [data-tucu='file-input'][data-color='success'] {
@@ -1615,42 +1651,69 @@ html.macos-tahoe.dark [data-tucu='file-input-preview'] {
    macOS Tahoe 26 — Inputs Overrides (Liquid Glass)
    ============================================================ */
 
-/* ── Base Input/Select/Textarea Tahoe ───────────────────────── */
+/* ── Base Input/Select/Textarea Tahoe ─────────────────────────
+   Controls are sub-surfaces: they sit inside glass, so they never blur again. */
 html.macos-tahoe [data-tucu='input-control'],
 html.macos-tahoe [data-tucu='textarea'],
 html.macos-tahoe [data-tucu='select-trigger'] {
-  background: var(--macos-glass-clear-bg);
-  backdrop-filter: blur(var(--macos-glass-clear-blur));
-  -webkit-backdrop-filter: blur(var(--macos-glass-clear-blur));
-  border: 1px solid var(--macos-glass-clear-border);
   color: var(--macos-label);
-  transition: all var(--macos-transition-fast);
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out,
+    background-color 150ms ease-out;
+}
+
+html.macos-tahoe [data-tucu='input-control']::placeholder,
+html.macos-tahoe [data-tucu='textarea']::placeholder,
+html.macos-tahoe [data-tucu='select-trigger']::placeholder {
+  color: var(--macos-tertiary-label) !important;
 }
 
 html.macos-tahoe [data-tucu='input-control']:focus,
 html.macos-tahoe [data-tucu='textarea']:focus,
 html.macos-tahoe [data-tucu='select-trigger']:focus {
-  background: var(--macos-glass-regular-bg);
-  backdrop-filter: blur(var(--macos-glass-regular-blur)) saturate(150%);
-  -webkit-backdrop-filter: blur(var(--macos-glass-regular-blur)) saturate(150%);
-  border: 1px solid var(--macos-glass-regular-border);
-  box-shadow: var(--macos-glass-shadow), var(--macos-focus-ring);
-  outline: none;
+  outline: var(--macos-focus-ring-width) solid var(--macos-focus-ring) !important;
+  outline-offset: 0;
+}
+
+/* A required empty field is :invalid before the user types: keep it neutral */
+html.macos-tahoe
+  [data-tucu='input-control']:invalid:not(:user-invalid):not(:focus),
+html.macos-tahoe [data-tucu='textarea']:invalid:not(:user-invalid):not(:focus),
+html.macos-tahoe
+  [data-tucu='select-trigger']:invalid:not(:user-invalid):not(:focus) {
+  border-color: var(--macos-separator) !important;
+  color: var(--macos-label) !important;
 }
 
 html.macos-tahoe [data-tucu='input-control'][aria-invalid='true'],
 html.macos-tahoe [data-tucu='textarea'][aria-invalid='true'],
 html.macos-tahoe [data-tucu='select-trigger'][aria-invalid='true'] {
-  border-color: var(--color-semantic-text-error);
-  box-shadow: 0 0 0 2px var(--color-semantic-text-error-subtle);
+  border-color: var(--macos-system-red) !important;
 }
 
 @media (prefers-reduced-transparency: reduce) {
   html.macos-tahoe [data-tucu='input-control'],
   html.macos-tahoe [data-tucu='textarea'],
   html.macos-tahoe [data-tucu='select-trigger'] {
-    backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
     background: var(--color-semantic-elevation-2);
   }
+}
+
+/* Field labels share one style across Input, Select and Textarea */
+html.macos-tahoe label.block.font-medium,
+html.macos-tahoe label > span.block.font-medium,
+html.macos-tahoe [data-tucu='select'] > .block.font-medium {
+  font-size: 12.5px;
+  line-height: 17px;
+  color: var(--macos-label);
+}
+
+/* Filter rows use the compact control height */
+html.macos-tahoe
+  [role='search']
+  :is([data-tucu='input-control'], [data-tucu='select-trigger']) {
+  height: var(--macos-control-height) !important;
+  min-height: var(--macos-control-height) !important;
+  font-size: 13px;
 }

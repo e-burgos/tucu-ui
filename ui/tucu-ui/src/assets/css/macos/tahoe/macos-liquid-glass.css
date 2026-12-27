@@ -24,16 +24,16 @@ html.macos-tahoe {
   */
 
   /* Regular: bars, sidebars, popovers with text */
-  --macos-glass-regular-bg: rgba(255, 255, 255, 0.52);
-  --macos-glass-regular-bg-opaque: #f0f0f2; /* fallback */
-  --macos-glass-regular-blur: 28px;
-  --macos-glass-regular-saturate: 1.8;
+  --macos-glass-regular-bg: rgba(255, 255, 255, 0.58);
+  --macos-glass-regular-bg-opaque: rgba(255, 255, 255, 0.94); /* fallback */
+  --macos-glass-regular-blur: 26px;
+  --macos-glass-regular-saturate: 1.6;
 
   /* Clear: controls over media / visually rich backgrounds */
-  --macos-glass-clear-bg: rgba(255, 255, 255, 0.22);
-  --macos-glass-clear-bg-opaque: #e8e8ea; /* fallback */
+  --macos-glass-clear-bg: rgba(255, 255, 255, 0.5);
+  --macos-glass-clear-bg-opaque: rgba(255, 255, 255, 0.92); /* fallback */
   --macos-glass-clear-blur: 16px;
-  --macos-glass-clear-saturate: 1.4;
+  --macos-glass-clear-saturate: 1;
 
   /* Prominent: accent-tinted primary actions (always uses --color-brand) */
   --macos-glass-prominent-bg: color-mix(
@@ -46,21 +46,34 @@ html.macos-tahoe {
     var(--color-brand, #007aff) 15%,
     #f0f0f2
   );
-  --macos-glass-prominent-blur: 32px;
-  --macos-glass-prominent-saturate: 2;
+  --macos-glass-prominent-blur: 34px;
+  --macos-glass-prominent-saturate: 1.7;
   --macos-glass-prominent-border: color-mix(
     in srgb,
     var(--color-brand, #007aff) 30%,
     rgba(255, 255, 255, 0.6)
   );
 
+  /* Thick: modals, popovers, menus — floats over other content */
+  --macos-glass-thick-bg: rgba(255, 255, 255, 0.7);
+  --macos-glass-thick-bg-opaque: rgba(255, 255, 255, 0.97);
+  --macos-glass-thick-blur: 34px;
+  --macos-glass-thick-saturate: 1.7;
+
+  /* Sub-surfaces nested inside glass: never blur again */
+  --macos-glass-sub-bg: rgba(255, 255, 255, 0.6);
+  --macos-glass-sub-dim-bg: rgba(255, 255, 255, 0.42);
+
   /* Shared glass decorators */
-  --macos-glass-border: rgba(255, 255, 255, 0.72);
-  --macos-glass-border-subtle: rgba(255, 255, 255, 0.4);
-  --macos-glass-highlight: inset 0 0.5px 0 rgba(255, 255, 255, 0.8),
-    inset 0 -0.5px 0 rgba(0, 0, 0, 0.06);
-  --macos-glass-shadow: 0 4px 24px rgba(0, 0, 0, 0.08),
-    0 1px 4px rgba(0, 0, 0, 0.04);
+  --macos-glass-border-strong: rgba(255, 255, 255, 0.85);
+  --macos-glass-regular-border: var(--macos-glass-border);
+  --macos-glass-clear-border: var(--macos-glass-border-subtle);
+  --macos-glass-dim-layer: var(--macos-glass-sub-dim-bg);
+  --macos-glass-blur: var(--macos-glass-regular-blur);
+  --macos-glass-border: rgba(255, 255, 255, 0.75);
+  --macos-glass-border-subtle: rgba(255, 255, 255, 0.75);
+  --macos-glass-highlight: inset 0 0.5px 0 rgba(255, 255, 255, 0.6);
+  --macos-glass-shadow: 0 6px 24px rgba(31, 38, 74, 0.1);
   --macos-glass-scroll-edge: linear-gradient(
     to bottom,
     rgba(255, 255, 255, 0.9) 0%,
@@ -89,12 +102,12 @@ html.macos-tahoe {
 /* ── Dark Mode Tokens ─────────────────────────────────────── */
 html.macos-tahoe.dark {
   /* Regular */
-  --macos-glass-regular-bg: rgba(32, 32, 36, 0.72);
-  --macos-glass-regular-bg-opaque: #28282c;
+  --macos-glass-regular-bg: rgba(44, 44, 52, 0.55);
+  --macos-glass-regular-bg-opaque: rgba(44, 44, 52, 0.96);
 
   /* Clear */
-  --macos-glass-clear-bg: rgba(20, 20, 24, 0.4);
-  --macos-glass-clear-bg-opaque: #1e1e22;
+  --macos-glass-clear-bg: rgba(60, 60, 67, 0.5);
+  --macos-glass-clear-bg-opaque: rgba(50, 50, 58, 0.94);
 
   /* Prominent */
   --macos-glass-prominent-bg: color-mix(
@@ -113,13 +126,18 @@ html.macos-tahoe.dark {
     rgba(255, 255, 255, 0.15)
   );
 
+  /* Thick and sub-surfaces */
+  --macos-glass-thick-bg: rgba(44, 44, 50, 0.6);
+  --macos-glass-thick-bg-opaque: rgba(40, 40, 48, 0.97);
+  --macos-glass-sub-bg: rgba(0, 0, 0, 0.3);
+  --macos-glass-sub-dim-bg: rgba(0, 0, 0, 0.2);
+
   /* Shared decorators — dark */
-  --macos-glass-border: rgba(255, 255, 255, 0.14);
-  --macos-glass-border-subtle: rgba(255, 255, 255, 0.08);
-  --macos-glass-highlight: inset 0 0.5px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -0.5px 0 rgba(0, 0, 0, 0.3);
-  --macos-glass-shadow: 0 4px 24px rgba(0, 0, 0, 0.4),
-    0 1px 4px rgba(0, 0, 0, 0.2);
+  --macos-glass-border-strong: rgba(255, 255, 255, 0.16);
+  --macos-glass-border: rgba(255, 255, 255, 0.12);
+  --macos-glass-border-subtle: rgba(255, 255, 255, 0.12);
+  --macos-glass-highlight: inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+  --macos-glass-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
   --macos-glass-scroll-edge: linear-gradient(
     to bottom,
     rgba(20, 20, 22, 0.92) 0%,
@@ -149,9 +167,9 @@ html.macos-tahoe .macos-glass-regular {
 
 @supports (backdrop-filter: blur(1px)) {
   html.macos-tahoe .macos-glass-regular {
-    backdrop-filter: blur(var(--macos-glass-regular-blur))
-      saturate(var(--macos-glass-regular-saturate));
     -webkit-backdrop-filter: blur(var(--macos-glass-regular-blur))
+      saturate(var(--macos-glass-regular-saturate));
+    backdrop-filter: blur(var(--macos-glass-regular-blur))
       saturate(var(--macos-glass-regular-saturate));
   }
 }
@@ -171,9 +189,9 @@ html.macos-tahoe .macos-glass-clear {
 
 @supports (backdrop-filter: blur(1px)) {
   html.macos-tahoe .macos-glass-clear {
-    backdrop-filter: blur(var(--macos-glass-clear-blur))
-      saturate(var(--macos-glass-clear-saturate));
     -webkit-backdrop-filter: blur(var(--macos-glass-clear-blur))
+      saturate(var(--macos-glass-clear-saturate));
+    backdrop-filter: blur(var(--macos-glass-clear-blur))
       saturate(var(--macos-glass-clear-saturate));
   }
 }
@@ -182,6 +200,40 @@ html.macos-tahoe .macos-glass-clear {
   html.macos-tahoe .macos-glass-clear {
     background: var(--macos-glass-clear-bg-opaque);
   }
+}
+
+/* Thick glass — modals, menus, floating panels */
+html.macos-tahoe .macos-glass-thick {
+  background: var(--macos-glass-thick-bg);
+  border: 0.5px solid var(--macos-glass-border-strong);
+  box-shadow: var(--macos-shadow-window);
+  contain: paint;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  html.macos-tahoe .macos-glass-thick {
+    -webkit-backdrop-filter: blur(var(--macos-glass-thick-blur))
+      saturate(var(--macos-glass-thick-saturate));
+    backdrop-filter: blur(var(--macos-glass-thick-blur))
+      saturate(var(--macos-glass-thick-saturate));
+  }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  html.macos-tahoe .macos-glass-thick {
+    background: var(--macos-glass-thick-bg-opaque);
+  }
+}
+
+/* Sub-surfaces — nested inside glass, no second blur */
+html.macos-tahoe .macos-glass-sub {
+  background: var(--macos-glass-sub-bg);
+  border: 0.5px solid var(--macos-separator);
+}
+
+html.macos-tahoe .macos-glass-sub-dim {
+  background: var(--macos-glass-sub-dim-bg);
+  border: 0.5px solid var(--macos-separator);
 }
 
 /* Prominent glass — accent-tinted primary actions */
@@ -194,9 +246,9 @@ html.macos-tahoe .macos-glass-prominent {
 
 @supports (backdrop-filter: blur(1px)) {
   html.macos-tahoe .macos-glass-prominent {
-    backdrop-filter: blur(var(--macos-glass-prominent-blur))
-      saturate(var(--macos-glass-prominent-saturate));
     -webkit-backdrop-filter: blur(var(--macos-glass-prominent-blur))
+      saturate(var(--macos-glass-prominent-saturate));
+    backdrop-filter: blur(var(--macos-glass-prominent-blur))
       saturate(var(--macos-glass-prominent-saturate));
   }
 }
@@ -255,13 +307,17 @@ html.macos-tahoe .macos-dim-layer {
     --macos-glass-regular-bg: var(--macos-glass-regular-bg-opaque);
     --macos-glass-clear-bg: var(--macos-glass-clear-bg-opaque);
     --macos-glass-prominent-bg: var(--macos-glass-prominent-bg-opaque);
+    --macos-glass-thick-bg: var(--macos-glass-thick-bg-opaque);
+    --macos-glass-sub-bg: var(--macos-surface);
+    --macos-glass-sub-dim-bg: var(--macos-surface-subtle);
   }
 
   html.macos-tahoe .macos-glass-regular,
   html.macos-tahoe .macos-glass-clear,
+  html.macos-tahoe .macos-glass-thick,
   html.macos-tahoe .macos-glass-prominent {
-    backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 }
 
@@ -272,6 +328,7 @@ html.macos-tahoe .macos-dim-layer {
 @media (prefers-contrast: more) {
   html.macos-tahoe .macos-glass-regular,
   html.macos-tahoe .macos-glass-clear,
+  html.macos-tahoe .macos-glass-thick,
   html.macos-tahoe .macos-glass-prominent {
     border-width: 1px !important;
     border-color: currentColor !important;

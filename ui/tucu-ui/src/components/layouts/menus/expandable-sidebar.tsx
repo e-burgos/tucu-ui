@@ -13,9 +13,11 @@ import { useIsMobile, useClickAway } from '../../../hooks';
 import { useTheme } from '../../../themes/hooks/use-theme';
 import { TagIcon } from '../../icons/tag-icon';
 import { MenuItem, IMenuItem } from '../menus/menu-item';
+import { MenuSection } from './menu-section';
 
 const sideBarMenuItems = (menuItems: IMenuItem[]) =>
   menuItems.map((item) => ({
+    type: item.type,
     name: item.name,
     icon: item.icon,
     path: item.path,
@@ -212,29 +214,40 @@ export function ExpandableSidebar({
               className="mt-[20px] 2xl:mt-[32px]"
               onClick={() => setOpen(!open)}
             >
-              {items.map((item, index) => (
-                <MenuItem
-                  path={item.path}
-                  onClick={item.onClick}
-                  isActive={
-                    item.href === pathname ||
-                    (item.dropdownItems && isSubMenuActive(item.dropdownItems))
-                  }
-                  key={'drawer' + item.name + index}
-                  href={item.href}
-                  name={''}
-                  icon={
-                    <span className="w-[24px] h-[24px] flex items-center justify-center">
-                      {item?.icon || <TagIcon />}
-                    </span>
-                  }
-                />
-              ))}
+              {items.map((item, index) =>
+                item.type === 'section' ? (
+                  <MenuSection
+                    key={'drawer-section' + item.name + index}
+                    name={item.name}
+                    compact
+                    className="mb-[8px] px-0"
+                  />
+                ) : (
+                  <MenuItem
+                    path={item.path}
+                    onClick={item.onClick}
+                    isActive={
+                      item.href === pathname ||
+                      (item.dropdownItems &&
+                        isSubMenuActive(item.dropdownItems))
+                    }
+                    key={'drawer' + item.name + index}
+                    href={item.href}
+                    name={''}
+                    icon={
+                      <span className="w-[24px] h-[24px] flex items-center justify-center">
+                        {item?.icon || <TagIcon />}
+                      </span>
+                    }
+                  />
+                )
+              )}
             </div>
           ) : (
             <div className="mt-[20px] 2xl:mt-[32px]">
               {items.map((item, index) => (
                 <MenuItem
+                  type={item.type}
                   path={item.path}
                   isActive={
                     item.href === pathname ||
