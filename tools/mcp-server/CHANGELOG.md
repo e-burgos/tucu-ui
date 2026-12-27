@@ -4,6 +4,11 @@ All notable changes to `@e-burgos/tucu-ui-mcp` will be documented in this file.
 
 <!-- Last updated: 2026-06-02 -->
 
+## [0.17.1] - 2026-12-27
+
+### Fixed
+
+- restore Sonoma blur in builds and let apps own Tahoe table tokens
 ## [0.17.0] - 2026-12-27
 
 ### Added
