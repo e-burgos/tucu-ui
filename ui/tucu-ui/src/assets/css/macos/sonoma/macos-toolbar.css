@@ -21,8 +21,8 @@ html.macos [data-tucu='toolbar'] {
 
   /* Liquid Glass regular material */
   background-color: var(--macos-glass-regular-bg);
-  backdrop-filter: blur(var(--macos-glass-blur, 28px)) saturate(1.6);
   -webkit-backdrop-filter: blur(var(--macos-glass-blur, 28px)) saturate(1.6);
+  backdrop-filter: blur(var(--macos-glass-blur, 28px)) saturate(1.6);
   border-bottom: 0.5px solid var(--macos-separator);
   z-index: 20;
 }
@@ -43,8 +43,8 @@ html.macos.dark [data-tucu='toolbar'] {
 @media (prefers-reduced-transparency: reduce) {
   html.macos [data-tucu='toolbar'] {
     background-color: var(--macos-glass-regular-bg-opaque);
-    backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
@@ -262,8 +262,8 @@ html.macos [data-tucu='toolbar-overflow-btn']:hover {
 html.macos [data-tucu='toolbar-overflow-menu'] {
   border-radius: var(--macos-radius-popover);
   background-color: var(--macos-glass-regular-bg-opaque);
-  backdrop-filter: blur(var(--macos-glass-blur, 28px));
   -webkit-backdrop-filter: blur(var(--macos-glass-blur, 28px));
+  backdrop-filter: blur(var(--macos-glass-blur, 28px));
   box-shadow: var(--macos-shadow-popover, var(--macos-shadow-window));
   border: 0.5px solid var(--macos-glass-border);
   padding: var(--macos-space-1) 0;

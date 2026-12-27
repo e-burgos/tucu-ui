@@ -236,6 +236,14 @@ html.macos [data-tucu='input-label'] {
   margin-bottom: var(--macos-space-1);
 }
 
+/* Field labels share one style across Input, Select and Textarea */
+html.macos label.block.font-medium,
+html.macos label > span.block.font-medium,
+html.macos [data-tucu='select'] > .block.font-medium {
+  font-size: var(--macos-font-size-callout);
+  color: var(--macos-secondary-label);
+}
+
 /* ── TextArea ────────────────────────────────────────────────── */
 html.macos [data-tucu='textarea'] {
   border-radius: var(--macos-radius-md);
@@ -762,8 +770,8 @@ html.macos [data-tucu='select-menu'] {
   border-radius: var(--macos-radius-lg);
   border: 1px solid var(--macos-separator);
   background-color: var(--macos-material-popover) !important;
-  backdrop-filter: blur(var(--macos-material-popover-blur));
   -webkit-backdrop-filter: blur(var(--macos-material-popover-blur));
+  backdrop-filter: blur(var(--macos-material-popover-blur));
   box-shadow: var(--macos-shadow-popover);
   padding: var(--macos-space-1) 0;
 }
@@ -790,7 +798,11 @@ html.macos [data-tucu='select-option'] {
 
 html.macos [data-tucu='select-option']:hover,
 html.macos [data-tucu='select-option'][data-highlighted='true'] {
-  background-color: rgba(0, 122, 255, 0.12);
+  background-color: color-mix(
+    in srgb,
+    var(--macos-control-accent) 14%,
+    transparent
+  );
   color: var(--macos-label);
 }
 
@@ -1274,8 +1286,8 @@ html.macos [data-tucu='input-calendar'] {
   border-radius: var(--macos-radius-lg);
   border: 1px solid var(--macos-separator) !important;
   background-color: var(--macos-material-popover) !important;
-  backdrop-filter: blur(var(--macos-material-popover-blur));
   -webkit-backdrop-filter: blur(var(--macos-material-popover-blur));
+  backdrop-filter: blur(var(--macos-material-popover-blur));
   box-shadow: var(--macos-shadow-window);
 }
 
@@ -1577,4 +1589,17 @@ html.macos.dark [data-tucu='file-input-preview'] {
   html.macos [data-tucu='switch'] {
     min-height: 28px;
   }
+}
+
+/* Off switches stay visible on white surfaces in every variant and tone */
+html.macos
+  [data-tucu='switch'][data-variant]
+  [data-tucu='switch-control'][data-tucu]:not(:checked) {
+  background-color: color-mix(
+    in srgb,
+    var(--macos-secondary-label) 22%,
+    transparent
+  ) !important;
+  border: 1px solid
+    color-mix(in srgb, var(--macos-secondary-label) 55%, transparent) !important;
 }

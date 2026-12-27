@@ -164,6 +164,55 @@
         "source": "declared-estimate",
         "recorded_at": "2026-11-13"
       }
+    },
+    {
+      "id": "FIX-e-burgos-004-001",
+      "author": "e-burgos",
+      "spec_id": "spec-e-burgos-004-tahoe-cristal",
+      "fix_document": "sdd/specs/spec-e-burgos-004-tahoe-cristal/fixes/fix-e-burgos-004-001.md",
+      "type": "BUGFIX",
+      "severity": "high",
+      "created_at": "2026-12-27",
+      "resolved_at": "2026-12-27",
+      "validated_at": "2026-12-27",
+      "title": "Sonoma recupera el desenfoque y Tahoe cede sus tokens de tabla",
+      "estimation_hours": 4,
+      "description": "El orden de backdrop-filter hacía que el build descartara el desenfoque de Sonoma, su modal no tenía superficie propia y los tokens --color-table-* de Tahoe ganaban a los de la app.",
+      "justification": "Correcciones de CSS sin cambios de API; perfil solo.",
+      "related_modules": [
+        "tahoe-cristal"
+      ],
+      "affected_files": [
+        "ui/tucu-ui/src/assets/css/macos/sonoma/macos-dialogs.css",
+        "ui/tucu-ui/src/assets/css/macos/sonoma/macos-inputs.css",
+        "ui/tucu-ui/src/assets/css/macos/sonoma/macos-layouts.css",
+        "ui/tucu-ui/src/assets/css/macos/sonoma/macos-liquid-glass.css",
+        "ui/tucu-ui/src/assets/css/macos/sonoma/macos-menus.css",
+        "ui/tucu-ui/src/assets/css/macos/sonoma/macos-misc.css",
+        "ui/tucu-ui/src/assets/css/macos/sonoma/macos-sidebar.css",
+        "ui/tucu-ui/src/assets/css/macos/sonoma/macos-tables.css",
+        "ui/tucu-ui/src/assets/css/macos/sonoma/macos-toolbar.css",
+        "ui/tucu-ui/src/assets/css/macos/tahoe/macos-foundations.css",
+        "ui/tucu-ui/src/assets/css/macos/tahoe/macos-inputs.css",
+        "ui/tucu-ui/src/components/inputs/select.tsx",
+        "ui/tucu-ui/src/__tests__/themes/macos-backdrop-filter-order.test.ts",
+        "ui/tucu-ui/src/__tests__/themes/tahoe-table-tokens.test.ts",
+        "tools/mcp-server/src/resources/changelog.ts",
+        "sdd/specs/spec-e-burgos-004-tahoe-cristal/fixes/fix-e-burgos-004-001.md"
+      ],
+      "test_reference": "macos-backdrop-filter-order.test.ts + tahoe-table-tokens.test.ts; suite completa de tucu-ui",
+      "status": "validated",
+      "cycle": null,
+      "usage": {
+        "provider_model": "claude/opus",
+        "effort": "high",
+        "agent": "implementor-front",
+        "tokens_in": 450000,
+        "tokens_out": 45000,
+        "approx": true,
+        "source": "declared-estimate",
+        "recorded_at": "2026-12-27"
+      }
     }
   ]
 }

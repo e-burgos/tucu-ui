@@ -72,7 +72,7 @@ html.macos-tahoe {
   --macos-tracking-10: 0.05px; /* +12/1000 em at 10px */
   --macos-tracking-11: 0.05px; /* +6/1000 em at 11px */
   --macos-tracking-12: 0; /* callout: 0 */
-  --macos-tracking-13: 0; /* body: slightly negative */
+  --macos-tracking-13: -0.08px; /* body: slightly negative */
   --macos-tracking-15: -0.15px; /* title3 */
   --macos-tracking-17: -0.38px; /* title2 */
   --macos-tracking-22: -0.66px; /* title1 */
@@ -623,11 +623,15 @@ html.macos-tahoe {
   --tucu-datatable-card-border-default: var(--macos-separator);
   --tucu-datatable-card-radius-default: var(--macos-radius-xl);
   --tucu-datatable-card-selected-bg-default: var(--macos-tint);
+}
 
+/* Zero specificity: they win over the layered theme defaults and still lose to
+   any `--color-table-*` an app declares on `:root` */
+:where(html.macos-tahoe) {
   --color-table-paper-bg: var(--macos-surface);
   --color-table-header-bg: var(--macos-surface);
   --color-table-action-bg: var(--macos-surface);
-  --color-table-default-bg: var(--macos-surface);
+  --color-table-default-bg: transparent;
   --color-table-box-bg: transparent;
   --color-table-row-bg: transparent;
   --color-table-header-expanded-bg: transparent;
@@ -636,13 +640,18 @@ html.macos-tahoe {
   --color-table-divider: var(--macos-line-soft);
   --color-table-row-expanded-bg: var(--macos-surface-subtle);
   --color-table-row-hover: var(--macos-tint-soft);
-  --color-table-row-pinned: var(--macos-surface);
-  --color-table-row-pinned-hover: var(--macos-surface-subtle);
-  --color-table-header-pinned: var(--macos-surface);
+  --color-table-row-pinned: var(--macos-glass-regular-bg);
+  --color-table-row-pinned-hover: var(--macos-glass-thick-bg);
+  --color-table-header-pinned: var(--macos-glass-regular-bg);
   --color-table-action-hover: var(--macos-tint);
   --color-table-button-bg-hover: var(--macos-tint);
-  --color-table-primary-text: var(--macos-label);
-  --color-table-secondary-text: var(--macos-secondary-label);
+  --color-table-primary-text: #1d1d1f;
+  --color-table-secondary-text: #48484a;
+}
+
+:where(html.macos-tahoe.dark) {
+  --color-table-primary-text: #f5f5f7;
+  --color-table-secondary-text: rgba(235, 235, 245, 0.72);
 }
 
 html.macos-tahoe.dark {

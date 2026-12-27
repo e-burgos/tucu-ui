@@ -363,11 +363,12 @@ export function Select({
 
   const handleNativeChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     const nextValue = event.target.value;
-    const matchingOption =
-      options.find((option) => option.value === nextValue) ?? {
-        name: event.target.selectedOptions[0]?.text ?? nextValue,
-        value: nextValue,
-      };
+    const matchingOption = options.find(
+      (option) => option.value === nextValue
+    ) ?? {
+      name: event.target.selectedOptions[0]?.text ?? nextValue,
+      value: nextValue,
+    };
     const isReselection = nextValue === selectedOption?.value;
     setInternalSelectedOption(matchingOption);
     if (!isReselection && onChange && typeof onChange === 'function') {
@@ -527,7 +528,9 @@ export function Select({
   const optionsListStyle: React.CSSProperties | undefined =
     maxMenuHeight === undefined
       ? undefined
-      : { maxHeight: maxMenuHeight === 'auto' ? autoMenuHeight : maxMenuHeight };
+      : {
+          maxHeight: maxMenuHeight === 'auto' ? autoMenuHeight : maxMenuHeight,
+        };
 
   // Dropdown portal content
   const dropdown =
@@ -774,8 +777,10 @@ export function Select({
   const labelClasses = hideLabel
     ? 'sr-only'
     : cn(
-        'block font-medium tracking-widest text-gray-800 dark:text-gray-100',
-        useUppercaseLabel ? 'mb-2 uppercase sm:mb-3' : 'mb-1.5 ml-1.5'
+        'block font-medium text-gray-800 dark:text-gray-100',
+        useUppercaseLabel
+          ? 'mb-2 uppercase tracking-widest sm:mb-3'
+          : 'mb-1.5 ml-1.5'
       );
   const neutralAppearance = appearance === 'neutral';
   const toned = Boolean(color) && !neutralAppearance;
@@ -883,10 +888,7 @@ export function Select({
     >
       {hiddenInput}
       {label && (
-        <span
-          id={labelId}
-          className={labelClasses}
-        >
+        <span id={labelId} className={labelClasses}>
           {label}
 
           {required && (

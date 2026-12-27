@@ -149,9 +149,9 @@ html.macos .macos-glass-regular {
 
 @supports (backdrop-filter: blur(1px)) {
   html.macos .macos-glass-regular {
-    backdrop-filter: blur(var(--macos-glass-regular-blur))
-      saturate(var(--macos-glass-regular-saturate));
     -webkit-backdrop-filter: blur(var(--macos-glass-regular-blur))
+      saturate(var(--macos-glass-regular-saturate));
+    backdrop-filter: blur(var(--macos-glass-regular-blur))
       saturate(var(--macos-glass-regular-saturate));
   }
 }
@@ -171,9 +171,9 @@ html.macos .macos-glass-clear {
 
 @supports (backdrop-filter: blur(1px)) {
   html.macos .macos-glass-clear {
-    backdrop-filter: blur(var(--macos-glass-clear-blur))
-      saturate(var(--macos-glass-clear-saturate));
     -webkit-backdrop-filter: blur(var(--macos-glass-clear-blur))
+      saturate(var(--macos-glass-clear-saturate));
+    backdrop-filter: blur(var(--macos-glass-clear-blur))
       saturate(var(--macos-glass-clear-saturate));
   }
 }
@@ -194,9 +194,9 @@ html.macos .macos-glass-prominent {
 
 @supports (backdrop-filter: blur(1px)) {
   html.macos .macos-glass-prominent {
-    backdrop-filter: blur(var(--macos-glass-prominent-blur))
-      saturate(var(--macos-glass-prominent-saturate));
     -webkit-backdrop-filter: blur(var(--macos-glass-prominent-blur))
+      saturate(var(--macos-glass-prominent-saturate));
+    backdrop-filter: blur(var(--macos-glass-prominent-blur))
       saturate(var(--macos-glass-prominent-saturate));
   }
 }
@@ -260,8 +260,8 @@ html.macos .macos-dim-layer {
   html.macos .macos-glass-regular,
   html.macos .macos-glass-clear,
   html.macos .macos-glass-prominent {
-    backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 }
 

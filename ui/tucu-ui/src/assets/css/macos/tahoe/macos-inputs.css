@@ -1271,7 +1271,6 @@ html.macos-tahoe
     transparent
   ) !important;
   border: 1.5px solid var(--macos-secondary-label) !important;
-  box-shadow: none;
 }
 
 html.macos-tahoe [data-tucu='switch-control']:focus {
@@ -1326,7 +1325,7 @@ html.macos-tahoe.dark
 html.macos-tahoe [data-tucu='input-searcher'] {
   border-radius: var(--macos-radius-md);
   font-family: var(--macos-font-family);
-  font-size: var(--macos-font-size-body);
+  font-size: 13px;
 }
 
 html.macos-tahoe [data-tucu='input-searcher']:focus-within {
@@ -1704,8 +1703,8 @@ html.macos-tahoe [data-tucu='select-trigger'][aria-invalid='true'] {
 html.macos-tahoe label.block.font-medium,
 html.macos-tahoe label > span.block.font-medium,
 html.macos-tahoe [data-tucu='select'] > .block.font-medium {
-  font-size: 12.5px;
-  line-height: 17px;
+  font-size: var(--macos-ts-callout-size);
+  line-height: var(--macos-ts-callout-leading);
   color: var(--macos-label);
 }
 

@@ -3,13 +3,17 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const cssRoot = join(__dirname, '../../assets/css');
-const tahoeRoot = join(cssRoot, 'macos/tahoe');
+const themeFiles = (theme: string) => {
+  const root = join(cssRoot, 'macos', theme);
+  return readdirSync(root).map((name) => join(root, name));
+};
 const files = [
-  ...readdirSync(tahoeRoot).map((name) => join(tahoeRoot, name)),
+  ...themeFiles('tahoe'),
+  ...themeFiles('sonoma'),
   join(cssRoot, 'tokens/surfaces.css'),
 ];
 
-describe('Tahoe backdrop-filter', () => {
+describe('macOS backdrop-filter', () => {
   it.each(files)(
     'declares the prefixed property first so minifiers keep the standard one: %s',
     (file) => {
