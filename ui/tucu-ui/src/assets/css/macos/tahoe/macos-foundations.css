@@ -17,22 +17,21 @@ html.macos-tahoe {
   */
   --color-semantic-bg-tertiary: #e5e5ea;
   --color-semantic-elevation-1: #ffffff;
-  --color-semantic-elevation-2: #f2f2f7;
+  --color-semantic-elevation-2: #fafafc;
 
   /* Borders (Tahoe separator: rgba(60,60,67,0.24)) */
-  --color-semantic-line-primary-subtle: rgba(60, 60, 67, 0.18);
+  --color-semantic-line-primary-subtle: rgba(0, 0, 0, 0.08);
   --color-semantic-line-primary: var(--color-brand, #0088ff);
 
   /* Shadows — tucu-ui shared shadow tokens (diffuse, dual-layer, Tahoe style) */
-  --shadow-main: 0px 4px 24px rgba(0, 0, 0, 0.07);
-  --shadow-card: 0px 1px 6px rgba(0, 0, 0, 0.04),
-    0px 4px 16px rgba(0, 0, 0, 0.04);
-  --drop-shadow-main: 0px 2px 12px rgba(0, 0, 0, 0.1);
+  --shadow-main: 0 10px 32px rgba(31, 38, 74, 0.13);
+  --shadow-card: 0 6px 24px rgba(31, 38, 74, 0.1);
+  --drop-shadow-main: 0 6px 24px rgba(31, 38, 74, 0.1);
 
   /* ── Typography ──────────────────────────────────────────────
      Inter Variable via @font-face (see macos-fonts.css) — macOS Tahoe 26
      JetBrains Mono Variable for code/monospace
-     macOS default font size: 13px — Apple HIG Typography
+     Base font size: 13.5px
   */
   --macos-font-family: 'Inter', -apple-system, BlinkMacSystemFont,
     'Helvetica Neue', Arial, sans-serif;
@@ -46,38 +45,38 @@ html.macos-tahoe {
   font-feature-settings: 'liga' 1, 'calt' 1, 'kern' 1;
 
   /* macOS text style sizes (Apple HIG Tahoe official) */
-  --macos-font-size-caption: 10px; /* Caption 1/2 */
-  --macos-font-size-footnote: 10px; /* Footnote */
-  --macos-font-size-subheadline: 11px; /* Subheadline */
-  --macos-font-size-callout: 12px; /* Callout */
-  --macos-font-size-body: 13px; /* Body — macOS default */
-  --macos-font-size-headline: 13px; /* Headline (bold body) */
+  --macos-font-size-caption: 11px; /* Caption 1/2 */
+  --macos-font-size-footnote: 11.5px; /* Footnote */
+  --macos-font-size-subheadline: 12px; /* Subheadline */
+  --macos-font-size-callout: 12.5px; /* Callout */
+  --macos-font-size-body: 13.5px; /* Body — macOS default */
+  --macos-font-size-headline: 13.5px; /* Headline (bold body) */
   --macos-font-size-title3: 15px; /* Title 3 */
-  --macos-font-size-title2: 17px; /* Title 2 */
+  --macos-font-size-title2: 19px; /* Title 2 */
   --macos-font-size-title1: 22px; /* Title 1 */
-  --macos-font-size-large-title: 26px; /* Large Title */
+  --macos-font-size-large-title: 30px; /* Large Title */
 
   /* Leading (line-height) from Apple HIG Tahoe */
-  --macos-leading-caption: 13px;
-  --macos-leading-footnote: 13px;
-  --macos-leading-subheadline: 14px;
-  --macos-leading-callout: 15px;
-  --macos-leading-body: 16px;
-  --macos-leading-headline: 16px;
+  --macos-leading-caption: 14px;
+  --macos-leading-footnote: 16px;
+  --macos-leading-subheadline: 16px;
+  --macos-leading-callout: 17px;
+  --macos-leading-body: 20px;
+  --macos-leading-headline: 18px;
   --macos-leading-title3: 20px;
-  --macos-leading-title2: 22px;
+  --macos-leading-title2: 24px;
   --macos-leading-title1: 26px;
-  --macos-leading-large-title: 32px;
+  --macos-leading-large-title: 34px;
 
   /* Inter/SF tracking reference (Apple HIG macOS table, in px) */
-  --macos-tracking-10: 0.12px; /* +12/1000 em at 10px */
-  --macos-tracking-11: 0.06px; /* +6/1000 em at 11px */
+  --macos-tracking-10: 0.05px; /* +12/1000 em at 10px */
+  --macos-tracking-11: 0.05px; /* +6/1000 em at 11px */
   --macos-tracking-12: 0; /* callout: 0 */
-  --macos-tracking-13: -0.08px; /* body: slightly negative */
-  --macos-tracking-15: -0.23px; /* title3 */
-  --macos-tracking-17: -0.43px; /* title2 */
-  --macos-tracking-22: -0.26px; /* title1 */
-  --macos-tracking-26: 0.22px; /* large title */
+  --macos-tracking-13: 0; /* body: slightly negative */
+  --macos-tracking-15: -0.15px; /* title3 */
+  --macos-tracking-17: -0.38px; /* title2 */
+  --macos-tracking-22: -0.66px; /* title1 */
+  --macos-tracking-26: -0.9px; /* large title */
 
   /* Font weights (Apple HIG: prefer Regular, Medium, Semibold) */
   --macos-font-weight-regular: 400;
@@ -89,30 +88,30 @@ html.macos-tahoe {
      Tahoe uses more generous, concentric radii than Sonoma.
      Source: Apple macOS 26 UI Kit + HIG
   */
-  --macos-radius-window: 18px; /* Windows, large sheets */
-  --macos-radius-sheet: 24px; /* Half sheets, modal sheets */
+  --macos-radius-window: 20px; /* Windows, large sheets */
+  --macos-radius-sheet: 20px; /* Half sheets, modal sheets */
   --macos-radius-popover: 16px; /* Popovers, floating menus */
   --macos-radius-control: 10px; /* Text fields, buttons, selects */
   --macos-radius-small-control: 8px; /* Mini buttons, segmented items */
   --macos-radius-pill: 999px; /* Search, switches, chips */
 
   /* Legacy alias tokens for backward compat */
-  --macos-radius-xs: 3px; /* checkbox */
-  --macos-radius-sm: 4px; /* tooltip */
+  --macos-radius-xs: 4px; /* checkbox */
+  --macos-radius-sm: 6px; /* tooltip */
   --macos-radius-md: 10px; /* control (Tahoe) */
   --macos-radius-lg: 16px; /* popover (Tahoe) */
-  --macos-radius-xl: 18px; /* window (Tahoe) */
-  --macos-radius-2xl: 24px; /* sheet (Tahoe) */
+  --macos-radius-xl: 16px; /* window (Tahoe) */
+  --macos-radius-2xl: 20px; /* sheet (Tahoe) */
   --macos-radius-full: 999px;
 
   /* ── Control Sizes (Apple HIG regular size) ────────────────
      Source: Apple HIG > Buttons, Toggles, Text Fields
   */
-  --macos-control-height: 22px;
-  --macos-control-height-sm: 19px;
-  --macos-control-height-mini: 16px;
-  --macos-segmented-height: 24px;
-  --macos-checkbox-size: 14px;
+  --macos-control-height: 36px;
+  --macos-control-height-sm: 32px;
+  --macos-control-height-mini: 28px;
+  --macos-segmented-height: 36px;
+  --macos-checkbox-size: 16px;
   --macos-radio-size: 16px;
   --macos-switch-width: 38px;
   --macos-switch-height: 22px;
@@ -134,7 +133,7 @@ html.macos-tahoe {
   --macos-toolbar-height: 58px; /* Standard desktop toolbar */
   --macos-sidebar-width: 240px; /* Medium sidebar */
   --macos-inspector-width: 300px; /* Trailing inspector panel */
-  --macos-sidebar-row-height: 24px;
+  --macos-sidebar-row-height: 32px;
   --macos-sidebar-icon-size: 18px;
   --macos-content-padding: 20px;
 
@@ -142,42 +141,67 @@ html.macos-tahoe {
      Source: Apple HIG > Color > macOS 26 system colors
   */
   --macos-label: var(--color-semantic-fg, rgba(0, 0, 0, 0.88));
-  --macos-secondary-label: var(--color-semantic-fg-muted, rgba(60, 60, 67, 0.68));
-  --macos-tertiary-label: rgba(60, 60, 67, 0.42);
-  --macos-quaternary-label: rgba(60, 60, 67, 0.24);
-  --macos-separator: rgba(60, 60, 67, 0.24);
+  --macos-secondary-label: var(
+    --color-semantic-fg-muted,
+    rgba(60, 60, 67, 0.68)
+  );
+  --macos-tertiary-label: #6e6e73;
+  --macos-quaternary-label: #aeaeb2;
+  --macos-separator: rgba(0, 0, 0, 0.08);
   --macos-opaque-separator: #c6c6c8;
-  --macos-window-bg: #f5f5f7;
+  --macos-window-bg: #e8eaf0;
   --macos-content-bg: #ffffff;
-  --macos-grouped-bg: #f2f2f7;
-  --macos-control-bg: rgba(255, 255, 255, 0.72);
-  --macos-control-bg-hover: rgba(255, 255, 255, 0.86);
+  --macos-grouped-bg: #fafafc;
+  --macos-control-bg: rgba(255, 255, 255, 0.6);
+  --macos-control-bg-hover: rgba(255, 255, 255, 0.8);
   --macos-control-bg-active: rgba(0, 0, 0, 0.06);
   --macos-accent: var(--color-brand, #0088ff);
   --macos-focus-ring: color-mix(
     in srgb,
-    var(--color-brand, #0088ff) 48%,
+    var(--color-brand, #0088ff) 40%,
     transparent
   );
   --macos-focus-ring-width: 3px;
-  --macos-focus-ring-offset: 2px;
+  --macos-focus-ring-offset: 0px;
   --macos-link: color-mix(in srgb, var(--color-brand, #0088ff) 85%, #000);
   --macos-selected-content-bg: var(--color-brand, #0088ff);
   --macos-control-accent: var(--color-brand, #0088ff);
 
+  /* ── Interaction tints — always derived from the brand ─────── */
+  --macos-tint: color-mix(
+    in srgb,
+    var(--color-brand, #0088ff) 10%,
+    transparent
+  );
+  --macos-tint-soft: color-mix(
+    in srgb,
+    var(--color-brand, #0088ff) 6%,
+    transparent
+  );
+  --macos-glow: 0 2px 12px
+    color-mix(in srgb, var(--color-brand, #0088ff) 35%, transparent);
+  --macos-glow-success: 0 2px 14px rgba(40, 167, 69, 0.4);
+  --macos-line-soft: rgba(0, 0, 0, 0.06);
+  --macos-line-strong: rgba(0, 0, 0, 0.12);
+  --macos-surface: #ffffff;
+  --macos-surface-subtle: #fafafc;
+  --macos-disabled-bg: rgba(0, 0, 0, 0.06);
+  --macos-disabled-label: #6e6e73;
+  --macos-control-height-lg: 44px;
+
   /* ── System Colors — Light ─────────────────────────────────
      Source: Apple HIG > Color > macOS 26 system colors
   */
-  --macos-system-red: #ff383c;
-  --macos-system-orange: #ff8d28;
+  --macos-system-red: #e5372e;
+  --macos-system-orange: #e8890c;
   --macos-system-yellow: #ffcc00;
-  --macos-system-green: #34c759;
+  --macos-system-green: #1e7e34;
   --macos-system-mint: #00c8b3;
-  --macos-system-teal: #00c3d0;
+  --macos-system-teal: #00a8b5;
   --macos-system-cyan: #00c0e8;
   --macos-system-blue: #0088ff;
   --macos-system-indigo: #6155f5;
-  --macos-system-purple: #cb30e0;
+  --macos-system-purple: #8250df;
   --macos-system-pink: #ff2d55;
   --macos-system-brown: #ac7f5e;
 
@@ -207,16 +231,16 @@ html.macos-tahoe {
   /* ── Chart Tokens ───────────────────────────────────────────
      Used by useChartTheme() when colorScheme === 'macos'
   */
-  --macos-chart-grid: rgba(60, 60, 67, 0.14);
-  --macos-chart-axis: rgba(60, 60, 67, 0.42);
+  --macos-chart-grid: rgba(0, 0, 0, 0.08);
+  --macos-chart-axis: #6e6e73;
   --macos-chart-tooltip-bg: rgba(255, 255, 255, 0.92);
-  --macos-chart-tooltip-border: rgba(60, 60, 67, 0.18);
-  --macos-chart-series-1: #0088ff;
-  --macos-chart-series-2: #34c759;
-  --macos-chart-series-3: #ff8d28;
-  --macos-chart-series-4: #cb30e0;
-  --macos-chart-series-5: #ff383c;
-  --macos-chart-series-6: #00c3d0;
+  --macos-chart-tooltip-border: rgba(0, 0, 0, 0.08);
+  --macos-chart-series-1: var(--color-brand, #0088ff);
+  --macos-chart-series-2: #1e7e34;
+  --macos-chart-series-3: #e8890c;
+  --macos-chart-series-4: #8250df;
+  --macos-chart-series-5: #e5372e;
+  --macos-chart-series-6: #00a8b5;
 
   /* ── Materials (Vibrancy / Blur) ────────────────────────────
      Source: Apple HIG > Materials > macOS Tahoe
@@ -234,15 +258,11 @@ html.macos-tahoe {
   /* ── Shadows — Tahoe (multi-layer, diffuse) ─────────────────
      Source: Apple HIG > Windows > Elevation
   */
-  --macos-shadow-window: 0 18px 60px rgba(0, 0, 0, 0.14),
-    0 4px 16px rgba(0, 0, 0, 0.08);
-  --macos-shadow-card: 0 1px 4px rgba(0, 0, 0, 0.04),
-    0 4px 16px rgba(0, 0, 0, 0.06);
-  --macos-shadow-popover: 0 8px 32px rgba(0, 0, 0, 0.12),
-    0 2px 8px rgba(0, 0, 0, 0.06);
+  --macos-shadow-window: 0 12px 40px rgba(31, 38, 74, 0.15);
+  --macos-shadow-card: 0 6px 24px rgba(31, 38, 74, 0.1);
+  --macos-shadow-popover: 0 10px 32px rgba(31, 38, 74, 0.13);
   --macos-shadow-button-pressed: inset 0 1px 2px rgba(0, 0, 0, 0.1);
-  --macos-shadow-focus: 0 0 0 3px
-    color-mix(in srgb, var(--color-brand, #0088ff) 48%, transparent);
+  --macos-shadow-focus: 0 0 0 3px var(--macos-focus-ring);
 
   /* ── Traffic Lights ─────────────────────────────────────────
      Source: macOS Tahoe native window controls
@@ -260,12 +280,12 @@ html.macos-tahoe {
   --macos-transition-slow: 350ms cubic-bezier(0.2, 0, 0, 1);
 
   /* ── Apply base typography ───────────────────────────────────
-     macOS default: 13px Inter, negative tracking
+     Base: 13.5px Inter, 1.5 leading, no tracking
   */
   font-family: var(--macos-font-family);
   font-size: var(--macos-font-size-body);
-  line-height: var(--macos-leading-body);
-  letter-spacing: var(--macos-tracking-13);
+  line-height: 1.5;
+  letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -278,49 +298,71 @@ html.macos-tahoe.dark {
   --color-semantic-bg-tertiary: #3a3a3c;
   --color-semantic-elevation-1: #2c2c2e;
   --color-semantic-elevation-2: #3a3a3c;
-  --color-semantic-line-primary-subtle: rgba(84, 84, 88, 0.65);
+  --color-semantic-line-primary-subtle: rgba(255, 255, 255, 0.1);
   --color-semantic-line-primary: var(--color-brand, #0091ff);
 
   /* Shadows — heavier in dark for depth */
-  --shadow-main: 0px 4px 24px rgba(0, 0, 0, 0.4);
-  --shadow-card: 0px 1px 6px rgba(0, 0, 0, 0.25),
-    0px 4px 16px rgba(0, 0, 0, 0.3);
-  --drop-shadow-main: 0px 2px 12px rgba(0, 0, 0, 0.45);
+  --shadow-main: 0 10px 32px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.3);
+  --drop-shadow-main: 0 6px 24px rgba(0, 0, 0, 0.3);
 
   /* Semantic label colors — dark */
   --macos-label: var(--color-semantic-dark-fg, rgba(255, 255, 255, 0.92));
-  --macos-secondary-label: var(--color-semantic-dark-fg-muted, rgba(235, 235, 245, 0.72));
-  --macos-tertiary-label: rgba(235, 235, 245, 0.44);
-  --macos-quaternary-label: rgba(235, 235, 245, 0.26);
-  --macos-separator: rgba(84, 84, 88, 0.6);
+  --macos-secondary-label: var(
+    --color-semantic-dark-fg-muted,
+    rgba(235, 235, 245, 0.72)
+  );
+  --macos-tertiary-label: rgba(235, 235, 245, 0.62);
+  --macos-quaternary-label: rgba(235, 235, 245, 0.52);
+  --macos-separator: rgba(255, 255, 255, 0.1);
   --macos-opaque-separator: #38383a;
   --macos-window-bg: #1c1c1e;
   --macos-content-bg: #151516;
   --macos-grouped-bg: #1c1c1e;
-  --macos-control-bg: rgba(255, 255, 255, 0.1);
-  --macos-control-bg-hover: rgba(255, 255, 255, 0.16);
-  --macos-control-bg-active: rgba(255, 255, 255, 0.22);
+  --macos-control-bg: rgba(0, 0, 0, 0.3);
+  --macos-control-bg-hover: rgba(255, 255, 255, 0.08);
+  --macos-control-bg-active: rgba(255, 255, 255, 0.12);
   --macos-accent: var(--color-brand, #0091ff);
   --macos-focus-ring: color-mix(
     in srgb,
-    var(--color-brand, #0091ff) 56%,
+    var(--color-brand, #0091ff) 40%,
     transparent
   );
   --macos-link: color-mix(in srgb, var(--color-brand, #0091ff) 85%, #fff);
   --macos-selected-content-bg: var(--color-brand, #0091ff);
   --macos-control-accent: var(--color-brand, #0091ff);
 
+  /* Interaction tints — dark */
+  --macos-tint: color-mix(
+    in srgb,
+    var(--color-brand, #0091ff) 14%,
+    transparent
+  );
+  --macos-tint-soft: color-mix(
+    in srgb,
+    var(--color-brand, #0091ff) 8%,
+    transparent
+  );
+  --macos-glow: 0 2px 14px
+    color-mix(in srgb, var(--color-brand, #0091ff) 35%, transparent);
+  --macos-line-soft: rgba(255, 255, 255, 0.08);
+  --macos-line-strong: rgba(255, 255, 255, 0.15);
+  --macos-surface: #1c1c1e;
+  --macos-surface-subtle: #242430;
+  --macos-disabled-bg: rgba(255, 255, 255, 0.08);
+  --macos-disabled-label: rgba(235, 235, 245, 0.62);
+
   /* System colors — dark (Tahoe) */
-  --macos-system-red: #ff4245;
-  --macos-system-orange: #ff9230;
+  --macos-system-red: #ff6259;
+  --macos-system-orange: #ffa320;
   --macos-system-yellow: #ffd600;
-  --macos-system-green: #30d158;
+  --macos-system-green: #4fd964;
   --macos-system-mint: #00dac3;
-  --macos-system-teal: #00d2e0;
+  --macos-system-teal: #3dd3de;
   --macos-system-cyan: #3cd3fe;
   --macos-system-blue: #0091ff;
   --macos-system-indigo: #6d7cff;
-  --macos-system-purple: #db34f2;
+  --macos-system-purple: #a97ff2;
   --macos-system-pink: #ff375f;
   --macos-system-brown: #b78a66;
 
@@ -333,16 +375,16 @@ html.macos-tahoe.dark {
   --macos-gray6: #1c1c1e;
 
   /* Chart tokens — dark */
-  --macos-chart-grid: rgba(84, 84, 88, 0.3);
-  --macos-chart-axis: rgba(235, 235, 245, 0.44);
+  --macos-chart-grid: rgba(255, 255, 255, 0.08);
+  --macos-chart-axis: rgba(235, 235, 245, 0.62);
   --macos-chart-tooltip-bg: rgba(44, 44, 46, 0.94);
-  --macos-chart-tooltip-border: rgba(84, 84, 88, 0.5);
-  --macos-chart-series-1: #0091ff;
-  --macos-chart-series-2: #30d158;
-  --macos-chart-series-3: #ff9230;
-  --macos-chart-series-4: #db34f2;
-  --macos-chart-series-5: #ff4245;
-  --macos-chart-series-6: #00d2e0;
+  --macos-chart-tooltip-border: rgba(255, 255, 255, 0.12);
+  --macos-chart-series-1: var(--color-brand, #0091ff);
+  --macos-chart-series-2: #4fd964;
+  --macos-chart-series-3: #ffa320;
+  --macos-chart-series-4: #a97ff2;
+  --macos-chart-series-5: #ff6259;
+  --macos-chart-series-6: #3dd3de;
 
   /* Materials — dark (more opaque for readability) */
   --macos-material-sidebar: rgba(28, 28, 30, 0.88);
@@ -352,14 +394,10 @@ html.macos-tahoe.dark {
   --macos-material-overlay: rgba(0, 0, 0, 0.6);
 
   /* Shadows — heavier in dark */
-  --macos-shadow-window: 0 18px 60px rgba(0, 0, 0, 0.5),
-    0 4px 16px rgba(0, 0, 0, 0.3);
-  --macos-shadow-card: 0 1px 4px rgba(0, 0, 0, 0.2),
-    0 4px 16px rgba(0, 0, 0, 0.28);
-  --macos-shadow-popover: 0 8px 32px rgba(0, 0, 0, 0.48),
-    0 2px 8px rgba(0, 0, 0, 0.24);
-  --macos-shadow-focus: 0 0 0 3px
-    color-mix(in srgb, var(--color-brand, #0091ff) 56%, transparent);
+  --macos-shadow-window: 0 12px 40px rgba(0, 0, 0, 0.4);
+  --macos-shadow-card: 0 6px 24px rgba(0, 0, 0, 0.3);
+  --macos-shadow-popover: 0 10px 32px rgba(0, 0, 0, 0.35);
+  --macos-shadow-focus: 0 0 0 3px var(--macos-focus-ring);
 
   /* Traffic lights — inactive in dark */
   --macos-traffic-inactive: #444444;
@@ -417,29 +455,19 @@ html.macos-tahoe [data-tucu] {
 
 html.macos-tahoe.dark {
   /* Tahoe specific dark background & surface colors (AppKit HIG standards) */
-  --color-semantic-bg-tertiary: #282828; /* underPageBackgroundColor */
-  --color-semantic-elevation-1: #1e1e1e; /* windowBackgroundColor */
-  --color-semantic-elevation-2: rgba(
-    255,
-    255,
-    255,
-    0.1
-  ); /* controlBackgroundColor */
+  --color-semantic-bg-tertiary: #242430; /* underPageBackgroundColor */
+  --color-semantic-elevation-1: #1c1c1e; /* windowBackgroundColor */
+  --color-semantic-elevation-2: #242430; /* controlBackgroundColor */
   --color-semantic-elevation-3: rgba(
     255,
     255,
     255,
     0.15
   ); /* Alternating content or hover */
-  --color-light-dark: rgba(
-    255,
-    255,
-    255,
-    0.1
-  ); /* Cards matching native macOS controls */
-  --macos-window-bg: #1e1e1e;
-  --macos-content-bg: #1e1e1e;
-  --macos-grouped-bg: #282828;
+  --color-light-dark: #242430; /* Cards matching native macOS controls */
+  --macos-window-bg: #101322;
+  --macos-content-bg: #1c1c1e;
+  --macos-grouped-bg: #242430;
 }
 
 @media (prefers-reduced-transparency: reduce) {
@@ -513,4 +541,144 @@ html.macos-tahoe.dark {
     --macos-chart-series-5: #ff6165;
     --macos-chart-series-6: #3bddec;
   }
+}
+
+/* ============================================================
+   Component tokens
+   Every `--tucu-*-default` fallback resolved for this theme, so a consumer
+   that sets the public `--tucu-*` token still wins.
+   ============================================================ */
+html.macos-tahoe {
+  --tucu-glass-thin-bg-default: var(--macos-glass-clear-bg);
+  --tucu-glass-regular-bg-default: var(--macos-glass-regular-bg);
+  --tucu-glass-thick-bg-default: var(--macos-glass-thick-bg);
+  --tucu-glass-sub-bg-default: var(--macos-glass-sub-bg);
+  --tucu-glass-border-default: var(--macos-glass-border);
+  --tucu-glass-blur-thin-default: 16px;
+  --tucu-glass-blur-regular-default: 26px;
+  --tucu-glass-blur-thick-default: 34px;
+  --tucu-radius-control-default: var(--macos-radius-control);
+  --tucu-radius-card-default: var(--macos-radius-xl);
+  --tucu-radius-panel-default: var(--macos-radius-2xl);
+  --tucu-shadow-card-default: 0 6px 24px rgba(31, 38, 74, 0.1);
+  --tucu-shadow-panel-default: 0 10px 32px rgba(31, 38, 74, 0.13);
+  --tucu-shadow-float-default: 0 12px 40px rgba(31, 38, 74, 0.15);
+
+  --tucu-state-green-soft-default: rgba(40, 167, 69, 0.16);
+  --tucu-state-green-ink-default: #0b6623;
+  --tucu-state-green-line-default: rgba(40, 167, 69, 0.35);
+  --tucu-state-orange-soft-default: rgba(232, 137, 12, 0.16);
+  --tucu-state-orange-ink-default: #8a5200;
+  --tucu-state-orange-line-default: rgba(232, 137, 12, 0.35);
+  --tucu-state-red-soft-default: rgba(229, 55, 46, 0.16);
+  --tucu-state-red-ink-default: #bb261e;
+  --tucu-state-red-line-default: rgba(229, 55, 46, 0.35);
+  --tucu-state-teal-soft-default: rgba(0, 168, 181, 0.16);
+  --tucu-state-teal-ink-default: #00646e;
+  --tucu-state-teal-line-default: rgba(0, 168, 181, 0.35);
+  --tucu-state-purple-soft-default: rgba(130, 80, 223, 0.16);
+  --tucu-state-purple-ink-default: #5a2fb0;
+  --tucu-state-purple-line-default: rgba(130, 80, 223, 0.35);
+  --tucu-state-neutral-soft-default: rgba(110, 110, 115, 0.12);
+  --tucu-state-neutral-ink-default: #48484a;
+  --tucu-state-neutral-line-default: rgba(110, 110, 115, 0.25);
+
+  --tucu-confirm-dialog-danger-bg-default: var(--tucu-state-red-soft-default);
+  --tucu-confirm-dialog-danger-fg-default: var(--tucu-state-red-ink-default);
+  --tucu-confirm-dialog-warning-bg-default: var(
+    --tucu-state-orange-soft-default
+  );
+  --tucu-confirm-dialog-warning-fg-default: var(
+    --tucu-state-orange-ink-default
+  );
+  --tucu-confirm-dialog-success-bg-default: var(
+    --tucu-state-green-soft-default
+  );
+  --tucu-confirm-dialog-success-fg-default: var(--tucu-state-green-ink-default);
+  --tucu-confirm-dialog-info-bg-default: var(--macos-tint);
+  --tucu-confirm-dialog-info-fg-default: var(--macos-control-accent);
+
+  --tucu-button-disabled-bg-default: var(--macos-disabled-bg);
+  --tucu-button-disabled-text-default: var(--macos-disabled-label);
+  --tucu-button-disabled-solid-text-default: var(--macos-disabled-label);
+
+  --tucu-segmented-bg-default: var(--macos-disabled-bg);
+  --tucu-segmented-fg-default: var(--macos-secondary-label);
+  --tucu-segmented-fg-active-default: var(--macos-label);
+  --tucu-segmented-thumb-bg-default: var(--macos-surface);
+  --tucu-segmented-thumb-border-default: transparent;
+  --tucu-segmented-radius-default: var(--macos-radius-control);
+
+  --tucu-skeleton-bg-default: var(--macos-disabled-bg);
+  --tucu-skeleton-shine-default: transparent;
+  --tucu-select-radius-default: var(--macos-radius-control);
+
+  --tucu-split-modal-sidebar-bg-default: var(--macos-glass-sub-dim-bg);
+  --tucu-split-modal-sidebar-border-default: var(--macos-separator);
+  --tucu-split-modal-item-active-bg-default: var(--macos-tint);
+  --tucu-split-modal-item-active-fg-default: var(--macos-control-accent);
+  --tucu-split-modal-item-hover-bg-default: var(--macos-tint-soft);
+
+  --tucu-datatable-card-bg-default: var(--macos-surface);
+  --tucu-datatable-card-border-default: var(--macos-separator);
+  --tucu-datatable-card-radius-default: var(--macos-radius-xl);
+  --tucu-datatable-card-selected-bg-default: var(--macos-tint);
+
+  --color-table-paper-bg: var(--macos-surface);
+  --color-table-header-bg: var(--macos-surface);
+  --color-table-action-bg: var(--macos-surface);
+  --color-table-default-bg: var(--macos-surface);
+  --color-table-box-bg: transparent;
+  --color-table-row-bg: transparent;
+  --color-table-header-expanded-bg: transparent;
+  --color-table-button-bg: transparent;
+  --color-table-divider-columns: transparent;
+  --color-table-divider: var(--macos-line-soft);
+  --color-table-row-expanded-bg: var(--macos-surface-subtle);
+  --color-table-row-hover: var(--macos-tint-soft);
+  --color-table-row-pinned: var(--macos-surface);
+  --color-table-row-pinned-hover: var(--macos-surface-subtle);
+  --color-table-header-pinned: var(--macos-surface);
+  --color-table-action-hover: var(--macos-tint);
+  --color-table-button-bg-hover: var(--macos-tint);
+  --color-table-primary-text: var(--macos-label);
+  --color-table-secondary-text: var(--macos-secondary-label);
+}
+
+html.macos-tahoe.dark {
+  --tucu-shadow-card-default: 0 6px 24px rgba(0, 0, 0, 0.3);
+  --tucu-shadow-panel-default: 0 10px 32px rgba(0, 0, 0, 0.35);
+  --tucu-shadow-float-default: 0 12px 40px rgba(0, 0, 0, 0.4);
+
+  --tucu-state-green-soft-default: rgba(79, 217, 100, 0.16);
+  --tucu-state-green-ink-default: #8ce99a;
+  --tucu-state-green-line-default: rgba(79, 217, 100, 0.4);
+  --tucu-state-orange-soft-default: rgba(255, 163, 32, 0.18);
+  --tucu-state-orange-ink-default: #ffc46e;
+  --tucu-state-orange-line-default: rgba(255, 163, 32, 0.4);
+  --tucu-state-red-soft-default: rgba(255, 98, 89, 0.16);
+  --tucu-state-red-ink-default: #ff8d86;
+  --tucu-state-red-line-default: rgba(255, 98, 89, 0.4);
+  --tucu-state-teal-soft-default: rgba(61, 211, 222, 0.16);
+  --tucu-state-teal-ink-default: #7ce5ee;
+  --tucu-state-teal-line-default: rgba(61, 211, 222, 0.4);
+  --tucu-state-purple-soft-default: rgba(169, 127, 242, 0.18);
+  --tucu-state-purple-ink-default: #c5a6f7;
+  --tucu-state-purple-line-default: rgba(169, 127, 242, 0.4);
+  --tucu-state-neutral-soft-default: rgba(235, 235, 245, 0.12);
+  --tucu-state-neutral-ink-default: rgba(235, 235, 245, 0.72);
+  --tucu-state-neutral-line-default: rgba(235, 235, 245, 0.2);
+
+  --tucu-segmented-thumb-bg-default: rgba(255, 255, 255, 0.16);
+}
+
+/* Browser-drawn controls follow the brand */
+html.macos-tahoe
+  :is(
+    input[type='checkbox'],
+    input[type='radio'],
+    input[type='range'],
+    progress
+  ) {
+  accent-color: var(--macos-control-accent);
 }

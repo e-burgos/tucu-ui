@@ -97,6 +97,8 @@ export function getLayoutsContent(): string {
 \`\`\`
 - **Constant**: \`LAYOUT_OPTIONS.MACOS_TAHOE\`
 - Tahoe design language with rounded corners
+- \`menuItems\` accepts section headings (v3.11.0): \`{ type: 'section', name: 'Sales', path: '/sales-section' }\` — rendered as a group label, no route is registered
+- Floating action button: set \`data-tucu-fab="visible"\` on \`<html>\` while it is on screen and the content area reserves room below the last row
 - Ideal for: modern macOS 26+ Tahoe-style interfaces
 
 ### macOS Tahoe Dock Layout

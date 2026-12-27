@@ -36,7 +36,9 @@ export const StandaloneAppRoutesProvider: FC<StandaloneAppRoutesProps> = ({
   const PublicErrorPages = usePublicErrorRoutesConfig();
 
   const handleRoutes = () => {
-    if (menuItems.length === 0) {
+    const routableItems = menuItems.filter((item) => item.type !== 'section');
+
+    if (routableItems.length === 0) {
       return [
         {
           key: 'home-page',
@@ -50,7 +52,7 @@ export const StandaloneAppRoutesProvider: FC<StandaloneAppRoutesProps> = ({
 
     const privateRoutes: StandaloneAppRouteType[] = [];
 
-    menuItems?.forEach((route, index) => {
+    routableItems.forEach((route, index) => {
       const routePath = route.enableNestedRoutes
         ? `${route.path}/*`
         : route.path;

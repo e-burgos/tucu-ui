@@ -166,6 +166,14 @@ or on any ancestor) to theme those components without \`!important\`:
 | Tones: FileInput \`color\` (v3.10.0) | \`--tucu-file-input-<tone>-{wrapper-border,wrapper-bg,dropzone-border,dropzone-bg,dropzone-border-active,dropzone-bg-active}\` |
 | Tones: Button (v3.10.0) | \`--tucu-button-gray-{bg,text}\`, \`--tucu-button-transparent-{hover-bg,busy-bg}\`, \`--tucu-button-ring-offset\`, \`--tucu-button-disabled-{bg,text,solid-text}\` |
 
+### macOS Tahoe theme variables (v3.11.0)
+
+Declared on \`html.macos-tahoe\` and derived from \`--color-brand\`, so changing the brand
+recolors the whole theme: \`--macos-tint\`, \`--macos-tint-soft\`, \`--macos-glow\`,
+\`--macos-surface\`, \`--macos-surface-subtle\`, \`--macos-line-soft\`, \`--macos-line-strong\`,
+\`--macos-disabled-bg\`, \`--macos-glass-{regular,thick}-bg\`. While the theme is active it only
+sets \`--tucu-*-default\` values, so your own \`--tucu-*\` overrides still win.
+
 Precedence: every \`--tucu-*\` component token is read as \`var(--tucu-x, var(--tucu-x-default))\` and the library declares \`--tucu-x-default\` per mode, so overriding \`--tucu-x\` on \`:root\` wins in both light and dark.
 
 The library CSS lives in \`@layer components\`, so plain Tailwind utilities in your app win

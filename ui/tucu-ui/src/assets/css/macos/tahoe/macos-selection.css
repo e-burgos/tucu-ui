@@ -12,14 +12,20 @@
 
 /* ── Segmented Control ───────────────────────────────────────── */
 
-html.macos-tahoe [data-tucu='segmented-control'] {
+html.macos-tahoe
+  [data-tucu='segmented-control']:not(
+    :has([data-tucu='segmented-control-track'])
+  ) {
   background-color: rgba(0, 0, 0, 0.05);
   border-radius: var(--macos-radius-small-control);
   font-family: var(--macos-font-family);
   padding: 2px;
 }
 
-html.macos-tahoe.dark [data-tucu='segmented-control'] {
+html.macos-tahoe.dark
+  [data-tucu='segmented-control']:not(
+    :has([data-tucu='segmented-control-track'])
+  ) {
   background-color: rgba(255, 255, 255, 0.08);
 }
 

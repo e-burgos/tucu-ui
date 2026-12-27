@@ -41,7 +41,18 @@
       "completed_at": "2026-10-28"
     }
   ],
-  "in_progress_modules": [],
+  "in_progress_modules": [
+    {
+      "module": "tahoe-cristal",
+      "spec": "spec-e-burgos-004-tahoe-cristal",
+      "apps": [
+        "libs/tucu-ui",
+        "libs/tucu-docs",
+        "tools/mcp-server"
+      ],
+      "description": "Tahoe nativo con el lenguaje visual de IA Gestión"
+    }
+  ],
   "pending_modules": [],
   "monorepo": {
     "tool": "Nx",

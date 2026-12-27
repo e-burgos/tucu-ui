@@ -40,6 +40,7 @@ export function SidebarMenu({
   const sidebarMenu =
     menuItems &&
     menuItems?.map((item) => ({
+      type: item.type,
       name: item.name,
       icon: item.icon,
       path: item.path,
@@ -103,6 +104,7 @@ export function SidebarMenu({
                     onClose();
                   }}
                   key={`menu-item-${index}`}
+                  type={item.type}
                   name={item.name}
                   path={item.path}
                   href={item.href}
@@ -201,6 +203,7 @@ export function SidebarMenu({
                   onClose();
                 }}
                 key={`menu-item-${index}`}
+                type={item.type}
                 name={item.name}
                 path={item.path}
                 href={item.href}

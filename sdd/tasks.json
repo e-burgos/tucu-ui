@@ -98,6 +98,22 @@
           "tasks_done": 4
         }
       }
+    },
+    "spec-e-burgos-004-tahoe-cristal": {
+      "cycles": {
+        "cycle-01": {
+          "file": "sdd/specs/spec-e-burgos-004-tahoe-cristal/cycles/cycle-01/tasks.json",
+          "module": "tahoe-cristal",
+          "apps": [
+            "libs/tucu-ui",
+            "libs/tucu-docs",
+            "tools/mcp-server"
+          ],
+          "status": "in-progress",
+          "tasks_total": 5,
+          "tasks_done": 0
+        }
+      }
     }
   }
 }

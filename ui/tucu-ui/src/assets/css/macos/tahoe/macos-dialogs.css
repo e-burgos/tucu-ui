@@ -5,59 +5,70 @@
    Selectors: html.macos-tahoe [data-tucu="modal"], etc.
 
    References:
-   - Apple HIG Tahoe > Sheets: glass regular, 24pt radius
+   - Apple HIG Tahoe > Sheets: thick glass, 20px radius
    - Apple HIG Tahoe > Sidebars: 220pt width, glass thin
    - Apple HIG Tahoe > Dialogs: centered, radius-popover
    ============================================================ */
 
 /* ── Modal / Sheet ───────────────────────────────────────────── */
 html.macos-tahoe [data-tucu='modal'] {
-  border-radius: var(--macos-radius-popover);
-  background-color: var(--macos-glass-regular-bg-opaque);
-  border: 0.5px solid var(--macos-glass-border);
-  box-shadow: var(--macos-shadow-window), 0 0 0 0.5px rgba(0, 0, 0, 0.06) inset;
   overflow: hidden;
-}
-
-@supports (backdrop-filter: blur(1px)) {
-  html.macos-tahoe [data-tucu='modal'] {
-    background-color: var(--macos-glass-regular-bg);
-    backdrop-filter: blur(var(--macos-glass-regular-blur)) saturate(150%);
-    -webkit-backdrop-filter: blur(var(--macos-glass-regular-blur))
-      saturate(150%);
-  }
-}
-
-html.macos-tahoe.dark [data-tucu='modal'] {
-  border-color: var(--macos-separator);
 }
 
 /* Modal overlay */
 html.macos-tahoe [data-tucu='modal-overlay'] {
-  background-color: rgba(0, 0, 0, 0.32) !important;
+  background-color: rgba(29, 29, 31, 0.4) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transition-duration: 150ms;
+}
+
+/* The blur lives in a pseudo-element: on the overlay itself it would become the
+   backdrop root and the dialog glass would have nothing to blur */
+html.macos-tahoe [data-tucu='modal-overlay']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html.macos-tahoe [data-tucu='modal-overlay']::before {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 html.macos-tahoe.dark [data-tucu='modal-overlay'] {
-  background-color: rgba(0, 0, 0, 0.48) !important;
+  background-color: rgba(0, 0, 0, 0.55) !important;
 }
 
-/* Modal overlay Tahoe */
-html.macos-tahoe [data-tucu='modal-overlay'] {
-  background-color: rgba(0, 0, 0, 0.2) !important;
-  backdrop-filter: blur(2px) !important;
-  -webkit-backdrop-filter: blur(2px) !important;
-}
-
-html.macos-tahoe.dark [data-tucu='modal-overlay'] {
-  background-color: rgba(0, 0, 0, 0.4) !important;
+html.macos-tahoe [data-tucu='modal-overlay'] > [role] {
+  transition-duration: 150ms;
 }
 
 /* Modal header */
 html.macos-tahoe [data-tucu='modal-header'] {
-  padding: var(--macos-space-4);
-  border-bottom: 1px solid var(--macos-separator);
-  font-weight: var(--macos-font-weight-semibold);
-  font-size: var(--macos-font-size-body);
+  align-items: center;
+}
+
+html.macos-tahoe [data-tucu='modal-title'] {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.02em;
+  color: var(--macos-label);
+}
+
+html.macos-tahoe
+  [data-tucu='modal-header']
+  [data-tucu='button'][data-shape='circle'] {
+  width: 36px;
+  height: 36px;
+  background-color: var(--macos-disabled-bg);
 }
 
 /* Modal body */
@@ -84,9 +95,9 @@ html.macos-tahoe [data-tucu='drawer'] {
 @supports (backdrop-filter: blur(1px)) {
   html.macos-tahoe [data-tucu='drawer'] {
     background-color: var(--macos-glass-regular-bg);
-    backdrop-filter: blur(var(--macos-glass-regular-blur)) saturate(140%);
     -webkit-backdrop-filter: blur(var(--macos-glass-regular-blur))
       saturate(140%);
+    backdrop-filter: blur(var(--macos-glass-regular-blur)) saturate(140%);
   }
 }
 
@@ -98,8 +109,8 @@ html.macos-tahoe.dark [data-tucu='drawer'] {
 html.macos-tahoe [data-tucu='sidebar'] {
   width: var(--macos-sidebar-width);
   background-color: var(--macos-material-toolbar);
-  backdrop-filter: blur(var(--macos-material-sidebar-blur));
   -webkit-backdrop-filter: blur(var(--macos-material-sidebar-blur));
+  backdrop-filter: blur(var(--macos-material-sidebar-blur));
   border-right: 1px solid var(--macos-separator);
 }
 
@@ -119,11 +130,11 @@ html.macos-tahoe [data-tucu='sidebar-item'] {
 }
 
 html.macos-tahoe [data-tucu='sidebar-item']:hover {
-  background-color: rgba(0, 0, 0, 0.04);
+  background-color: var(--macos-tint-soft);
 }
 
 html.macos-tahoe.dark [data-tucu='sidebar-item']:hover {
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: var(--macos-tint-soft);
 }
 
 html.macos-tahoe [data-tucu='sidebar-item'][data-active='true'] {
@@ -159,12 +170,29 @@ html.macos-tahoe [data-tucu='sidebar-icon'] {
 html.macos-tahoe [data-tucu='modal'],
 html.macos-tahoe [data-tucu='sidebar'],
 html.macos-tahoe [data-tucu='popover'] {
-  background: var(--macos-glass-regular-bg) !important;
-  backdrop-filter: blur(var(--macos-glass-regular-blur)) saturate(150%) !important;
-  -webkit-backdrop-filter: blur(var(--macos-glass-regular-blur)) saturate(150%) !important;
-  border: 1px solid var(--macos-glass-border) !important;
-  box-shadow: var(--macos-shadow-window), var(--macos-glass-highlight) !important;
+  background: var(--macos-glass-thick-bg) !important;
+  -webkit-backdrop-filter: blur(var(--macos-glass-thick-blur))
+    saturate(var(--macos-glass-thick-saturate)) !important;
+  backdrop-filter: blur(var(--macos-glass-thick-blur))
+    saturate(var(--macos-glass-thick-saturate)) !important;
+  border: 0.5px solid var(--macos-glass-border-strong) !important;
+  box-shadow: var(--macos-shadow-window) !important;
   border-radius: var(--macos-radius-2xl) !important;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  html.macos-tahoe [data-tucu='modal'],
+  html.macos-tahoe [data-tucu='sidebar'],
+  html.macos-tahoe [data-tucu='popover'] {
+    background: var(--macos-glass-thick-bg-opaque) !important;
+  }
+}
+
+/* On phones the dialog rises from the bottom edge */
+@media (max-width: 639px) {
+  html.macos-tahoe [data-tucu='modal-overlay'] {
+    align-items: flex-end;
+  }
 }
 
 /* In Tahoe, the DrawerContainer wrapper must be fully transparent.
@@ -172,8 +200,8 @@ html.macos-tahoe [data-tucu='popover'] {
 html.macos-tahoe [data-tucu='drawer'] {
   background: transparent !important;
   background-color: transparent !important;
-  backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
   box-shadow: none !important;
   border: none !important;
 }
@@ -182,8 +210,8 @@ html.macos-tahoe [data-tucu='drawer'] {
   html.macos-tahoe [data-tucu='modal'],
   html.macos-tahoe [data-tucu='sidebar'],
   html.macos-tahoe [data-tucu='popover'] {
-    backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
     background: var(--color-semantic-elevation-1) !important;
     box-shadow: var(--macos-shadow-window) !important;
   }

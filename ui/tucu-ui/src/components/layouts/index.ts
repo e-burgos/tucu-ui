@@ -10,6 +10,7 @@ export * from './menus/collapsible-menu';
 export * from './menus/expandable-sidebar';
 export * from './menus/horizontal-nav-menu';
 export * from './menus/menu-item';
+export * from './menus/menu-section';
 export * from './root-layout';
 export * from './macos-layout/index';
 export * from './split-auth-layout/index';

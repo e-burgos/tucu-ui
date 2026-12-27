@@ -5,10 +5,8 @@
    Selectors: html.macos-tahoe [data-tucu="table"], etc.
 
    References:
-   - macOS Tahoe Finder list view: hairline separators, 24pt row
-   - Table header: separator bottom, medium 11pt (callout size)
-   - Selection: controlAccent background, white text
-   - Focus: 3px ring, rgba(0,136,255,0.48)
+   - Opaque surface card, no shadow: glass never sits behind dense data
+   - Hairline separators, 13px / 18px cells, brand-tinted hover and selection
    ============================================================ */
 
 /* ── Table container ─────────────────────────────────────────── */
@@ -50,24 +48,14 @@ html.macos-tahoe [data-tucu='table-scroll']::-webkit-scrollbar-thumb:hover {
 }
 
 html.macos-tahoe [data-tucu='table'] {
-  border-radius: calc(var(--macos-radius-xl) + 2px);
-  border: none;
-  box-shadow: inset 0 0 0 1px
-      color-mix(in srgb, var(--macos-separator) 92%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 24px rgba(0, 0, 0, 0.06);
+  border-radius: var(--macos-radius-xl);
+  border: 0.5px solid var(--macos-separator);
   overflow: hidden;
   font-family: var(--macos-font-family);
   font-size: var(--macos-font-size-body);
-  background: color-mix(
-    in srgb,
-    var(--macos-material-sheet) 90%,
-    var(--macos-control-bg) 10%
-  );
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 8px 24px rgba(0, 0, 0, 0.06);
-  backdrop-filter: blur(var(--macos-material-toolbar-blur)) saturate(1.18);
-  -webkit-backdrop-filter: blur(var(--macos-material-toolbar-blur))
-    saturate(1.18);
+  background: var(--macos-surface);
+  box-shadow: none;
+  --tw-ring-shadow: 0 0 #0000;
   scrollbar-width: thin;
   scrollbar-color: var(--basic-table-scrollbar-thumb, rgba(0, 0, 0, 0.2))
     var(--basic-table-scrollbar-track, transparent);
@@ -98,62 +86,14 @@ html.macos-tahoe [data-tucu='table']::-webkit-scrollbar-thumb:hover {
   );
 }
 
-html.macos-tahoe.dark [data-tucu='table'] {
-  background: color-mix(
-    in srgb,
-    var(--macos-material-sheet) 88%,
-    rgba(12, 12, 14, 0.3) 12%
-  );
-  box-shadow: inset 0 0 0 1px
-      color-mix(in srgb, var(--macos-separator) 80%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 12px 32px rgba(0, 0, 0, 0.28);
-}
-
 html.macos-tahoe [data-tucu='table'][data-border='false'] {
-  --tw-ring-shadow: 0 0 #0000;
-  box-shadow: none;
+  border: 0;
 }
 
 /* ── Table header ────────────────────────────────────────────── */
 html.macos-tahoe [data-tucu='table-header'] {
-  background: linear-gradient(
-    180deg,
-    color-mix(
-        in srgb,
-        var(--macos-selected-content-bg) 7%,
-        var(--macos-material-toolbar) 93%
-      )
-      0%,
-    color-mix(in srgb, var(--macos-gray6) 76%, rgba(215, 223, 236, 0.68) 24%)
-      100%
-  );
-  border-bottom: 1px solid
-    color-mix(in srgb, var(--macos-separator) 100%, rgba(24, 32, 48, 0.16));
-  backdrop-filter: blur(var(--macos-material-toolbar-blur)) saturate(1.12);
-  -webkit-backdrop-filter: blur(var(--macos-material-toolbar-blur))
-    saturate(1.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48),
-    inset 0 -1px 0 rgba(24, 32, 48, 0.08), 0 1px 0 rgba(255, 255, 255, 0.12);
-}
-
-html.macos-tahoe.dark [data-tucu='table-header'] {
-  background: linear-gradient(
-    180deg,
-    color-mix(
-        in srgb,
-        var(--macos-selected-content-bg) 18%,
-        var(--macos-material-toolbar) 82%
-      )
-      0%,
-    color-mix(in srgb, var(--macos-gray5) 68%, rgba(7, 10, 18, 0.82) 32%) 100%
-  );
-  border-bottom-color: color-mix(
-    in srgb,
-    var(--macos-separator) 88%,
-    rgba(0, 0, 0, 0.42)
-  );
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.42), 0 1px 0 rgba(0, 0, 0, 0.16);
+  background: var(--macos-surface);
+  border-bottom: 0.5px solid var(--macos-line-soft);
 }
 
 html.macos-tahoe [data-tucu='table-header'] th,
@@ -161,36 +101,14 @@ html.macos-tahoe [data-tucu='table-header-cell'] {
   font-size: var(--macos-font-size-subheadline);
   line-height: var(--macos-leading-subheadline);
   font-weight: var(--macos-font-weight-semibold);
-  color: color-mix(
-    in srgb,
-    var(--macos-label) 76%,
-    var(--macos-secondary-label) 24%
-  );
+  color: var(--macos-secondary-label);
   text-transform: none;
-  letter-spacing: normal;
+  letter-spacing: 0;
   white-space: nowrap;
-  padding: 7px var(--macos-space-3);
+  padding: 11px 18px;
   border-bottom: none !important;
-  border-right: 1px solid
-    color-mix(in srgb, var(--macos-separator) 82%, rgba(255, 255, 255, 0.14));
-  background: transparent;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.24);
-}
-
-html.macos-tahoe.dark [data-tucu='table-header'] th,
-html.macos-tahoe.dark [data-tucu='table-header-cell'] {
-  color: rgba(255, 255, 255, 0.9);
-  border-right-color: color-mix(
-    in srgb,
-    rgba(255, 255, 255, 0.12) 55%,
-    rgba(0, 0, 0, 0.35)
-  );
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.42);
-}
-
-html.macos-tahoe [data-tucu='table-header'] th:last-child,
-html.macos-tahoe [data-tucu='table-header-cell']:last-child {
   border-right: none;
+  background: transparent;
 }
 
 /* ── Column resize handle ────────────────────────────────────── */
@@ -204,7 +122,6 @@ html.macos-tahoe.dark .basic-table-resize-handle:hover::after {
 
 /* ── Table rows ──────────────────────────────────────────────── */
 html.macos-tahoe [data-tucu='table-row'] {
-  height: 30px;
   background: transparent;
   transition: background-color var(--macos-transition-fast),
     box-shadow var(--macos-transition-fast), color var(--macos-transition-fast);
@@ -214,42 +131,36 @@ html.macos-tahoe [data-tucu='table-row'] {
 html.macos-tahoe
   [data-tucu='table'][data-striped='true']
   [data-tucu='table-row']:nth-child(even) {
-  background-color: rgba(0, 0, 0, 0.03);
+  background-color: var(--macos-surface-subtle);
 }
 
 html.macos-tahoe.dark
   [data-tucu='table'][data-striped='true']
   [data-tucu='table-row']:nth-child(even) {
-  background-color: rgba(255, 255, 255, 0.025);
+  background-color: rgba(255, 255, 255, 0.03);
 }
 
 /* Hover */
 html.macos-tahoe
   [data-tucu='table'][data-hoverable='true']
   [data-tucu='table-row']:hover {
-  background-color: rgba(0, 0, 0, 0.045);
+  background-color: var(--macos-tint-soft);
 }
 
 html.macos-tahoe.dark
   [data-tucu='table'][data-hoverable='true']
   [data-tucu='table-row']:hover {
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--macos-tint-soft);
 }
 
 /* Selected row */
 html.macos-tahoe [data-tucu='table-row'][data-selected='true'] {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--macos-selected-content-bg) 94%, #4da3ff 6%) 0%,
-    color-mix(in srgb, var(--macos-selected-content-bg) 86%, #0045a8 14%) 100%
-  );
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.16);
+  background: var(--macos-tint);
 }
 
 /* Table cells */
 html.macos-tahoe [data-tucu='table-cell'] {
-  padding: 7px var(--macos-space-3);
+  padding: 13px 18px;
   font-size: var(--macos-font-size-body);
   line-height: var(--macos-leading-body);
   color: var(--macos-label) !important;
@@ -257,16 +168,7 @@ html.macos-tahoe [data-tucu='table-cell'] {
   background: transparent !important;
   border-right: none !important;
   border-left: none !important;
-  border-bottom: 1px solid
-    color-mix(in srgb, var(--macos-separator) 62%, transparent) !important;
-}
-
-html.macos-tahoe.dark [data-tucu='table-cell'] {
-  border-bottom-color: color-mix(
-    in srgb,
-    var(--macos-separator) 72%,
-    transparent
-  ) !important;
+  border-bottom: 0.5px solid var(--macos-line-soft) !important;
 }
 
 html.macos-tahoe [data-tucu='table-row']:last-child [data-tucu='table-cell'] {
@@ -282,8 +184,7 @@ html.macos-tahoe
 html.macos-tahoe
   [data-tucu='table-row'][data-selected='true']
   [data-tucu='table-cell'] {
-  color: #ffffff !important;
-  border-bottom-color: transparent !important;
+  color: var(--macos-label) !important;
 }
 
 /* ── Pagination ──────────────────────────────────────────────── */
@@ -299,22 +200,127 @@ html.macos-tahoe [data-tucu='pagination-button'] {
   min-width: var(--macos-control-height);
   min-height: var(--macos-control-height);
   border-radius: var(--macos-radius-md);
-  border: 1px solid var(--macos-separator);
+  border: 0.5px solid var(--macos-separator);
   background-color: var(--macos-control-bg);
   font-size: var(--macos-font-size-callout);
   transition: all var(--macos-transition-fast);
 }
 
 html.macos-tahoe [data-tucu='pagination-button']:hover {
-  background-color: rgba(0, 0, 0, 0.04);
+  background-color: var(--macos-tint);
 }
 
 html.macos-tahoe.dark [data-tucu='pagination-button']:hover {
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: var(--macos-tint);
 }
 
 html.macos-tahoe [data-tucu='pagination-button'][data-active='true'] {
   background-color: var(--macos-control-accent);
   color: #ffffff;
   border-color: var(--macos-control-accent);
+}
+
+/* ── DataTable ───────────────────────────────────────────────
+   The wrapper owns the card; inner containers stay flat. Inline styles set by
+   the grid need `!important` here. */
+html.macos-tahoe [data-testid='table-wrapper'] {
+  overflow: hidden !important;
+  border-radius: var(--macos-radius-xl) !important;
+  box-shadow: none !important;
+}
+
+html.macos-tahoe [data-testid='table-wrapper'].border {
+  border: 0.5px solid var(--macos-separator) !important;
+}
+
+html.macos-tahoe [data-testid='table-container'],
+html.macos-tahoe [data-testid='table-wrapper'] [data-testid='table'] {
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* Row actions stay reachable while the grid scrolls sideways */
+html.macos-tahoe
+  [data-testid='table-wrapper']
+  [role='cell']:is([id$='_RowActionsColumn'], [id$='_actions']),
+html.macos-tahoe
+  [data-testid='table-wrapper']
+  [role='rowheader']:is([id='RowActionsColumn'], [id='actions']) {
+  position: sticky !important;
+  right: 0 !important;
+  z-index: 3 !important;
+  background-color: var(--macos-surface) !important;
+}
+
+html.macos-tahoe
+  [data-testid='table-wrapper']
+  [role='row']:hover
+  > [role='cell']:is([id$='_RowActionsColumn'], [id$='_actions']) {
+  background-color: var(--macos-surface-subtle) !important;
+}
+
+/* Larger hit area for the row menu trigger */
+html.macos-tahoe
+  [data-testid='table-wrapper']
+  [role='cell']:is([id$='_RowActionsColumn'], [id$='_actions'])
+  button[aria-haspopup='menu'] {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+html.macos-tahoe
+  [data-testid='table-wrapper']
+  [role='cell']:is([id$='_RowActionsColumn'], [id$='_actions'])
+  button[aria-haspopup='menu']::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+
+html.macos-tahoe
+  [data-testid='table-wrapper']
+  input:is(.table-checkbox, .table-radio) {
+  appearance: auto;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--macos-control-accent);
+}
+
+html.macos-tahoe
+  [data-testid='table-wrapper']
+  input:is(.table-checkbox, .table-radio)::after {
+  display: none;
+}
+
+html.macos-tahoe
+  [data-testid='table-wrapper']
+  input:is(.table-checkbox, .table-radio):focus-visible {
+  outline: 2px solid var(--macos-control-accent);
+  outline-offset: 2px;
+}
+
+html.macos-tahoe
+  [data-testid='table-wrapper']
+  [data-testid='table-row']:focus-visible {
+  outline: 2px solid var(--macos-control-accent);
+  outline-offset: -2px;
+}
+
+/* Without hover the actions are always visible */
+@media (hover: none), (max-width: 767px) {
+  html.macos-tahoe
+    [data-testid='table-wrapper']
+    [role='cell']:is([id$='_RowActionsColumn'], [id$='_actions'])
+    [data-testid='table-cell-content']
+    > div {
+    opacity: 1 !important;
+  }
+
+  html.macos-tahoe
+    [data-testid='table-wrapper']
+    [role='cell']:is([id$='_RowActionsColumn'], [id$='_actions'])
+    button[aria-haspopup='menu'] {
+    color: var(--macos-label) !important;
+    opacity: 1 !important;
+  }
 }

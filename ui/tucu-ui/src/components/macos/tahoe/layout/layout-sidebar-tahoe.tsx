@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { cn } from '../../../../libs/cn';
 import { useTucuNavigation } from '../../../../themes/navigation/core';
 import { IMenuItem } from '../../../layouts/menus/menu-item';
+import { MenuSection } from '../../../layouts/menus/menu-section';
 import Logo, { LogoPropTypes } from '../../../logos/logo';
 import AnchorLink from '../../../links/anchor-link';
 import { Close } from '../../../icons/close';
@@ -107,7 +108,15 @@ export function MacOSTahoeLayoutSidebar({
   const renderSidebarItems = () =>
     menuItems
       .filter((item) => !item.hide)
-      .map((item) => {
+      .map((item, index) => {
+        if (item.type === 'section') {
+          return (
+            <li key={`section-${item.name}-${index}`}>
+              <MenuSection name={item.name} />
+            </li>
+          );
+        }
+
         const childItems = item.dropdownItems?.filter((d) => !d.hide) ?? [];
         const hasChildren = childItems.length > 0;
         const isExpanded = expandedPaths.has(item.path);

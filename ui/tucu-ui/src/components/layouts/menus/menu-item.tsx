@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { cn } from '../../../libs/cn';
 import { motion } from 'framer-motion';
 import ActiveLink from '../../links/active-link';
+import { MenuSection } from './menu-section';
 import { ChevronDown } from '../../icons/chevron-down';
 import { useTucuNavigation } from '../../../themes/navigation/core';
 import { useIsMobile } from '../../../hooks/use-is-mobile';
@@ -21,6 +22,11 @@ type DropdownItemProps = {
 };
 
 type IMenuItem = {
+  /**
+   * `section` turns the item into a non-interactive group heading: it never
+   * navigates, never counts as the current page and never registers a route.
+   */
+  type?: 'item' | 'section';
   name: string;
   icon?: React.ReactNode;
   path: string;
@@ -33,7 +39,14 @@ type IMenuItem = {
 
 type MenuItemProps = IMenuItem;
 
-export function MenuItem({
+export function MenuItem(props: MenuItemProps) {
+  if (props.type === 'section') {
+    return props.hide ? null : <MenuSection name={props.name} />;
+  }
+  return <NavigableMenuItem {...props} />;
+}
+
+function NavigableMenuItem({
   name,
   icon,
   path,

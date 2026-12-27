@@ -46,6 +46,20 @@
       "depends_on": [
         "spec-e-burgos-002-consumer-absorption"
       ]
+    },
+    {
+      "id": "spec-e-burgos-004-tahoe-cristal",
+      "author": "e-burgos",
+      "slug": "tahoe-cristal",
+      "folder": "sdd/specs/spec-e-burgos-004-tahoe-cristal",
+      "file": "sdd/specs/spec-e-burgos-004-tahoe-cristal/spec-e-burgos-004-tahoe-cristal.spec.md",
+      "module": "tahoe-cristal",
+      "app": "libs/tucu-ui",
+      "status": "in-progress",
+      "title": "Tahoe con el lenguaje visual de IA Gestión",
+      "created_at": "2026-12-26",
+      "completed_at": null,
+      "depends_on": []
     }
   ]
 }
